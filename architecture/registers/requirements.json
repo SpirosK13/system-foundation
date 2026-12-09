@@ -1,0 +1,2399 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "requirements": [
+    {
+      "id": "REQ-GOV-001",
+      "text": "Settings baseline recorded and verifiable via readback",
+      "scope": "Template source",
+      "capability": "CORE",
+      "responsible_work_package": "RG04",
+      "contributing_work_packages": [
+        "RG04"
+      ],
+      "principles": [
+        "P-03",
+        "P-06"
+      ],
+      "adrs": [
+        "0004"
+      ],
+      "source": "01",
+      "verification_id": "VT-GOV-001",
+      "verification_method": "I",
+      "verification": "Settings readback equal to settings baseline",
+      "latest_acceptance_gate": "G03"
+    },
+    {
+      "id": "REQ-GOV-002",
+      "text": "main exclusively via PR, squash, linear history, without bypass",
+      "scope": "Template source",
+      "capability": "CORE",
+      "responsible_work_package": "OPD01",
+      "contributing_work_packages": [
+        "OPD01"
+      ],
+      "principles": [
+        "P-01",
+        "P-32"
+      ],
+      "adrs": [
+        "0004"
+      ],
+      "source": "01",
+      "verification_id": "VT-GOV-002",
+      "verification_method": "I",
+      "verification": "Readback of active main ruleset against settings baseline (evidence EVD-G00)",
+      "latest_acceptance_gate": "G00"
+    },
+    {
+      "id": "REQ-GOV-003",
+      "text": "v* tags cannot be modified/deleted; tag creation according to ADR-0005",
+      "scope": "Template source",
+      "capability": "CORE",
+      "responsible_work_package": "CR04",
+      "contributing_work_packages": [
+        "OPD01",
+        "CR04"
+      ],
+      "principles": [
+        "P-07"
+      ],
+      "adrs": [
+        "0004",
+        "0005"
+      ],
+      "source": "01",
+      "verification_id": "VT-GOV-003",
+      "verification_method": "I",
+      "verification": "Readback of tag ruleset against settings baseline (EVD-G00); tag policy in release dry run",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-GOV-004",
+      "text": "Apache-2.0 LICENSE in root [A]",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "RG02",
+      "contributing_work_packages": [
+        "RG02"
+      ],
+      "principles": [
+        "P-12"
+      ],
+      "adrs": [
+        "0002"
+      ],
+      "source": "decision 5",
+      "verification_id": "VT-GOV-004",
+      "verification_method": "I",
+      "verification": "GET /license = apache-2.0",
+      "latest_acceptance_gate": "G04"
+    },
+    {
+      "id": "REQ-GOV-005",
+      "text": "SECURITY.md describes private disclosure route",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "RG02",
+      "contributing_work_packages": [
+        "RG02"
+      ],
+      "principles": [
+        "P-01",
+        "P-12"
+      ],
+      "adrs": [
+        "0003"
+      ],
+      "source": "01, 12",
+      "verification_id": "VT-GOV-005",
+      "verification_method": "I",
+      "verification": "Inspection + PVR readback",
+      "latest_acceptance_gate": "G04"
+    },
+    {
+      "id": "REQ-GOV-006",
+      "text": "CONTRIBUTING, PR template with DoR/DoD/security/evidence, issue templates",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "RG03",
+      "contributing_work_packages": [
+        "RG03"
+      ],
+      "principles": [
+        "P-32"
+      ],
+      "adrs": [
+        "0001"
+      ],
+      "source": "02, 13",
+      "verification_id": "VT-GOV-006",
+      "verification_method": "I",
+      "verification": "Inspection of templates",
+      "latest_acceptance_gate": "G04"
+    },
+    {
+      "id": "REQ-GOV-007",
+      "text": "No secrets, internal hostnames, production IPs, inventory or personal data in repo, issues or Project",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR02",
+      "contributing_work_packages": [
+        "CR02",
+        "CR03"
+      ],
+      "principles": [
+        "P-11",
+        "P-12"
+      ],
+      "adrs": [
+        "0003"
+      ],
+      "source": "contract",
+      "verification_id": "VT-GOV-007",
+      "verification_method": "T",
+      "verification": "Gitleaks + pattern scan + push protection",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-GOV-008",
+      "text": "Issues/milestones closed only after accepted evidence; no closing keywords in PRs",
+      "scope": "Template source",
+      "capability": "CORE",
+      "responsible_work_package": "RG03",
+      "contributing_work_packages": [
+        "RG03"
+      ],
+      "principles": [
+        "P-32"
+      ],
+      "adrs": [
+        "0022",
+        "0028"
+      ],
+      "source": "contract",
+      "verification_id": "VT-GOV-008",
+      "verification_method": "T",
+      "verification": "Policy check of PR text for closing keywords; Project workflow readback",
+      "latest_acceptance_gate": "G04"
+    },
+    {
+      "id": "REQ-GOV-009",
+      "text": "Stable IDs; no dependency on issue/milestone numbers",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "RG04",
+      "contributing_work_packages": [
+        "EA04",
+        "RG04"
+      ],
+      "principles": [
+        "P-32",
+        "P-38"
+      ],
+      "adrs": [
+        "0022"
+      ],
+      "source": "contract",
+      "verification_id": "VT-GOV-009",
+      "verification_method": "T",
+      "verification": "Schema: stable keys unique",
+      "latest_acceptance_gate": "G03"
+    },
+    {
+      "id": "REQ-GOV-010",
+      "text": "Accepted decisions as ADR in Git; Git is authoritative",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA04",
+      "contributing_work_packages": [
+        "EA04"
+      ],
+      "principles": [
+        "P-15"
+      ],
+      "adrs": [
+        "0001"
+      ],
+      "source": "contract",
+      "verification_id": "VT-GOV-010",
+      "verification_method": "I",
+      "verification": "Inspection of ADR status",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-GOV-011",
+      "text": "Gate acceptance: mandatory applicable requirements only with PASS",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA06",
+      "contributing_work_packages": [
+        "EA06"
+      ],
+      "principles": [
+        "P-05",
+        "P-32"
+      ],
+      "adrs": [
+        "0028"
+      ],
+      "source": "R02-06",
+      "verification_id": "VT-GOV-011",
+      "verification_method": "I",
+      "verification": "Policy recorded; each gate report shows per requirement status, VT, evidence key, SHA",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-GOV-012",
+      "text": "Generic policy definitions and ADRs in Git; ruleset, Project and repository IDs and execution evidence outside the reusable template content",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "RG01",
+      "contributing_work_packages": [
+        "RG01",
+        "EA06"
+      ],
+      "principles": [
+        "P-13",
+        "P-36",
+        "P-38"
+      ],
+      "adrs": [
+        "0014"
+      ],
+      "source": "C-04, R02-24",
+      "verification_id": "VT-GOV-012",
+      "verification_method": "T",
+      "verification": "Local validator (later CI via CR02): no IDs, locators or evidence files in the Git tree",
+      "latest_acceptance_gate": "G03"
+    },
+    {
+      "id": "REQ-GOV-013",
+      "text": "Planning manifest in Git is authoritative; materialization only from an accepted manifest SHA",
+      "scope": "Template source",
+      "capability": "CORE",
+      "responsible_work_package": "RG04",
+      "contributing_work_packages": [
+        "RG04"
+      ],
+      "principles": [
+        "P-15",
+        "P-32"
+      ],
+      "adrs": [
+        "0016"
+      ],
+      "source": "R02-04",
+      "verification_id": "VT-GOV-013",
+      "verification_method": "I",
+      "verification": "Plan file contains manifest SHA equal to merged SHA",
+      "latest_acceptance_gate": "G03"
+    },
+    {
+      "id": "REQ-GOV-014",
+      "text": "GitHub automation via gh CLI with separate plan/apply/verify, no deletes, no external state",
+      "scope": "Template source",
+      "capability": "CORE",
+      "responsible_work_package": "RG04",
+      "contributing_work_packages": [
+        "RG04"
+      ],
+      "principles": [
+        "P-28",
+        "P-24"
+      ],
+      "adrs": [
+        "0016",
+        "0030"
+      ],
+      "source": "R02-08",
+      "verification_id": "VT-GOV-014",
+      "verification_method": "T",
+      "verification": "Plan read-only; apply only with plan hash; verify exit≠0 on drift; second apply = 0 mutations",
+      "latest_acceptance_gate": "G03"
+    },
+    {
+      "id": "REQ-GOV-015",
+      "text": "Planning without fictitious deadlines",
+      "scope": "Template source",
+      "capability": "CORE",
+      "responsible_work_package": "RG04",
+      "contributing_work_packages": [
+        "RG04"
+      ],
+      "principles": [
+        "P-32"
+      ],
+      "adrs": [
+        "0022"
+      ],
+      "source": "C-09",
+      "verification_id": "VT-GOV-015",
+      "verification_method": "I",
+      "verification": "Readback: no date fields filled without owner decision",
+      "latest_acceptance_gate": "G03"
+    },
+    {
+      "id": "REQ-GOV-016",
+      "text": "Apply checks the current initial state against plan fingerprints; stale plan or conflict fails closed; safe resumption after partial execution",
+      "scope": "Template source",
+      "capability": "CORE",
+      "responsible_work_package": "RG04",
+      "contributing_work_packages": [
+        "RG04"
+      ],
+      "principles": [
+        "P-05",
+        "P-24"
+      ],
+      "adrs": [
+        "0016"
+      ],
+      "source": "R02-26",
+      "verification_id": "VT-GOV-016",
+      "verification_method": "T",
+      "verification": "Object changed after plan → apply refuses; interrupted apply → new plan contains only remaining actions, no duplicates",
+      "latest_acceptance_gate": "G03"
+    },
+    {
+      "id": "REQ-GOV-017",
+      "text": "Planning automation does not overwrite manual operational status (status, open/closed, assignees) without explicit authorization",
+      "scope": "Template source",
+      "capability": "CORE",
+      "responsible_work_package": "RG04",
+      "contributing_work_packages": [
+        "RG04"
+      ],
+      "principles": [
+        "P-15",
+        "P-17"
+      ],
+      "adrs": [
+        "0016"
+      ],
+      "source": "R02-26",
+      "verification_id": "VT-GOV-017",
+      "verification_method": "T",
+      "verification": "Manually changed Status remains unchanged after apply",
+      "latest_acceptance_gate": "G03"
+    },
+    {
+      "id": "REQ-GOV-018",
+      "text": "Traceability to accepted evidence via stable evidence keys (EVD-…) resolved in the correct repository, release and gate context; evidence integrity and provenance verifiable; expiring CI artifacts never the sole long-term evidence",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA06",
+      "contributing_work_packages": [
+        "EA06"
+      ],
+      "principles": [
+        "P-32"
+      ],
+      "adrs": [
+        "0014",
+        "0028"
+      ],
+      "source": "R02-24, B-28",
+      "verification_id": "VT-GOV-018",
+      "verification_method": "I",
+      "verification": "Every evidence key resolves to retained, integrity-verifiable evidence outside the tree",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-ARC-001",
+      "text": "C4 context, container and deployment views up to date",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA01",
+      "contributing_work_packages": [
+        "EA01"
+      ],
+      "principles": [
+        "P-32"
+      ],
+      "adrs": [],
+      "source": "02",
+      "verification_id": "VT-ARC-001",
+      "verification_method": "R",
+      "verification": "Review",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-ARC-002",
+      "text": "Principles register with ID, definition, applicability, requirement, evidence",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA02",
+      "contributing_work_packages": [
+        "EA02"
+      ],
+      "principles": [
+        "P-32"
+      ],
+      "adrs": [],
+      "source": "02",
+      "verification_id": "VT-ARC-002",
+      "verification_method": "R",
+      "verification": "Review",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-ARC-003",
+      "text": "Capability catalogue with status model; instance status separated",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA01",
+      "contributing_work_packages": [
+        "EA01",
+        "EA05"
+      ],
+      "principles": [
+        "P-16"
+      ],
+      "adrs": [
+        "0017"
+      ],
+      "source": "02, 13",
+      "verification_id": "VT-ARC-003",
+      "verification_method": "T",
+      "verification": "Schema validation of manifest",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-ARC-004",
+      "text": "Capability and work package graphs machine-verified acyclic; unknown/unvalidated capability rejected",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR02",
+      "contributing_work_packages": [
+        "EA05",
+        "CR02"
+      ],
+      "principles": [
+        "P-05",
+        "P-16"
+      ],
+      "adrs": [
+        "0017",
+        "0027"
+      ],
+      "source": "02, 13",
+      "verification_id": "VT-ARC-004",
+      "verification_method": "T",
+      "verification": "Cycle fixture and unknown-capability fixture fail",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-ARC-005",
+      "text": "Ownership register: one owner per resource, conflicts fail CI",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF05",
+      "contributing_work_packages": [
+        "EA05",
+        "AF05"
+      ],
+      "principles": [
+        "P-17"
+      ],
+      "adrs": [
+        "0023"
+      ],
+      "source": "contract",
+      "verification_id": "VT-ARC-005",
+      "verification_method": "T",
+      "verification": "Conflict fixture fails",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-ARC-006",
+      "text": "Portability criteria PC-01–05 as review criteria",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA02",
+      "contributing_work_packages": [
+        "EA02"
+      ],
+      "principles": [
+        "P-39",
+        "P-40"
+      ],
+      "adrs": [],
+      "source": "02",
+      "verification_id": "VT-ARC-006",
+      "verification_method": "R",
+      "verification": "Review",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-ARC-007",
+      "text": "Explicit support matrix (Ubuntu 24.04 LTS and 26.04 LTS on amd64, single-node and multi-node; arm64 deferred); no support claim without validation; unsupported configurations rejected before mutation",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA04",
+      "contributing_work_packages": [
+        "EA04"
+      ],
+      "principles": [
+        "P-33"
+      ],
+      "adrs": [
+        "0008"
+      ],
+      "source": "02, B-06",
+      "verification_id": "VT-ARC-007",
+      "verification_method": "I",
+      "verification": "Inspection of support matrix; unsupported-platform fixture is rejected before mutation",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-ARC-008",
+      "text": "Reusable code without repo locators, owner names, repo IDs or product names",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR02",
+      "contributing_work_packages": [
+        "CR02"
+      ],
+      "principles": [
+        "P-35",
+        "P-36",
+        "P-38"
+      ],
+      "adrs": [],
+      "source": "02, owner",
+      "verification_id": "VT-ARC-008",
+      "verification_method": "T",
+      "verification": "Planted-locator fixture fails",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-ARC-009",
+      "text": "Structure separates source, templates/fixtures, instance config, evidence; no empty abstractions",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "RG01",
+      "contributing_work_packages": [
+        "RG01"
+      ],
+      "principles": [
+        "P-13",
+        "P-28"
+      ],
+      "adrs": [
+        "0014"
+      ],
+      "source": "02",
+      "verification_id": "VT-ARC-009",
+      "verification_method": "R",
+      "verification": "Structure review",
+      "latest_acceptance_gate": "G03"
+    },
+    {
+      "id": "REQ-ARC-010",
+      "text": "Machine-readable capability manifest available from EA05 onward",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA05",
+      "contributing_work_packages": [
+        "EA05"
+      ],
+      "principles": [
+        "P-15",
+        "P-16"
+      ],
+      "adrs": [
+        "0017"
+      ],
+      "source": "C-03",
+      "verification_id": "VT-ARC-010",
+      "verification_method": "T",
+      "verification": "Manifest validates against schema; status designed",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-ARC-011",
+      "text": "Typed dependency model; selection rules validated with positive and negative examples",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA05",
+      "contributing_work_packages": [
+        "EA05"
+      ],
+      "principles": [
+        "P-16",
+        "P-26"
+      ],
+      "adrs": [
+        "0027"
+      ],
+      "source": "R02-02, B-29",
+      "verification_id": "VT-ARC-011",
+      "verification_method": "T",
+      "verification": "All positive and negative examples; SEL-07 positive (X7, X9) and negative (N10, N11)",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-ARC-012",
+      "text": "All mandatory core work packages are ancestors of FA01; milestones monotonic; gates closed",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "RG04",
+      "contributing_work_packages": [
+        "EA05",
+        "RG04"
+      ],
+      "principles": [
+        "P-32"
+      ],
+      "adrs": [
+        "0027"
+      ],
+      "source": "R02-03",
+      "verification_id": "VT-ARC-012",
+      "verification_method": "T",
+      "verification": "Graph validation",
+      "latest_acceptance_gate": "G03"
+    },
+    {
+      "id": "REQ-ARC-013",
+      "text": "Network profile semantics: distinguish internal connectivity, multi-node, external ingress, external egress, public exposure and isolation; default deny preserved",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA05",
+      "contributing_work_packages": [
+        "EA05"
+      ],
+      "principles": [
+        "P-05",
+        "P-42"
+      ],
+      "adrs": [
+        "0027"
+      ],
+      "source": "R02-21",
+      "verification_id": "VT-ARC-013",
+      "verification_method": "T",
+      "verification": "Examples X6, N3, N6, N9; property tests over all valid profiles",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-ARC-014",
+      "text": "Eligibility for production or public exposure only via validation matrix records for the exact combination of capability, provider, OS, architecture, topology, release, configuration and required capability set; individual capability validation is not proof of a combination",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA05",
+      "contributing_work_packages": [
+        "EA05"
+      ],
+      "principles": [
+        "P-33",
+        "P-05"
+      ],
+      "adrs": [
+        "0017",
+        "0027"
+      ],
+      "source": "R02-22, B-24, B-29",
+      "verification_id": "VT-ARC-014",
+      "verification_method": "T",
+      "verification": "Examples X8, X9, N2, N7, N8, N10, N12",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-SEC-001",
+      "text": "STRIDE threat model for template, core and template supply chain",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA03",
+      "contributing_work_packages": [
+        "EA03"
+      ],
+      "principles": [
+        "P-01"
+      ],
+      "adrs": [
+        "0021"
+      ],
+      "source": "02",
+      "verification_id": "VT-SEC-001",
+      "verification_method": "R",
+      "verification": "Review",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-SEC-002",
+      "text": "Readiness unknown/stale/failed/reboot_required/unreachable blocks mutation",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "BF03",
+      "contributing_work_packages": [
+        "BF03",
+        "DF02"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [],
+      "source": "03",
+      "verification_id": "VT-SEC-002",
+      "verification_method": "T",
+      "verification": "Negative readiness tests",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-003",
+      "text": "Workflows with minimal permissions per job; default read-only",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR01",
+      "contributing_work_packages": [
+        "CR01"
+      ],
+      "principles": [
+        "P-03"
+      ],
+      "adrs": [
+        "0004"
+      ],
+      "source": "01, 03",
+      "verification_id": "VT-SEC-003",
+      "verification_method": "T",
+      "verification": "Policy check + negative workflow fixture",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-004",
+      "text": "Fork code never with secrets or write token; no privileged untrusted triggers",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR01",
+      "contributing_work_packages": [
+        "CR01"
+      ],
+      "principles": [
+        "P-02"
+      ],
+      "adrs": [
+        "0004"
+      ],
+      "source": "01, 03",
+      "verification_id": "VT-SEC-004",
+      "verification_method": "T",
+      "verification": "Policy check pull_request_target + fixture",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-005",
+      "text": "All actions and reusable workflows on full SHA",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR01",
+      "contributing_work_packages": [
+        "CR01"
+      ],
+      "principles": [
+        "P-07"
+      ],
+      "adrs": [
+        "0004"
+      ],
+      "source": "01, 03",
+      "verification_id": "VT-SEC-005",
+      "verification_method": "T",
+      "verification": "Setting sha_pinning_required + lint",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-006",
+      "text": "No curl-pipe-shell, TLS bypass or plaintext fallback",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF02",
+      "contributing_work_packages": [
+        "AF02",
+        "CR02"
+      ],
+      "principles": [
+        "P-06",
+        "P-07"
+      ],
+      "adrs": [
+        "0009"
+      ],
+      "source": "03",
+      "verification_id": "VT-SEC-006",
+      "verification_method": "T",
+      "verification": "Policy pattern test",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-007",
+      "text": "Strict host key verification, no TOFU",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF07",
+      "contributing_work_packages": [
+        "AF07",
+        "AF10"
+      ],
+      "principles": [
+        "P-02",
+        "P-03"
+      ],
+      "adrs": [
+        "0024"
+      ],
+      "source": "03",
+      "verification_id": "VT-SEC-007",
+      "verification_method": "T",
+      "verification": "Wrong/unknown host key fails",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-008",
+      "text": "Secrets never in extra-vars, logs, status or artifacts; redaction",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF07",
+      "contributing_work_packages": [
+        "AF07"
+      ],
+      "principles": [
+        "P-11"
+      ],
+      "adrs": [
+        "0019"
+      ],
+      "source": "03, 05",
+      "verification_id": "VT-SEC-008",
+      "verification_method": "T",
+      "verification": "Redaction test",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-009",
+      "text": "No arbitrary privileged extra-vars or plugins; allowlist",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF03",
+      "contributing_work_packages": [
+        "AF03"
+      ],
+      "principles": [
+        "P-03"
+      ],
+      "adrs": [
+        "0010"
+      ],
+      "source": "03",
+      "verification_id": "VT-SEC-009",
+      "verification_method": "T",
+      "verification": "Allowlist negative test",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-010",
+      "text": "Remote privilege management: dedicated automation account classified as root-equivalent; control via access to the identity (no root login, no agent forwarding, key management, sudo audit), not via illusory restriction",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF04",
+      "contributing_work_packages": [
+        "AF04",
+        "AF07"
+      ],
+      "principles": [
+        "P-03",
+        "P-02"
+      ],
+      "adrs": [
+        "0024"
+      ],
+      "source": "C-05, R02-25",
+      "verification_id": "VT-SEC-010",
+      "verification_method": "T",
+      "verification": "sshd/sudoers readback + negative login tests",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-011",
+      "text": "Runtime acquisition and activation rely only on TB-0 anchors",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF02",
+      "contributing_work_packages": [
+        "AF02"
+      ],
+      "principles": [
+        "P-05",
+        "P-06",
+        "P-07"
+      ],
+      "adrs": [
+        "0011"
+      ],
+      "source": "R02-07",
+      "verification_id": "VT-SEC-011",
+      "verification_method": "T",
+      "verification": "Acquisition on clean VM without trust installed by the runtime; hash mismatch fails",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-012",
+      "text": "No silent trust extension; every trust addition, rotation and revocation declared, planned, explicitly authorized and logged; no TLS verification bypass, plaintext fallback or trust on first use",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF07",
+      "contributing_work_packages": [
+        "AF07"
+      ],
+      "principles": [
+        "P-05",
+        "P-06"
+      ],
+      "adrs": [
+        "0011",
+        "0012"
+      ],
+      "source": "R02-07, B-16",
+      "verification_id": "VT-SEC-012",
+      "verification_method": "T",
+      "verification": "Undeclared CA/host key is rejected; unauthorized rotation or revocation is rejected",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-PRV-001",
+      "text": "Synthetic fixtures; no personal data in logs/status/tests",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF06",
+      "contributing_work_packages": [
+        "EA03",
+        "AF06"
+      ],
+      "principles": [
+        "P-09",
+        "P-10"
+      ],
+      "adrs": [
+        "0021"
+      ],
+      "source": "contract",
+      "verification_id": "VT-PRV-001",
+      "verification_method": "T",
+      "verification": "Redaction test + review",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SUP-001",
+      "text": "Runtime and dependencies pinned with hashes/digests from approved sources",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF02",
+      "contributing_work_packages": [
+        "AF02"
+      ],
+      "principles": [
+        "P-07",
+        "P-25"
+      ],
+      "adrs": [
+        "0009"
+      ],
+      "source": "03",
+      "verification_id": "VT-SUP-001",
+      "verification_method": "T",
+      "verification": "Hash mismatch fails",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SUP-002",
+      "text": "SBOM per release",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR03",
+      "contributing_work_packages": [
+        "CR03"
+      ],
+      "principles": [
+        "P-07"
+      ],
+      "adrs": [
+        "0018"
+      ],
+      "source": "02, 03",
+      "verification_id": "VT-SUP-002",
+      "verification_method": "I",
+      "verification": "SBOM artifact",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SUP-003",
+      "text": "Provenance/attestation according to target level",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR04",
+      "contributing_work_packages": [
+        "CR04"
+      ],
+      "principles": [
+        "P-07"
+      ],
+      "adrs": [
+        "0018"
+      ],
+      "source": "02, 03",
+      "verification_id": "VT-SUP-003",
+      "verification_method": "I",
+      "verification": "Attestation verification",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SUP-004",
+      "text": "Secret scanning in CI (Gitleaks) alongside push protection",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR03",
+      "contributing_work_packages": [
+        "CR03"
+      ],
+      "principles": [
+        "P-11"
+      ],
+      "adrs": [
+        "0018"
+      ],
+      "source": "03",
+      "verification_id": "VT-SUP-004",
+      "verification_method": "T",
+      "verification": "Synthetic secret fixture detected",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SUP-005",
+      "text": "Dependency scanning; CodeQL where applicable",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR03",
+      "contributing_work_packages": [
+        "CR03"
+      ],
+      "principles": [
+        "P-07"
+      ],
+      "adrs": [
+        "0018"
+      ],
+      "source": "03",
+      "verification_id": "VT-SUP-005",
+      "verification_method": "T",
+      "verification": "Scan jobs run on exact SHA",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SUP-006",
+      "text": "Re-enable Dependabot security updates only after established criteria and owner consent",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR06",
+      "contributing_work_packages": [
+        "CR06"
+      ],
+      "principles": [
+        "P-07",
+        "P-05"
+      ],
+      "adrs": [
+        "0004"
+      ],
+      "source": "C-08",
+      "verification_id": "VT-SUP-006",
+      "verification_method": "I",
+      "verification": "Criteria checklist + settings readback after re-enabling",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-CI-001",
+      "text": "CI: ShellCheck, shfmt, Bats, ansible-lint, yamllint, JSON-Schema, docs-lint",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR02",
+      "contributing_work_packages": [
+        "CR02"
+      ],
+      "principles": [
+        "P-29"
+      ],
+      "adrs": [],
+      "source": "03",
+      "verification_id": "VT-CI-001",
+      "verification_method": "T",
+      "verification": "Negative fixture per linter",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-CI-002",
+      "text": "Gates on exact SHA; required checks only after proven CI and consent",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR06",
+      "contributing_work_packages": [
+        "CR06"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [
+        "0004",
+        "0028"
+      ],
+      "source": "01, 03",
+      "verification_id": "VT-CI-002",
+      "verification_method": "I",
+      "verification": "Run on exact SHA; ruleset readback",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-CI-003",
+      "text": "OS behavior on real Ubuntu VMs; otherwise BLOCKED",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR05",
+      "contributing_work_packages": [
+        "CR05"
+      ],
+      "principles": [
+        "P-29"
+      ],
+      "adrs": [
+        "0015"
+      ],
+      "source": "03",
+      "verification_id": "VT-CI-003",
+      "verification_method": "D",
+      "verification": "VM run evidence",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-REL-001",
+      "text": "SemVer and release identity; first release dry run first",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR04",
+      "contributing_work_packages": [
+        "CR04"
+      ],
+      "principles": [
+        "P-25",
+        "P-33"
+      ],
+      "adrs": [
+        "0005",
+        "0006"
+      ],
+      "source": "03, 13",
+      "verification_id": "VT-REL-001",
+      "verification_method": "T",
+      "verification": "Dry-run evidence",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-REL-002",
+      "text": "No automatic release or privileged workflow in derived repo before instance acceptance",
+      "scope": "Certification",
+      "capability": "TPL",
+      "responsible_work_package": "TC05",
+      "contributing_work_packages": [
+        "TC03",
+        "TC05"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [
+        "0029"
+      ],
+      "source": "03, 13",
+      "verification_id": "VT-REL-002",
+      "verification_method": "T",
+      "verification": "Candidate template test",
+      "latest_acceptance_gate": "G-TC05"
+    },
+    {
+      "id": "REQ-REL-003",
+      "text": "Release, support and upgrade policy published and applied per release",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "CR04",
+      "contributing_work_packages": [
+        "CR04"
+      ],
+      "principles": [
+        "P-33"
+      ],
+      "adrs": [
+        "0006"
+      ],
+      "source": "C-10",
+      "verification_id": "VT-REL-003",
+      "verification_method": "I",
+      "verification": "Release checklist",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-001",
+      "text": "Ansible-first; no custom engine",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF01",
+      "contributing_work_packages": [
+        "AF01"
+      ],
+      "principles": [
+        "P-51",
+        "P-23"
+      ],
+      "adrs": [
+        "0007",
+        "0030"
+      ],
+      "source": "contract",
+      "verification_id": "VT-AUT-001",
+      "verification_method": "R",
+      "verification": "ansible-lint + review",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-002",
+      "text": "Thin Bash entrypoints; no existing Bash framework",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "BF01",
+      "contributing_work_packages": [
+        "BF01",
+        "DF01"
+      ],
+      "principles": [
+        "P-51",
+        "P-28"
+      ],
+      "adrs": [
+        "0007"
+      ],
+      "source": "02, owner",
+      "verification_id": "VT-AUT-002",
+      "verification_method": "T",
+      "verification": "Bats + size check",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-003",
+      "text": "Isolated pinned runtime; read-only/dry run installs nothing",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF02",
+      "contributing_work_packages": [
+        "AF02"
+      ],
+      "principles": [
+        "P-25"
+      ],
+      "adrs": [
+        "0009"
+      ],
+      "source": "03",
+      "verification_id": "VT-AUT-003",
+      "verification_method": "T",
+      "verification": "Offline mode test",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-004",
+      "text": "Schemas reject unknown/duplicate keys; precedence documented",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF03",
+      "contributing_work_packages": [
+        "AF03"
+      ],
+      "principles": [
+        "P-18",
+        "P-05"
+      ],
+      "adrs": [
+        "0010"
+      ],
+      "source": "03",
+      "verification_id": "VT-AUT-004",
+      "verification_method": "T",
+      "verification": "Negative schema tests",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-005",
+      "text": "Same roles single-node (local) and multi-node (SSH)",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF04",
+      "contributing_work_packages": [
+        "AF04",
+        "BF04",
+        "DF04"
+      ],
+      "principles": [
+        "P-42",
+        "P-52"
+      ],
+      "adrs": [
+        "0024"
+      ],
+      "source": "03",
+      "verification_id": "VT-AUT-005",
+      "verification_method": "D",
+      "verification": "Single + ≥2 VMs",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-006",
+      "text": "Per-host lock shared by bootstrap/deploy",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF05",
+      "contributing_work_packages": [
+        "AF05"
+      ],
+      "principles": [
+        "P-47"
+      ],
+      "adrs": [
+        "0013"
+      ],
+      "source": "03",
+      "verification_id": "VT-AUT-006",
+      "verification_method": "T",
+      "verification": "Parallel run test",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-007",
+      "text": "Atomic status per node + overall report; invalidation on error/reboot/drift",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF06",
+      "contributing_work_packages": [
+        "AF06"
+      ],
+      "principles": [
+        "P-30",
+        "P-05"
+      ],
+      "adrs": [
+        "0013"
+      ],
+      "source": "03",
+      "verification_id": "VT-AUT-007",
+      "verification_method": "T",
+      "verification": "Interruption test",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-008",
+      "text": "Idempotence and drift detection",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF09",
+      "contributing_work_packages": [
+        "AF09"
+      ],
+      "principles": [
+        "P-24"
+      ],
+      "adrs": [],
+      "source": "03",
+      "verification_id": "VT-AUT-008",
+      "verification_method": "D",
+      "verification": "Second run changed=0",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-009",
+      "text": "Check mode not as universal dry run; explicit plan output",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF09",
+      "contributing_work_packages": [
+        "AF09"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [],
+      "source": "03",
+      "verification_id": "VT-AUT-009",
+      "verification_method": "R",
+      "verification": "Review plan output",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-010",
+      "text": "Backup/rollback only where tested",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF08",
+      "contributing_work_packages": [
+        "AF08"
+      ],
+      "principles": [
+        "P-31"
+      ],
+      "adrs": [],
+      "source": "03",
+      "verification_id": "VT-AUT-010",
+      "verification_method": "T",
+      "verification": "Restore test of documented paths",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-011",
+      "text": "Idempotence independently verified via state snapshot outside Ansible",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF09",
+      "contributing_work_packages": [
+        "AF09",
+        "AF10"
+      ],
+      "principles": [
+        "P-24",
+        "P-29"
+      ],
+      "adrs": [],
+      "source": "C-07",
+      "verification_id": "VT-AUT-011",
+      "verification_method": "D",
+      "verification": "Snapshot before/after second run and after reboot identical",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-012",
+      "text": "Shared-resource locks on owner host, fixed order, fail-closed timeout, no forced release without authorization",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF05",
+      "contributing_work_packages": [
+        "AF05"
+      ],
+      "principles": [
+        "P-17",
+        "P-47"
+      ],
+      "adrs": [
+        "0013",
+        "0023"
+      ],
+      "source": "C-06",
+      "verification_id": "VT-AUT-012",
+      "verification_method": "T",
+      "verification": "Concurrent runs on shared resource; deadlock test",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-AUT-013",
+      "text": "Unknown execution status after connection loss blocks conflicting runs; independent lock/process check; forced recovery only with explicit authorization",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF05",
+      "contributing_work_packages": [
+        "AF05",
+        "AF10"
+      ],
+      "principles": [
+        "P-05",
+        "P-47"
+      ],
+      "adrs": [
+        "0013"
+      ],
+      "source": "R02-23",
+      "verification_id": "VT-AUT-013",
+      "verification_method": "T",
+      "verification": "Network interruption with remote process still active; second run refused; forced release without authorization refused",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-SEC-013",
+      "text": "Trusted initial provisioning of machine and automation identity is an architectural precondition (AV-01/AV-02)",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF04",
+      "contributing_work_packages": [
+        "AF04",
+        "BF02"
+      ],
+      "principles": [
+        "P-02",
+        "P-06"
+      ],
+      "adrs": [
+        "0024"
+      ],
+      "source": "R02-25",
+      "verification_id": "VT-SEC-013",
+      "verification_method": "T",
+      "verification": "Unregistered host or identity is rejected; no first access via unauthenticated channel",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-BOOT-001",
+      "text": "Bootstrap phases init/preflight/plan/confirmation/backup/roles/validation/reboot/status",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "BF02",
+      "contributing_work_packages": [
+        "BF02"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [],
+      "source": "03",
+      "verification_id": "VT-BOOT-001",
+      "verification_method": "D",
+      "verification": "VM demonstration",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-BOOT-002",
+      "text": "Reboot-required detected and blocking",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "BF03",
+      "contributing_work_packages": [
+        "BF03"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [],
+      "source": "03",
+      "verification_id": "VT-BOOT-002",
+      "verification_method": "D",
+      "verification": "VM demonstration",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-BOOT-003",
+      "text": "Bounded time plausibility before trust use; time trust level in status",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "BF02",
+      "contributing_work_packages": [
+        "BF02",
+        "AF07"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [
+        "0011"
+      ],
+      "source": "R02-07",
+      "verification_id": "VT-BOOT-003",
+      "verification_method": "T",
+      "verification": "Clock outside bounds fails closed",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-DEP-001",
+      "text": "Deploy checks readiness of all relevant nodes and services",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "DF02",
+      "contributing_work_packages": [
+        "DF02"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [],
+      "source": "03",
+      "verification_id": "VT-DEP-001",
+      "verification_method": "D",
+      "verification": "Negative test",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-DEP-002",
+      "text": "Placement-independent endpoint; synthetic service A→B with cutover and recovery",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "DF03",
+      "contributing_work_packages": [
+        "DF03",
+        "DF04"
+      ],
+      "principles": [
+        "P-53"
+      ],
+      "adrs": [],
+      "source": "03",
+      "verification_id": "VT-DEP-002",
+      "verification_method": "D",
+      "verification": "Relocation test",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-CTR-001",
+      "text": "Contracts in JSON Schema (capability, identity, endpoint, protocol, auth, owner, lifecycle, health, compatibility)",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA05",
+      "contributing_work_packages": [
+        "EA05"
+      ],
+      "principles": [
+        "P-18"
+      ],
+      "adrs": [
+        "0020"
+      ],
+      "source": "03",
+      "verification_id": "VT-CTR-001",
+      "verification_method": "T",
+      "verification": "Schema fixtures",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-CTR-002",
+      "text": "Interfaces without concrete providers in core",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA05",
+      "contributing_work_packages": [
+        "EA05"
+      ],
+      "principles": [
+        "P-39"
+      ],
+      "adrs": [
+        "0020"
+      ],
+      "source": "03",
+      "verification_id": "VT-CTR-002",
+      "verification_method": "R",
+      "verification": "Review",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-CTR-003",
+      "text": "One health/readiness contract",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF06",
+      "contributing_work_packages": [
+        "AF06"
+      ],
+      "principles": [
+        "P-15"
+      ],
+      "adrs": [
+        "0020"
+      ],
+      "source": "analysis",
+      "verification_id": "VT-CTR-003",
+      "verification_method": "R",
+      "verification": "Review",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-TST-001",
+      "text": "Negative test for every security control",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF10",
+      "contributing_work_packages": [
+        "EA06",
+        "AF10"
+      ],
+      "principles": [
+        "P-29"
+      ],
+      "adrs": [],
+      "source": "02, 03",
+      "verification_id": "VT-TST-001",
+      "verification_method": "T",
+      "verification": "Matrix coverage",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-TST-002",
+      "text": "Test status/fixtures cannot issue production status",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "AF06",
+      "contributing_work_packages": [
+        "AF06",
+        "AF10"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [
+        "0017"
+      ],
+      "source": "03",
+      "verification_id": "VT-TST-002",
+      "verification_method": "T",
+      "verification": "Fixture attempt fails",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-TST-003",
+      "text": "Integrated core acceptance: all applicable requirements with latest acceptance gate ≤ G06 demonstrably PASS on one exact SHA",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "FA01",
+      "contributing_work_packages": [
+        "FA01"
+      ],
+      "principles": [
+        "P-32",
+        "P-05"
+      ],
+      "adrs": [
+        "0028"
+      ],
+      "source": "02, 03, R02-27",
+      "verification_id": "VT-TST-003",
+      "verification_method": "I",
+      "verification": "G06 report with requirement-VT-evidence matrix on exact SHA",
+      "latest_acceptance_gate": "G06"
+    },
+    {
+      "id": "REQ-OPS-001",
+      "text": "Framework for SLO/RTO/RPO and risk acceptance",
+      "scope": "Core",
+      "capability": "CORE",
+      "responsible_work_package": "EA04",
+      "contributing_work_packages": [
+        "EA04"
+      ],
+      "principles": [
+        "P-31"
+      ],
+      "adrs": [],
+      "source": "02",
+      "verification_id": "VT-OPS-001",
+      "verification_method": "R",
+      "verification": "Review",
+      "latest_acceptance_gate": "G02"
+    },
+    {
+      "id": "REQ-TPL-001",
+      "text": "Certified manifest with versions, dependencies, OS/topology, status, required tests",
+      "scope": "Certification",
+      "capability": "TPL",
+      "responsible_work_package": "TC01",
+      "contributing_work_packages": [
+        "TC01"
+      ],
+      "principles": [
+        "P-16"
+      ],
+      "adrs": [
+        "0017",
+        "0029"
+      ],
+      "source": "13",
+      "verification_id": "VT-TPL-001",
+      "verification_method": "T",
+      "verification": "Schema validation",
+      "latest_acceptance_gate": "G-TC05"
+    },
+    {
+      "id": "REQ-TPL-002",
+      "text": "Reusable planning automation in the template (TC04) based on manifests without instance IDs",
+      "scope": "Certification",
+      "capability": "TPL",
+      "responsible_work_package": "TC04",
+      "contributing_work_packages": [
+        "RG04",
+        "TC04"
+      ],
+      "principles": [
+        "P-36"
+      ],
+      "adrs": [
+        "0016"
+      ],
+      "source": "02, 13",
+      "verification_id": "VT-TPL-002",
+      "verification_method": "T",
+      "verification": "Candidate test: plan/apply/verify in test repo without duplicates",
+      "latest_acceptance_gate": "G-TC05"
+    },
+    {
+      "id": "REQ-TPL-003",
+      "text": "Template maintenance and instance workflows separated",
+      "scope": "Certification",
+      "capability": "TPL",
+      "responsible_work_package": "TC03",
+      "contributing_work_packages": [
+        "TC03"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [
+        "0029"
+      ],
+      "source": "13",
+      "verification_id": "VT-TPL-003",
+      "verification_method": "T",
+      "verification": "Workflow inventory of candidate",
+      "latest_acceptance_gate": "G-TC05"
+    },
+    {
+      "id": "REQ-TPL-004",
+      "text": "is_template only after TC06 and owner acceptance",
+      "scope": "Certification",
+      "capability": "TPL",
+      "responsible_work_package": "TC06",
+      "contributing_work_packages": [
+        "TC06"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [
+        "0029"
+      ],
+      "source": "01, 13",
+      "verification_id": "VT-TPL-004",
+      "verification_method": "I",
+      "verification": "Readback",
+      "latest_acceptance_gate": "G-TC06"
+    },
+    {
+      "id": "REQ-TPL-005",
+      "text": "Candidate test: new root commit, nothing operational inherited, onboarding 2× without duplicates",
+      "scope": "Certification",
+      "capability": "TPL",
+      "responsible_work_package": "TC05",
+      "contributing_work_packages": [
+        "TC05"
+      ],
+      "principles": [
+        "P-24"
+      ],
+      "adrs": [
+        "0029"
+      ],
+      "source": "13",
+      "verification_id": "VT-TPL-005",
+      "verification_method": "D",
+      "verification": "Candidate run",
+      "latest_acceptance_gate": "G-TC05"
+    },
+    {
+      "id": "REQ-TPL-006",
+      "text": "Official source remains uncertified until all mandatory criteria PASS; candidate separate and separately authorized",
+      "scope": "Certification",
+      "capability": "TPL",
+      "responsible_work_package": "TC06",
+      "contributing_work_packages": [
+        "TC05",
+        "TC06"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [
+        "0029"
+      ],
+      "source": "R02-05",
+      "verification_id": "VT-TPL-006",
+      "verification_method": "I",
+      "verification": "Status readback + authorization dossier",
+      "latest_acceptance_gate": "G-TC06"
+    },
+    {
+      "id": "REQ-INI-001",
+      "text": "Derived repo executes settings baseline itself",
+      "scope": "Instance",
+      "capability": "INIT",
+      "responsible_work_package": "INIT-B",
+      "contributing_work_packages": [
+        "INIT-B"
+      ],
+      "principles": [
+        "P-06"
+      ],
+      "adrs": [
+        "0029"
+      ],
+      "source": "00, 14",
+      "verification_id": "VT-INI-001",
+      "verification_method": "I",
+      "verification": "Settings readback of target repo",
+      "latest_acceptance_gate": "G-INIT"
+    },
+    {
+      "id": "REQ-INI-002",
+      "text": "Selection proposal from requirements and risk obligations; no automatic installation",
+      "scope": "Instance",
+      "capability": "INIT",
+      "responsible_work_package": "INIT-A",
+      "contributing_work_packages": [
+        "INIT-A"
+      ],
+      "principles": [
+        "P-16"
+      ],
+      "adrs": [
+        "0027"
+      ],
+      "source": "14",
+      "verification_id": "VT-INI-002",
+      "verification_method": "R",
+      "verification": "Selection validation",
+      "latest_acceptance_gate": "G-INIT"
+    },
+    {
+      "id": "REQ-INI-003",
+      "text": "Source and target SHA recorded; source unchanged",
+      "scope": "Instance",
+      "capability": "INIT",
+      "responsible_work_package": "INIT-B",
+      "contributing_work_packages": [
+        "INIT-B"
+      ],
+      "principles": [
+        "P-32"
+      ],
+      "adrs": [],
+      "source": "14",
+      "verification_id": "VT-INI-003",
+      "verification_method": "I",
+      "verification": "SHA readback",
+      "latest_acceptance_gate": "G-INIT"
+    },
+    {
+      "id": "REQ-NET-001",
+      "text": "Central declarative network policy contract; deploy does not change the firewall itself",
+      "scope": "Capability",
+      "capability": "NET",
+      "responsible_work_package": "NF02",
+      "contributing_work_packages": [
+        "NF02",
+        "NF11"
+      ],
+      "principles": [
+        "P-15",
+        "P-18"
+      ],
+      "adrs": [],
+      "source": "04",
+      "verification_id": "VT-NET-001",
+      "verification_method": "T",
+      "verification": "Contract test",
+      "latest_acceptance_gate": "G-NET"
+    },
+    {
+      "id": "REQ-NET-002",
+      "text": "nftables default-deny, one owner, atomic activation",
+      "scope": "Capability",
+      "capability": "NET",
+      "responsible_work_package": "NF07",
+      "contributing_work_packages": [
+        "NF07"
+      ],
+      "principles": [
+        "P-05",
+        "P-17"
+      ],
+      "adrs": [],
+      "source": "04",
+      "verification_id": "VT-NET-002",
+      "verification_method": "T",
+      "verification": "Effective policy test",
+      "latest_acceptance_gate": "G-NET"
+    },
+    {
+      "id": "REQ-NET-003",
+      "text": "Remote network mutation only with independent recovery route and tested rollback",
+      "scope": "Capability",
+      "capability": "NET",
+      "responsible_work_package": "NF03",
+      "contributing_work_packages": [
+        "NF03"
+      ],
+      "principles": [
+        "P-31"
+      ],
+      "adrs": [],
+      "source": "04",
+      "verification_id": "VT-NET-003",
+      "verification_method": "D",
+      "verification": "Rollback test",
+      "latest_acceptance_gate": "G-NET"
+    },
+    {
+      "id": "REQ-NET-004",
+      "text": "DNSSEC validation, DoT to approved upstreams, no plaintext fallback",
+      "scope": "Capability",
+      "capability": "NET",
+      "responsible_work_package": "NF05",
+      "contributing_work_packages": [
+        "NF05"
+      ],
+      "principles": [
+        "P-06"
+      ],
+      "adrs": [],
+      "source": "04",
+      "verification_id": "VT-NET-004",
+      "verification_method": "T",
+      "verification": "Positive/negative DNS tests",
+      "latest_acceptance_gate": "G-NET"
+    },
+    {
+      "id": "REQ-NET-005",
+      "text": "Authenticated NTS time; untrusted time blocks critical mutations",
+      "scope": "Capability",
+      "capability": "NET",
+      "responsible_work_package": "NF06",
+      "contributing_work_packages": [
+        "NF06"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [
+        "0011"
+      ],
+      "source": "04",
+      "verification_id": "VT-NET-005",
+      "verification_method": "T",
+      "verification": "NTS tests",
+      "latest_acceptance_gate": "G-NET"
+    },
+    {
+      "id": "REQ-NET-006",
+      "text": "Optional forward proxy without TLS interception; fail closed",
+      "scope": "Capability",
+      "capability": "NET",
+      "responsible_work_package": "NF08",
+      "contributing_work_packages": [
+        "NF08"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [],
+      "source": "04",
+      "verification_id": "VT-NET-006",
+      "verification_method": "T",
+      "verification": "Proxy ACL tests",
+      "latest_acceptance_gate": "G-NET"
+    },
+    {
+      "id": "REQ-IDT-001",
+      "text": "Unique host/service identity",
+      "scope": "Capability",
+      "capability": "IDT",
+      "responsible_work_package": "IT02",
+      "contributing_work_packages": [
+        "IT02",
+        "IT03"
+      ],
+      "principles": [
+        "P-48"
+      ],
+      "adrs": [
+        "0024"
+      ],
+      "source": "05",
+      "verification_id": "VT-IDT-001",
+      "verification_method": "T",
+      "verification": "Identity tests",
+      "latest_acceptance_gate": "G-IDT"
+    },
+    {
+      "id": "REQ-IDT-002",
+      "text": "Secrets provider behind contract with rotation and revocation",
+      "scope": "Capability",
+      "capability": "IDT",
+      "responsible_work_package": "IT04",
+      "contributing_work_packages": [
+        "IT04"
+      ],
+      "principles": [
+        "P-11"
+      ],
+      "adrs": [
+        "0019"
+      ],
+      "source": "05",
+      "verification_id": "VT-IDT-002",
+      "verification_method": "T",
+      "verification": "Rotation test",
+      "latest_acceptance_gate": "G-IDT"
+    },
+    {
+      "id": "REQ-IDT-003",
+      "text": "Outage of IdP/provider is not a bypass",
+      "scope": "Capability",
+      "capability": "IDT",
+      "responsible_work_package": "IT05",
+      "contributing_work_packages": [
+        "IT05"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [],
+      "source": "05",
+      "verification_id": "VT-IDT-003",
+      "verification_method": "T",
+      "verification": "Outage test",
+      "latest_acceptance_gate": "G-IDT"
+    },
+    {
+      "id": "REQ-SYS-001",
+      "text": "OS baseline with exception register and ADR per deviation",
+      "scope": "Capability",
+      "capability": "SYS",
+      "responsible_work_package": "SS01",
+      "contributing_work_packages": [
+        "SS01"
+      ],
+      "principles": [
+        "P-06"
+      ],
+      "adrs": [],
+      "source": "06",
+      "verification_id": "VT-SYS-001",
+      "verification_method": "R",
+      "verification": "Register review",
+      "latest_acceptance_gate": "G-SYS"
+    },
+    {
+      "id": "REQ-SYS-002",
+      "text": "Audit distinguishes fail/not-applicable/invalid",
+      "scope": "Capability",
+      "capability": "SYS",
+      "responsible_work_package": "SS06",
+      "contributing_work_packages": [
+        "SS06"
+      ],
+      "principles": [
+        "P-29"
+      ],
+      "adrs": [],
+      "source": "06",
+      "verification_id": "VT-SYS-002",
+      "verification_method": "T",
+      "verification": "Audit parsing test",
+      "latest_acceptance_gate": "G-SYS"
+    },
+    {
+      "id": "REQ-SYS-003",
+      "text": "No destructive or paid change without approval",
+      "scope": "Capability",
+      "capability": "SYS",
+      "responsible_work_package": "SS03",
+      "contributing_work_packages": [
+        "SS03"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [],
+      "source": "06",
+      "verification_id": "VT-SYS-003",
+      "verification_method": "R",
+      "verification": "Review",
+      "latest_acceptance_gate": "G-SYS"
+    },
+    {
+      "id": "REQ-CMP-001",
+      "text": "Workload contract",
+      "scope": "Capability",
+      "capability": "CMP",
+      "responsible_work_package": "CO01",
+      "contributing_work_packages": [
+        "CO01"
+      ],
+      "principles": [
+        "P-18"
+      ],
+      "adrs": [
+        "0020"
+      ],
+      "source": "07",
+      "verification_id": "VT-CMP-001",
+      "verification_method": "T",
+      "verification": "Contract test",
+      "latest_acceptance_gate": "G-CMP"
+    },
+    {
+      "id": "REQ-CMP-002",
+      "text": "No privileged container/host network without ADR; no nftables/proxy bypass",
+      "scope": "Capability",
+      "capability": "CMP",
+      "responsible_work_package": "CO03",
+      "contributing_work_packages": [
+        "CO03"
+      ],
+      "principles": [
+        "P-03"
+      ],
+      "adrs": [],
+      "source": "07",
+      "verification_id": "VT-CMP-002",
+      "verification_method": "T",
+      "verification": "Bypass test",
+      "latest_acceptance_gate": "G-CMP"
+    },
+    {
+      "id": "REQ-DAT-001",
+      "text": "Data classification, ownership, retention",
+      "scope": "Capability",
+      "capability": "DAT",
+      "responsible_work_package": "DS01",
+      "contributing_work_packages": [
+        "DS01"
+      ],
+      "principles": [
+        "P-10"
+      ],
+      "adrs": [],
+      "source": "08",
+      "verification_id": "VT-DAT-001",
+      "verification_method": "R",
+      "verification": "Review",
+      "latest_acceptance_gate": "G-DAT"
+    },
+    {
+      "id": "REQ-DAT-002",
+      "text": "Data and recovery accepted together for stateful systems",
+      "scope": "Capability",
+      "capability": "DAT",
+      "responsible_work_package": "DS05",
+      "contributing_work_packages": [
+        "DS05",
+        "RR06"
+      ],
+      "principles": [
+        "P-31"
+      ],
+      "adrs": [
+        "0027"
+      ],
+      "source": "00, 08, 10",
+      "verification_id": "VT-DAT-002",
+      "verification_method": "T",
+      "verification": "Acceptance group AG-01",
+      "latest_acceptance_gate": "G-AG01"
+    },
+    {
+      "id": "REQ-OBS-001",
+      "text": "Observability extends AF06 schema",
+      "scope": "Capability",
+      "capability": "OBS",
+      "responsible_work_package": "OB01",
+      "contributing_work_packages": [
+        "OB01"
+      ],
+      "principles": [
+        "P-15"
+      ],
+      "adrs": [
+        "0020"
+      ],
+      "source": "09",
+      "verification_id": "VT-OBS-001",
+      "verification_method": "R",
+      "verification": "Review",
+      "latest_acceptance_gate": "G-OBS"
+    },
+    {
+      "id": "REQ-OBS-002",
+      "text": "Mandatory audit fail closed; telemetry degrades",
+      "scope": "Capability",
+      "capability": "OBS",
+      "responsible_work_package": "OB02",
+      "contributing_work_packages": [
+        "OB02"
+      ],
+      "principles": [
+        "P-05"
+      ],
+      "adrs": [],
+      "source": "09",
+      "verification_id": "VT-OBS-002",
+      "verification_method": "T",
+      "verification": "Collector-down test",
+      "latest_acceptance_gate": "G-OBS"
+    },
+    {
+      "id": "REQ-RES-001",
+      "text": "RPO/RTO measured via restore on clean node",
+      "scope": "Capability",
+      "capability": "RES",
+      "responsible_work_package": "RR03",
+      "contributing_work_packages": [
+        "RR03"
+      ],
+      "principles": [
+        "P-31"
+      ],
+      "adrs": [],
+      "source": "10",
+      "verification_id": "VT-RES-001",
+      "verification_method": "D",
+      "verification": "Restore exercise",
+      "latest_acceptance_gate": "G-RES"
+    },
+    {
+      "id": "REQ-APP-001",
+      "text": "platform/ standalone build; deploy consumes validated artifact",
+      "scope": "Capability",
+      "capability": "APP",
+      "responsible_work_package": "AE03",
+      "contributing_work_packages": [
+        "AE03"
+      ],
+      "principles": [
+        "P-13"
+      ],
+      "adrs": [],
+      "source": "11",
+      "verification_id": "VT-APP-001",
+      "verification_method": "T",
+      "verification": "Build test",
+      "latest_acceptance_gate": "G-APP"
+    },
+    {
+      "id": "REQ-LCM-001",
+      "text": "Runbooks with owner, stop conditions, evidence; no confidential data in GitHub",
+      "scope": "Capability",
+      "capability": "OPS",
+      "responsible_work_package": "OL06",
+      "contributing_work_packages": [
+        "OL06"
+      ],
+      "principles": [
+        "P-12"
+      ],
+      "adrs": [],
+      "source": "12",
+      "verification_id": "VT-LCM-001",
+      "verification_method": "R",
+      "verification": "Exercise",
+      "latest_acceptance_gate": "G-OPS"
+    }
+  ]
+}

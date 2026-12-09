@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "resources": [
+    {
+      "resource": "Common managed trust contract and system truststore",
+      "owner_work_package": "AF07",
+      "consumers": [
+        "AF02",
+        "NF04",
+        "IT03"
+      ],
+      "rule": "Sole owner; consumers declare trust needs through the trust contract",
+      "decision": "B-16"
+    },
+    {
+      "resource": "Ansible runtime (virtual environment and lockfile)",
+      "owner_work_package": "AF02",
+      "consumers": [
+        "AF03",
+        "BF01",
+        "DF01"
+      ],
+      "rule": "Acquired and activated only through trust boundary TB-0 to TB-4",
+      "decision": "ADR-0011"
+    },
+    {
+      "resource": "Host and shared-resource locks and lock records",
+      "owner_work_package": "AF05",
+      "consumers": [
+        "BF04",
+        "DF04"
+      ],
+      "rule": "Unknown execution state blocks conflicting runs",
+      "decision": "ADR-0013"
+    },
+    {
+      "resource": "Capability manifest",
+      "owner_work_package": "EA05",
+      "consumers": [
+        "CR02",
+        "TC01"
+      ],
+      "rule": "Single source of capabilities, dependencies, profiles, selection rules and validation matrix",
+      "decision": "B-24"
+    },
+    {
+      "resource": "Requirements, ADR and decision registers",
+      "owner_work_package": "EA04",
+      "consumers": [
+        "EA06",
+        "RG04"
+      ],
+      "rule": "Stable identifiers; changes only through reviewed pull requests",
+      "decision": "ADR-0026"
+    },
+    {
+      "resource": "Evidence key catalogue and acceptance policy",
+      "owner_work_package": "EA06",
+      "consumers": [
+        "RG01",
+        "RG04",
+        "FA01"
+      ],
+      "rule": "Evidence keys only in Git; evidence in GitHub-native records",
+      "decision": "B-28"
+    },
+    {
+      "resource": "GitHub planning metadata",
+      "owner_work_package": "RG04",
+      "consumers": [
+        "TC04"
+      ],
+      "rule": "Changed only through plan, apply and verify against an accepted manifest SHA",
+      "decision": "B-27"
+    }
+  ]
+}

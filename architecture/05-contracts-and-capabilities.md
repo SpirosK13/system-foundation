@@ -1,0 +1,323 @@
+# Contracts and Capability Architecture
+
+| Attribute | Value |
+|---|---|
+| Work package | EA05 |
+| Document version | 1.0.0 |
+| Status | Architecture accepted at G01; this publication is pending G02 acceptance |
+| Purpose | Contract definitions, resource ownership, capability manifest, dependency and profile model, selection rules, validation matrix and runtime contracts |
+
+## Contract definitions
+
+All machine-readable registers and the capability manifest are validated against JSON Schema (draft 2020-12) definitions in [`contracts/`](../contracts/). The data files are JSON, which is also valid YAML 1.2; the final configuration language remains ADR-0010 (Proposed).
+
+| Schema | Validates |
+|---|---|
+| [`capability-manifest.schema.json`](../contracts/capability-manifest.schema.json) | [`template/manifest.json`](../template/manifest.json) |
+| [`selection-fixtures.schema.json`](../contracts/selection-fixtures.schema.json) | [`tests/fixtures/selection-examples.json`](../tests/fixtures/selection-examples.json) |
+| [`profile.schema.json`](../contracts/profile.schema.json) | A system profile |
+| [`validation-record.schema.json`](../contracts/validation-record.schema.json) | One validation matrix record |
+| [`requirements-register.schema.json`](../contracts/requirements-register.schema.json) | [`registers/requirements.json`](registers/requirements.json) |
+| [`adr-register.schema.json`](../contracts/adr-register.schema.json) | [`registers/adrs.json`](registers/adrs.json) |
+| [`decision-register.schema.json`](../contracts/decision-register.schema.json) | [`registers/decisions.json`](registers/decisions.json) |
+| [`principles-register.schema.json`](../contracts/principles-register.schema.json) | [`registers/principles.json`](registers/principles.json) |
+| [`work-packages.schema.json`](../contracts/work-packages.schema.json) | [`registers/work-packages.json`](registers/work-packages.json) |
+| [`resource-ownership.schema.json`](../contracts/resource-ownership.schema.json) | [`registers/ownership.json`](registers/ownership.json) |
+
+## Resource ownership
+
+Every managed resource has exactly one owner work package (ADR-0023). Consumers use the owner's contract and never modify the resource directly.
+
+| Resource | Owner | Consumers | Rule | Decision |
+|---|---|---|---|---|
+| Common managed trust contract and system truststore | AF07 | AF02, NF04, IT03 | Sole owner; consumers declare trust needs through the trust contract | B-16 |
+| Ansible runtime (virtual environment and lockfile) | AF02 | AF03, BF01, DF01 | Acquired and activated only through trust boundary TB-0 to TB-4 | ADR-0011 |
+| Host and shared-resource locks and lock records | AF05 | BF04, DF04 | Unknown execution state blocks conflicting runs | ADR-0013 |
+| Capability manifest | EA05 | CR02, TC01 | Single source of capabilities, dependencies, profiles, selection rules and validation matrix | B-24 |
+| Requirements, ADR and decision registers | EA04 | EA06, RG04 | Stable identifiers; changes only through reviewed pull requests | ADR-0026 |
+| Evidence key catalogue and acceptance policy | EA06 | RG01, RG04, FA01 | Evidence keys only in Git; evidence in GitHub-native records | B-28 |
+| GitHub planning metadata | RG04 | TC04 | Changed only through plan, apply and verify against an accepted manifest SHA | B-27 |
+
+## Capability manifest
+
+The machine-readable manifest (`template/manifest.json`, all statuses `designed`) is drawn up in **EA05**, together with the schema, the dependency types and the selection rules. CR02 validates it in CI. TC01 adds certification data (required tests, support matrix per capability); it does not redefine the manifest.
+
+Capability selection never grants installation authorization. Installation of any selected capability requires its own authorized work package.
+
+## Dependency model
+
+| Type | Meaning | Form | Must be acyclic |
+|---|---|---|---|
+| **Build** | Capability uses code/contracts of another in order to be built | Always valid | Yes |
+| **Runtime** | Capability needs the other in order to run | Always valid | Yes |
+| **Conditional** | Runtime dependency that applies only if profile attributes are true | `cap → dep when [attributes]` | Yes (union of all conditions) |
+| **Acceptance** | Capabilities are accepted together in one gate; no build or run order | Undirected group | N.A. |
+
+There are no unconditional runtime dependencies between L2–L4 capabilities: all exist only conditionally. That keeps selections minimal.
+
+| Capability | Name | Layer | Obligation | Build | Conditional (runtime) |
+|---|---|---|---|---|---|
+| CORE | Mandatory engineering foundation (L1) | L1 | Mandatory | — | — |
+| NET | Network Foundation | L2 | Conditionally mandatory | CORE | SYS when production; IDT when production+multi_node |
+| IDT | Identity & Trust | L2 | Conditionally mandatory | CORE | — |
+| SYS | System Security | L2 | Conditionally mandatory | CORE | — |
+| CMP | Compute | L2 | Optional | CORE | SYS when production; NET when networked; IDT when production |
+| DAT | Data & Storage | L2 | Conditionally mandatory | CORE | IDT when remote_data_access; NET when remote_data_access |
+| OBS | Observability | L2 | Conditionally mandatory | CORE | — |
+| RES | Resilience & Recovery | L2 | Conditionally mandatory | CORE | DAT when stateful; IDT when production; OBS when production |
+| APP | Application Engineering | L3 | Optional | CORE | CMP when deploy_workload; DAT when stateful |
+| OPS | Operations & Lifecycle | L4 | Conditionally mandatory | CORE | OBS when production; RES when stateful+production; SYS when production |
+| TPL | Template Certification | L5 | Mandatory before template flag | CORE | — |
+| INIT | System Repo Initialization | L6 | Mandatory per instance | CORE | — |
+
+Acceptance groups:
+
+| Group | Capabilities | When | Note |
+|---|---|---|---|
+| AG-01 | DAT, RES | stateful | Accept data and recovery together for stateful systems |
+
+Acceptance dependencies (gate accepted beforehand; no build or installation relation):
+
+| Capability | Required gate | Note |
+|---|---|---|
+| NET | G06 | Core acceptance before capability acceptance |
+| IDT | G06 | Core acceptance before capability acceptance |
+| SYS | G06 | Core acceptance before capability acceptance |
+| CMP | G06 | Core acceptance before capability acceptance |
+| DAT | G06 | Core acceptance before capability acceptance |
+| OBS | G06 | Core acceptance before capability acceptance |
+| RES | G06 | Core acceptance before capability acceptance |
+| APP | G06 | Core acceptance before capability acceptance |
+| OPS | G06 | Core acceptance before capability acceptance |
+| TPL | G06 | Core acceptance before capability acceptance |
+| INIT | G-TC06 | Real instances; test mode within TC05 requires only TC04 + candidate snapshot |
+
+```mermaid
+flowchart LR
+  CORE --> NET
+  CORE --> IDT
+  CORE --> SYS
+  CORE --> CMP
+  CORE --> DAT
+  CORE --> OBS
+  CORE --> RES
+  CORE --> APP
+  CORE --> OPS
+  CORE --> TPL
+  CORE --> INIT
+  SYS -. production .-> NET
+  IDT -. production+multi_node .-> NET
+  SYS -. production .-> CMP
+  NET -. networked .-> CMP
+  IDT -. production .-> CMP
+  IDT -. remote_data_access .-> DAT
+  NET -. remote_data_access .-> DAT
+  DAT -. stateful .-> RES
+  IDT -. production .-> RES
+  OBS -. production .-> RES
+  CMP -. deploy_workload .-> APP
+  DAT -. stateful .-> APP
+  OBS -. production .-> OPS
+  RES -. stateful+production .-> OPS
+  SYS -. production .-> OPS
+```
+
+Solid line = build; dashed = conditional. For building, INIT depends only on CORE; the requirement that the template is certified (G-TC06) is an acceptance dependency, not an installation of CAP-TPL in an instance. DAT and RES have **no** mutual build relation; RES → DAT applies only with `stateful` (RES makes backups via the DS05 interface). Their joint acceptance is AG-01.
+
+## Profile model and selection rules
+
+The profile distinguishes the network aspects separately. **Multi-node requires internal connectivity, but no external ingress, egress or public exposure.** Default deny continues to apply: every system with any network connectivity selects CAP-NET (SEL-01), even if it is fully isolated.
+
+| Attribute | Meaning |
+|---|---|
+| `internal_connectivity` | Network traffic between the system's own nodes/services within the system |
+| `multi_node` | More than one node |
+| `ingress_external` | Incoming traffic from outside the system |
+| `egress_external` | Outgoing traffic to outside the system |
+| `public_exposure` | Reachable from public networks (internet) |
+| `isolated` | No external ingress or egress (air-gapped or closed segment) |
+| `production` | Production use |
+| `stateful` | Stores data that requires recovery |
+| `remote_data_access` | Data is accessed over the network |
+| `deploy_workload` | Rolls out a workload |
+| `networked` (derived) | System has some network connectivity: any of internal_connectivity, ingress_external, egress_external |
+
+| Profile constraint | If | Requires true | Requires false | Note |
+|---|---|---|---|---|
+| PC-MN | multi_node | internal_connectivity | — | Multi-node requires internal connectivity; it does not require external or public exposure |
+| PC-PUB | public_exposure | ingress_external | — | Public exposure is a form of external ingress |
+| PC-ISO | isolated | — | ingress_external, egress_external, public_exposure | Isolated excludes external ingress, egress and public exposure |
+| PC-RDA | remote_data_access | networked | — | Remote data access requires network connectivity |
+
+| Rule | When (all true) | Requires |
+|---|---|---|
+| SEL-01 | networked | NET |
+| SEL-02 | production | SYS, IDT, OPS |
+| SEL-03 | production+multi_node | IDT |
+| SEL-04 | stateful | DAT, RES |
+| SEL-06 | always | CORE, INIT |
+| SEL-07 | public_exposure | SYS |
+
+- **SEL-05** (eligibility): with `production` or `public_exposure`, every required runtime capability (all except TPL and INIT) must have a PASS record in the validation matrix for exactly the chosen provider, OS, architecture, topology (`single`/`multi`), template release and configuration of the target, validated as part of exactly the required capability set ([Validation matrix and eligibility](#validation-matrix-and-eligibility)).
+- **SEL-07** (decision B-29, Accepted): `public_exposure` requires CAP-SYS regardless of production status. CAP-NET is already required through SEL-01.
+- **Computation:** required = all applicable SEL rules ∪ requested capabilities, then closed under build and applicable conditional dependencies. Excluding a required capability is an error. An invalid profile is refused before selection. No generic bypass.
+- **Isolated profile:** CAP-NET then manages only internal connectivity; external DNS upstreams, external NTS sources and the forward proxy are not applicable. Authenticated time requires an internal NTS source; until one exists, the time trust level remains `bounded` ([Initial trust boundary](03-security-and-privacy.md#initial-trust-boundary)).
+
+## Positive and negative examples
+
+| Ex. | Description | Profile (true) | Requested | Excluded | Eligibility | Expected |
+|---|---|---|---|---|---|---|
+| X1 | Stateless production, single-node, public | ingress_external+egress_external+public_exposure+production | — | — | — | Requires: CORE, INIT, NET, SYS, IDT, OPS, OBS; absent: DAT, RES |
+| X2 | Stateful production, multi-node, remote data | internal_connectivity+multi_node+ingress_external+egress_external+production+stateful+remote_data_access | — | — | — | Requires: CORE, INIT, NET, SYS, IDT, OPS, OBS, DAT, RES |
+| X3 | Local development environment without network | — | — | — | — | Requires: CORE, INIT; absent: NET, DAT, RES, OPS |
+| X4 | Stateful, non-production, no network | stateful | — | — | — | Requires: CORE, INIT, DAT, RES; absent: OBS, OPS, IDT, NET |
+| X5 | App skeleton with workload, non-production | ingress_external+egress_external+deploy_workload | APP | — | — | Requires: CORE, INIT, NET, APP, CMP; absent: DAT, SYS |
+| X6 | Fully isolated multi-node production system | internal_connectivity+multi_node+isolated+production | — | — | — | Requires: CORE, INIT, NET, SYS, IDT, OPS, OBS; absent: DAT, RES |
+| X7 | Public demo, non-production | ingress_external+public_exposure | — | — | — | Requires: CORE, INIT, NET, SYS; absent: OPS, IDT, OBS |
+| X8 | Production eligibility with matching validation matrix (fixture) | ingress_external+egress_external+public_exposure+production | — | — | FIX-A → OS-A/amd64/single/1.0.0/CFG-A | Requires: CORE, INIT, NET, SYS, IDT, OPS, OBS |
+| X9 | Public non-production demo with a validated security baseline for its combination (fixture) | ingress_external+public_exposure | — | — | FIX-C → OS-A/amd64/single/1.0.0/CFG-A | Requires: CORE, INIT, NET, SYS; absent: OPS, IDT, OBS |
+| N1 | Stateful production, RES excluded | ingress_external+production+stateful | — | RES | — | Error: MISSING:RES |
+| N2 | Production with current (empty) validation matrix | ingress_external+egress_external+public_exposure+production | — | — | CURRENT → OS-A/amd64/single/1.0.0/CFG-A | Error: NOT_VALIDATED:CORE, NOT_VALIDATED:IDT, NOT_VALIDATED:NET, NOT_VALIDATED:OBS, NOT_VALIDATED:OPS, NOT_VALIDATED:SYS |
+| N3 | Multi-node without internal connectivity | multi_node | — | — | — | Error: PROFILE:PC-MN |
+| N4 | Unknown capability requested | — | FOO | — | — | Error: UNKNOWN:FOO |
+| N5 | Production, SYS excluded | production | — | SYS | — | Error: MISSING:SYS |
+| N6 | Isolated but with external ingress | ingress_external+isolated | — | — | — | Error: PROFILE:PC-ISO |
+| N7 | NET validation for an older release than the target (fixture) | ingress_external+egress_external+public_exposure+production | — | — | FIX-B → OS-A/amd64/single/1.0.0/CFG-A | Error: NOT_VALIDATED:NET |
+| N8 | Validation only amd64, target arm64 (fixture) | ingress_external+egress_external+public_exposure+production | — | — | FIX-A → OS-A/arm64/single/1.0.0/CFG-A | Error: NOT_VALIDATED:CORE, NOT_VALIDATED:IDT, NOT_VALIDATED:NET, NOT_VALIDATED:OBS, NOT_VALIDATED:OPS, NOT_VALIDATED:SYS |
+| N9 | Public exposure without external ingress | public_exposure | — | — | — | Error: PROFILE:PC-PUB |
+| N10 | Public non-production demo with the current (empty) validation matrix | ingress_external+public_exposure | — | — | CURRENT → OS-A/amd64/single/1.0.0/CFG-A | Error: NOT_VALIDATED:CORE, NOT_VALIDATED:NET, NOT_VALIDATED:SYS |
+| N11 | Public non-production demo with SYS excluded | ingress_external+public_exposure | — | SYS | — | Error: MISSING:SYS |
+| N12 | Production with capabilities validated only individually, not as a combination (fixture) | ingress_external+egress_external+public_exposure+production | — | — | FIX-D → OS-A/amd64/single/1.0.0/CFG-A | Error: NOT_VALIDATED:CORE, NOT_VALIDATED:IDT, NOT_VALIDATED:NET, NOT_VALIDATED:OBS, NOT_VALIDATED:OPS, NOT_VALIDATED:SYS |
+
+X1 is the regression test for the stateless rule: a stateless production system with CAP-OPS installs **no** Data & Storage Foundation. X6 shows a fully isolated multi-node system without external or public exposure; N3, N6 and N9 refuse invalid network profiles; X8, N2, N7 and N8 test eligibility against the validation matrix. X7, X9, N10 and N11 are the positive and negative verification of SEL-07; N12 shows that capabilities validated individually are not eligible as a combination.
+
+## Public exposure safety conditions (decision B-29)
+
+| Condition | Verification |
+|---|---|
+| Public exposure always selects System Security (SEL-07); excluding SYS is an error | X7 (positive), N11 (negative) |
+| Public exposure is permitted only when the applicable security baseline is validated for the exact combination (SEL-05) | X9 (positive), N10 (negative) |
+| Public development, test and demonstration environments are not exempt | X7, X9, N10 and N11 are non-production profiles |
+| Public exposure is never enabled automatically during bootstrap or deployment | Acceptance criteria of BF and DF work packages; default deny (SEL-01, P-05) |
+| Security controls follow the actual profile and threat model; there is no obligation to implement every available hardening mechanism | Review against the threat model |
+| No paid security services, no unsupported compliance claims and no silent exceptions | Review |
+
+## Validation matrix and eligibility
+
+The general development status says nothing about a concrete target environment. Therefore there is a validation matrix: one record per proven combination.
+
+Dimensions: `cap`, `provider`, `os`, `arch`, `topology`, `release`, `configuration`, `selection`, plus `result` (PASS) and `evidence` (evidence key).
+
+Current validation matrix: **0 records**. Nothing has been validated; no selection is eligible for production or public exposure.
+
+Synthetic fixtures (tests only, not validation evidence):
+
+| Fixture | Capability | Provider | OS | Arch | Topology | Release | Configuration | Selection | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| FIX-A | CORE | core | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-A | IDT | provider-idt-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-A | NET | provider-net-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-A | OBS | provider-obs-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-A | OPS | provider-ops-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-A | SYS | provider-sys-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-B | CORE | core | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-B | IDT | provider-idt-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-B | NET | provider-net-a | OS-A | amd64 | single | 0.9.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-B | OBS | provider-obs-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-B | OPS | provider-ops-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-B | SYS | provider-sys-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+IDT+NET+OBS+OPS+SYS | PASS |
+| FIX-C | CORE | core | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+NET+SYS | PASS |
+| FIX-C | NET | provider-net-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+NET+SYS | PASS |
+| FIX-C | SYS | provider-sys-a | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE+NET+SYS | PASS |
+| FIX-D | CORE | core | OS-A | amd64 | single | 1.0.0 | CFG-A | CORE | PASS |
+| FIX-D | IDT | provider-idt-a | OS-A | amd64 | single | 1.0.0 | CFG-A | IDT | PASS |
+| FIX-D | NET | provider-net-a | OS-A | amd64 | single | 1.0.0 | CFG-A | NET | PASS |
+| FIX-D | OBS | provider-obs-a | OS-A | amd64 | single | 1.0.0 | CFG-A | OBS | PASS |
+| FIX-D | OPS | provider-ops-a | OS-A | amd64 | single | 1.0.0 | CFG-A | OPS | PASS |
+| FIX-D | SYS | provider-sys-a | OS-A | amd64 | single | 1.0.0 | CFG-A | SYS | PASS |
+
+- A record arises only from an accepted gate (G-<CAP> or G-TC06) with an evidence key. The matrix is stored as data in the manifest; the check is a lookup on exact equality in the same validation step as the selection rules (no separate engine).
+- No derivation between versions or architectures: a record for release 0.9.0 or `amd64` does not apply to 1.0.0 or `arm64` (N7, N8).
+- TPL and INIT are exempt: they do not run on target hosts.
+- **Combination, not individual capability (decision B-24):** a record proves only the capability set in its `selection` field. A capability validated on its own is not proof that an arbitrary combination is safe (N12).
+- **Configuration:** the `configuration` dimension identifies the validated configuration baseline. Its content and the interoperability verification are defined by EA05 at the appropriate engineering stage.
+- **Public exposure:** the eligibility check also applies to non-production profiles with `public_exposure` (B-29; X9, N10).
+- The validation matrix stays empty until genuine technical evidence exists. Synthetic fixtures are never validation evidence.
+
+## Template certification strategy
+
+```mermaid
+flowchart LR
+  TC01 --> TC02 --> TC03 --> TC04 --> TC05 --> TC06
+  TC05 -. only after separate authorization .-> CAND[(Disposable candidate template)]
+  CAND --> T14[Assignment 14 in test mode\n2x, negative cases]
+  T14 --> EV[Evidence]
+  EV --> TC06
+  TC06 --> FLAG[is_template=true\nofficial source only]
+  FLAG --> P14[Assignment 14 production instances]
+```
+
+- **TC05** creates, exclusively after future separate authorization, a **disposable candidate template** with the content of the official source at an exact candidate SHA. Only the candidate gets `is_template=true`. On it, assignment 14 is executed end-to-end in test mode ("Use this template", new root commit, nothing operational inherited, 2× without duplicates, negative selections, release dry run).
+- Assignment 14 in **test mode** requires TC04 and a candidate snapshot, **not** TC06. Assignment 14 for **real instances** requires TC06.
+- **TC06** certifies the official source on the basis of the candidate evidence on the same content (identical tree SHA). Only then `is_template=true` on the official source.
+- The official source remains `uncertified` until all mandatory criteria are PASS. Deleting the candidate requires its own permission.
+- **No test repository is created now.**
+
+## Locking and connection loss
+
+**Principle:** on connection loss it is **not** assumed that the remote process has terminated. An Ansible task can continue running on the target after the SSH session has dropped.
+
+| Aspect | Elaboration |
+|---|---|
+| Lock record | Per target a host-local lock (flock semantics) plus a lock record with run ID, control node, process ID, start time and last heartbeat. No distributed lock service |
+| Shared resource | Lock and lock record on the owner host from the ownership register (ADR-0023) |
+| Ordering | Always fixed ordering (sorted inventory name, then resource ID) → no deadlock |
+| Connection loss | Status of that node becomes `execution_unknown`. All conflicting runs on that host and shared resources are blocked |
+| Independent check | Via a new, read-only session: who holds the lock (lock holder according to the OS), is the process from the lock record alive, what does the run's status file say? |
+| Outcome A: process alive | Remains `execution_unknown`/`running`; start nothing; observe until completion or operator decision |
+| Outcome B: process gone, lock free | Status `stale`; first a read-only validation run (drift/readiness), only then new mutations |
+| Outcome C: contradictory or unreadable | Remains blocked; operator decides |
+| Forced recovery | Terminating the process or releasing the lock only with **explicit authorization** (operator, reason, run ID recorded), followed by full revalidation. Without authorization the automation refuses |
+| Timeout | Bounded; on timeout fail closed, never force automatically |
+| Claim | No global transaction; reported per node |
+
+**Negative tests (AF05/AF10, REQ-AUT-013):** network interruption during a run while the remote process continues → second run refused; remote process subsequently terminated → `stale` and validation run required; attempt at forced release without authorization → refused; concurrent runs on a shared resource from two control nodes → one refused.
+
+## Independent verification of idempotence
+
+In addition to `changed=0` on the second Ansible run, a state snapshot is taken **outside of Ansible** (package list with versions, checksums of managed files, unit states, effective firewall rules if NET) before and after the second run and again after a reboot. Deviation = FAIL, even if Ansible reports `changed=0` (REQ-AUT-011).
+
+## GitHub automation contract
+
+**Order (normative):**
+
+1. The planning manifest (`template/planning/`) is drafted, validated against the schema and **accepted via a PR**. Git is the authoritative source for work package definitions (REQ-GOV-013).
+2. Only then is GitHub metadata materialized **from the merged manifest at an exact SHA**.
+3. Deviations in GitHub relative to the manifest are reported, never silently corrected or deleted.
+
+**Why not Ansible `uri`:** according to the review, `ansible.builtin.uri` does not support check mode and diff mode. A safe plan phase would then require custom logic. (Own verification in the upstream documentation: UNVERIFIED, to be performed in phase B.) Ansible-first remains in force for infrastructure; GitHub metadata is not infrastructure (ADR-0030).
+
+| Mode | Behavior | Mutations |
+|---|---|---|
+| `plan` | Reads the manifest at the specified SHA and the current GitHub state. Determines per stable key: create / update / unchanged / conflict. Records for each existing object a **fingerprint of the initial state** (hash of the tool-managed fields plus `updatedAt`). Writes a plan file with manifest SHA, repository ID, Project ID, creation time and plan hash | None |
+| `apply` | Requires a plan file and checks plan hash, manifest SHA, repository ID and Project ID. Re-reads the current state of each object and compares it with the fingerprint: if it differs, the plan is **stale** → stop without further mutations. Executes only planned create/update actions, never delete. Stops at the first error | Planned only |
+| `verify` | Full readback against the manifest: missing or extra relations, duplicates, deviating managed fields, unresolvable evidence keys. Exit ≠ 0 on any deviation | None |
+
+**Contract extension:**
+
+| Requirement | Elaboration |
+|---|---|
+| Initial state before apply | Each object to be changed is re-read immediately before the mutation and compared with the plan fingerprint |
+| Stale plan | Fingerprint deviation, different manifest SHA or plan older than the configured maximum age → fail closed; a new `plan` is required |
+| Conflict | More than one object with the same stable key, or an object with a stable key outside the manifest → stop; manual decision |
+| Safe resumption | Each action is idempotent per stable key. After an interrupted `apply`, a new `plan` yields only the remaining actions; objects already created are found via their marker and not created again |
+| No duplicates | Before each create, the stable-key marker is searched for; found → no create |
+| Field ownership | **Tool-managed:** title, managed block in body (marker, description, requirements), milestone, parent, dependencies, Area, Work Type. **Operator-managed:** Status, open/closed, assignees, Priority, comments. Operator-managed fields are only initialized at creation (Status = Backlog or Review in accordance with [Workflow](06-verification-and-acceptance.md#workflow)) and are thereafter never overwritten without explicit authorization confirmed per action |
+| No engine | No database, no state file outside the plan file, no scheduler, no status automation |
+
+**Implementation language:** gh CLI driven by a small script. Options: (a) Python, standard library only; (b) Bash with `jq`. Preference (a): testable, native JSON, no extra dependencies, falls within "Python only where necessary" [B-27].
+
+**Bootstrap exception for this Template source:** in assignment 02 the script does not yet exist in the repo (implementation is TC04 in assignment 13). The first materialization is therefore performed with the same plan/apply/verify design via a one-off script outside the repository, as an authorized GitHub metadata action (as in assignment 01). The script and the evidence are recorded in the G03 report.
+| Concurrency | Conflicting concurrent `apply` runs against the same repository or Project are refused (decision B-27) |
+
+The GitHub automation itself is implemented by RG04 and TC04, not in this publication.

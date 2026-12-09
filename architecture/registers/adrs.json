@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "adrs": [
+    {
+      "id": "0001",
+      "title": "ADR process and format",
+      "status": "Proposed",
+      "decision": "MADR variant; numbers never reused; all ADRs follow this process (convention, not a graph relation)",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0002",
+      "title": "License Apache-2.0",
+      "status": "Accepted",
+      "decision": "Owner decision; LICENSE via separate PR (RG02)",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [
+        {
+          "item": "Publication of LICENSE in RG02 (decision B-04)",
+          "depends_on_adr": null
+        }
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "0003",
+      "title": "Visibility: public repo, private Project",
+      "status": "Accepted",
+      "decision": "Owner decision; issue content is always public",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0004",
+      "title": "Repository security baseline",
+      "status": "Accepted",
+      "decision": "Generic security baseline (settings baseline, ruleset policy, 0 approvals while solo, residual risks R-01 to R-07); concrete IDs and execution evidence outside the reusable template tree, traceable through evidence key EVD-G00",
+      "decision_dependencies": [
+        "0003"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [
+        "B-28"
+      ],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0005",
+      "title": "Release identity, tag creation, immutable releases",
+      "status": "Proposed",
+      "decision": "Tag creation by policy only by the owner from an accepted main SHA, not technically enforced (R-01); immutable releases from the first real release onward [B-23]",
+      "decision_dependencies": [
+        "0006",
+        "0018"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0006",
+      "title": "Template versioning policy",
+      "status": "Proposed",
+      "decision": "SemVer; 0.y.z until G-TC06 (§18)",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0007",
+      "title": "Ansible-first and Bash boundary",
+      "status": "Proposed",
+      "decision": "Principle Accepted; elaboration: Bash only for init/preflight/delegation",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0008",
+      "title": "Support matrix",
+      "status": "Accepted",
+      "decision": "Initial mandatory scope: Ubuntu 24.04 LTS and Ubuntu 26.04 LTS on amd64, single-node and multi-node; arm64 deferred; actual VM-based OS integration tests; no Ubuntu Pro dependency in the core; unsupported configurations rejected before mutation; no support claim without validation",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [
+        "B-06"
+      ],
+      "open_items": [
+        {
+          "item": "Final ansible-core version (decision B-17)",
+          "depends_on_adr": "0009"
+        },
+        {
+          "item": "VM test infrastructure provider (decision B-07)",
+          "depends_on_adr": "0015"
+        }
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "0009",
+      "title": "Ansible runtime distribution",
+      "status": "Proposed",
+      "decision": "ansible-core in venv with hash-pinned lock; offline wheelhouse as alternative [B-17]",
+      "decision_dependencies": [
+        "0008"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0010",
+      "title": "Configuration language and schemas",
+      "status": "Proposed",
+      "decision": "YAML + JSON Schema 2020-12; unknown/duplicate keys rejected",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0011",
+      "title": "Initial trust boundary",
+      "status": "Proposed",
+      "decision": "TB-0 through TB-5 (§2.7); runtime depends on TB-0 anchors only",
+      "decision_dependencies": [
+        "0009",
+        "0012"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0012",
+      "title": "Ownership of the managed trust store",
+      "status": "Accepted",
+      "decision": "AF07 is the sole owner of the common managed trust contract and system truststore; AF02 uses independently verified initial trust anchors that exist before the runtime; capabilities declare trust needs through the contract; no silent expansion, TLS bypass, plaintext fallback or trust on first use; additions, rotation and revocation explicitly authorized and traceable; isolated application truststores only under explicit policy",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [
+        "B-16"
+      ],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0013",
+      "title": "Locking and status storage",
+      "status": "Proposed",
+      "decision": "Host and shared-resource lock with lock record; unknown execution status blocks; authorized recovery (§2.9)",
+      "decision_dependencies": [
+        "0010",
+        "0023"
+      ],
+      "design_constraints": [
+        "0024"
+      ],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0014",
+      "title": "Template catalog location and evidence separation",
+      "status": "Accepted",
+      "decision": "template/ holds generic content; repository-specific IDs and execution evidence stay outside the reusable template tree in GitHub-native records, traceable through stable evidence keys",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [
+        "B-28"
+      ],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0015",
+      "title": "VM test infrastructure",
+      "status": "Proposed",
+      "decision": "Verify GitHub-hosted KVM first; local libvirt/KVM as fallback [B-07]",
+      "decision_dependencies": [
+        "0008"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0016",
+      "title": "Planning automation with GitHub CLI",
+      "status": "Accepted",
+      "decision": "gh CLI with separate plan, apply and verify; manifest SHA and repository/Project identity binding; plan integrity; current-state fingerprints; stale-plan and conflict detection; safe resumption; protection against concurrent conflicting runs; idempotence without duplicates; no deletes; operator-owned fields not overwritten without authorization; no database, scheduler or external state",
+      "decision_dependencies": [
+        "0010",
+        "0030"
+      ],
+      "design_constraints": [
+        "0022"
+      ],
+      "owner_decisions": [
+        "B-27"
+      ],
+      "open_items": [
+        {
+          "item": "Serialization format of planning manifests and plan files",
+          "depends_on_adr": "0010"
+        }
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "0017",
+      "title": "Capability and status model, early manifest",
+      "status": "Proposed",
+      "decision": "Manifest from EA05 onward; development status informational; production eligibility via validation matrix (§7.7)",
+      "decision_dependencies": [
+        "0014",
+        "0027"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0018",
+      "title": "Supply chain target level",
+      "status": "Proposed",
+      "decision": "SBOM SPDX or CycloneDX; GitHub artifact attestations; target SLSA Build L2 (to be verified) [B-18]",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0019",
+      "title": "Secrets in core",
+      "status": "Proposed",
+      "decision": "Core: interface + prohibitions; providers in IT04",
+      "decision_dependencies": [
+        "0012"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0020",
+      "title": "Contract format",
+      "status": "Proposed",
+      "decision": "JSON Schema; OpenAPI only for HTTP",
+      "decision_dependencies": [
+        "0010"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0021",
+      "title": "Threat model method",
+      "status": "Proposed",
+      "decision": "STRIDE per asset and trust boundary",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0022",
+      "title": "Project and issue model",
+      "status": "Proposed",
+      "decision": "Native relations, no duplicate fields, no fictitious dates (§9)",
+      "decision_dependencies": [
+        "0003"
+      ],
+      "design_constraints": [
+        "0016"
+      ],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0023",
+      "title": "Ownership register",
+      "status": "Proposed",
+      "decision": "architecture/ownership.yaml + schema; CI conflict check",
+      "decision_dependencies": [
+        "0010"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0024",
+      "title": "Remote execution, host identity and privilege management",
+      "status": "Proposed",
+      "decision": "Trusted initial provisioning of machine and automation identity (AV-01/AV-02); no TOFU; automation account root-equivalent (§2.8)",
+      "decision_dependencies": [
+        "0012"
+      ],
+      "design_constraints": [
+        "0013"
+      ],
+      "owner_decisions": [],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0025",
+      "title": "Documentation and engineering language",
+      "status": "Accepted",
+      "decision": "English is the canonical engineering language for all repository content; Dutch permitted for local preparation and owner communication; application UI languages independent; stable identifiers preserved",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [
+        "B-21"
+      ],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0026",
+      "title": "Canonical execution contract",
+      "status": "Accepted",
+      "decision": "docs/governance/execution-contract.md is the single authoritative source of execution rules; assignments reference an approved contract version or SHA; changes only through PR, independent review and owner acceptance; the contract grants no authorization",
+      "decision_dependencies": [
+        "0001"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [
+        "B-01"
+      ],
+      "open_items": [
+        {
+          "item": "ADR format and process",
+          "depends_on_adr": "0001"
+        }
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "0027",
+      "title": "Dependency and profile model",
+      "status": "Accepted",
+      "decision": "Build, runtime, conditional and acceptance dependencies; ten-attribute profile with derived networked attribute; selection rules SEL-01 to SEL-07 (public exposure requires SYS regardless of production); eligibility only from validated combinations of capability, provider, OS, architecture, topology, release, configuration and capability set; selection grants no installation authorization",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [
+        "B-24",
+        "B-29"
+      ],
+      "open_items": [
+        {
+          "item": "Content of the configuration dimension and interoperability verification (EA05)",
+          "depends_on_adr": null
+        }
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "0028",
+      "title": "Gate acceptance policy",
+      "status": "Accepted",
+      "decision": "Only evidence-supported PASS satisfies an applicable mandatory requirement; FAIL, BLOCKED and UNVERIFIED block; DEFERRED only through an approved scope decision; NOT APPLICABLE only with documented justification and review; risk acceptance is not evidence; requirements bound to a latest acceptance gate; evidence bound to exact SHA or configuration version",
+      "decision_dependencies": [],
+      "design_constraints": [],
+      "owner_decisions": [
+        "B-25"
+      ],
+      "open_items": [],
+      "superseded_by": null
+    },
+    {
+      "id": "0029",
+      "title": "Template certification strategy",
+      "status": "Accepted",
+      "decision": "Separately authorized disposable candidate template tied to an exact approved tree SHA; synthetic data only; official source uncertified and Template Repository status disabled until formal TC06 acceptance",
+      "decision_dependencies": [
+        "0006",
+        "0017",
+        "0028"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [
+        "B-26"
+      ],
+      "open_items": [
+        {
+          "item": "Template versioning",
+          "depends_on_adr": "0006"
+        },
+        {
+          "item": "Capability development status model",
+          "depends_on_adr": "0017"
+        }
+      ],
+      "superseded_by": null
+    },
+    {
+      "id": "0030",
+      "title": "Separation of GitHub and infrastructure automation",
+      "status": "Accepted",
+      "decision": "Ansible Core for infrastructure; minimal Bash for trusted initialization and entrypoints; GitHub CLI for GitHub automation; Python standard library only where necessary; GitHub Actions for CI/CD; declarative manifests and schemas",
+      "decision_dependencies": [
+        "0007"
+      ],
+      "design_constraints": [],
+      "owner_decisions": [
+        "B-27"
+      ],
+      "open_items": [
+        {
+          "item": "Detailed Bash boundary",
+          "depends_on_adr": "0007"
+        }
+      ],
+      "superseded_by": null
+    }
+  ]
+}

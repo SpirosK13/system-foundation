@@ -1,0 +1,838 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "domains": [
+    {
+      "id": "D1",
+      "name": "Security"
+    },
+    {
+      "id": "D2",
+      "name": "Privacy & publication"
+    },
+    {
+      "id": "D3",
+      "name": "Structure"
+    },
+    {
+      "id": "D4",
+      "name": "Engineering & automation"
+    },
+    {
+      "id": "D5",
+      "name": "Quality"
+    },
+    {
+      "id": "D6",
+      "name": "Agnosticism"
+    },
+    {
+      "id": "D7",
+      "name": "Distribution & topology"
+    },
+    {
+      "id": "D8",
+      "name": "Additional principles"
+    }
+  ],
+  "principles": [
+    {
+      "id": "P-01",
+      "domain": "D1",
+      "name": "Security by Design",
+      "status": "Proposed",
+      "statement": "Security is a design input, not an afterthought",
+      "applicability": "All",
+      "requirement": "Threat model per epic/capability before G01-equivalent",
+      "evidence": "Threat model document + review",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-02",
+      "domain": "D1",
+      "name": "Zero Trust",
+      "status": "Proposed",
+      "statement": "No implicit trust based on network location",
+      "applicability": "All",
+      "requirement": "Every remote interaction authenticated and authorized",
+      "evidence": "Negative tests (unknown host/identity)",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-03",
+      "domain": "D1",
+      "name": "Least Privilege",
+      "status": "Proposed",
+      "statement": "Minimal privileges where technically enforceable; actors that are root-equivalent in practice are explicitly classified as such",
+      "applicability": "All",
+      "requirement": "Workflow `permissions:` per job; minimal account and network privileges; root-equivalent automation identity controlled via access to that identity (§2.8), not via illusory restrictions",
+      "evidence": "Lint rule, settings readback, privilege classification per actor",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-04",
+      "domain": "D1",
+      "name": "Defense in Depth",
+      "status": "Proposed",
+      "statement": "Multiple independent layers of protection",
+      "applicability": "All",
+      "requirement": "No security that relies on a single control",
+      "evidence": "Threat model checklist",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-05",
+      "domain": "D1",
+      "name": "Fail Closed",
+      "status": "Proposed",
+      "statement": "Unknown/error = deny",
+      "applicability": "All",
+      "requirement": "Readiness `unknown/stale/failed/reboot_required/unreachable` blocks mutation",
+      "evidence": "Negative readiness tests",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-06",
+      "domain": "D1",
+      "name": "Secure Defaults",
+      "status": "Proposed",
+      "statement": "Secure default values without configuration",
+      "applicability": "All",
+      "requirement": "Opt-in for every relaxation, with ADR",
+      "evidence": "Schema defaults review",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-07",
+      "domain": "D1",
+      "name": "Supply-chain Security",
+      "status": "Proposed",
+      "statement": "Provenance and integrity of everything that is executed",
+      "applicability": "All",
+      "requirement": "SHA pins, hash locks, digests, SBOM",
+      "evidence": "CI checks + SBOM artifact",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-08",
+      "domain": "D1",
+      "name": "No Security by Obscurity",
+      "status": "Proposed",
+      "statement": "Security does not depend on secrecy of the design",
+      "applicability": "All",
+      "requirement": "Design is public; only secrets are secret",
+      "evidence": "Public repo + secret scanning",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-09",
+      "domain": "D2",
+      "name": "Privacy by Design",
+      "status": "Proposed",
+      "statement": "Protection of personal data from the design stage",
+      "applicability": "All",
+      "requirement": "Privacy impact in threat model",
+      "evidence": "Review",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-10",
+      "domain": "D2",
+      "name": "Data Minimization",
+      "status": "Proposed",
+      "statement": "Only strictly necessary data",
+      "applicability": "All",
+      "requirement": "Logs/status contain no personal data; query logs off",
+      "evidence": "Redaction tests",
+      "consolidation": "with P-09?",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-11",
+      "domain": "D2",
+      "name": "Secrets Isolation",
+      "status": "Proposed",
+      "statement": "Secrets never in Git, vars, logs, artifacts",
+      "applicability": "All",
+      "requirement": "Secrets exclusively via provider interface",
+      "evidence": "Gitleaks + push protection + log scan",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-12",
+      "domain": "D2",
+      "name": "Public by Design",
+      "status": "Accepted",
+      "statement": "Everything in the repo is fit for publication",
+      "applicability": "All",
+      "requirement": "No internal hostnames/IPs/inventory/personal data in GitHub",
+      "evidence": "CI pattern scan + review",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-13",
+      "domain": "D3",
+      "name": "Separation of Concerns",
+      "status": "Proposed",
+      "statement": "Each component has one area of concern",
+      "applicability": "All",
+      "requirement": "Directory/role boundaries according to §8",
+      "evidence": "Structure review",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-14",
+      "domain": "D3",
+      "name": "Single Responsibility",
+      "status": "Proposed",
+      "statement": "One reason to change per unit",
+      "applicability": "Core/Cap",
+      "requirement": "Role = one capability aspect",
+      "evidence": "ansible-lint + review",
+      "consolidation": "with P-13 [V]",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-15",
+      "domain": "D3",
+      "name": "Single Source of Truth",
+      "status": "Proposed",
+      "statement": "Each data item has one authoritative source",
+      "applicability": "All",
+      "requirement": "No duplicated config/metadata (incl. Project fields vs native)",
+      "evidence": "Ownership register",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-16",
+      "domain": "D3",
+      "name": "Modularity",
+      "status": "Proposed",
+      "statement": "Independently selectable modules",
+      "applicability": "Core/Cap",
+      "requirement": "Capability on/off without core change",
+      "evidence": "Selection test TC05",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-17",
+      "domain": "D3",
+      "name": "Ownership",
+      "status": "Proposed",
+      "statement": "One owner per resource",
+      "applicability": "All",
+      "requirement": "`architecture/ownership.yaml` covers every managed resource",
+      "evidence": "Schema + conflict test",
+      "consolidation": "with P-15 [V]",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-18",
+      "domain": "D3",
+      "name": "Contract-driven",
+      "status": "Proposed",
+      "statement": "Interaction via explicit, versioned contracts",
+      "applicability": "All",
+      "requirement": "JSON Schema per contract; unknown keys rejected",
+      "evidence": "Contract tests",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-19",
+      "domain": "D3",
+      "name": "Loose Coupling",
+      "status": "Proposed",
+      "statement": "Minimal knowledge between modules",
+      "applicability": "All",
+      "requirement": "Modules communicate only via contract",
+      "evidence": "Dependency review",
+      "consolidation": "P-19+P-20 together [V]",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-20",
+      "domain": "D3",
+      "name": "High Cohesion",
+      "status": "Proposed",
+      "statement": "Related responsibilities kept together",
+      "applicability": "All",
+      "requirement": "ditto",
+      "evidence": "ditto",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-21",
+      "domain": "D4",
+      "name": "Infrastructure as Code",
+      "status": "Proposed",
+      "statement": "Infrastructure entirely in version-controlled code",
+      "applicability": "Core/Cap",
+      "requirement": "No manual host changes outside runbook",
+      "evidence": "Drift detection",
+      "consolidation": "P-21+P-22 [V]",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-22",
+      "domain": "D4",
+      "name": "Configuration as Code",
+      "status": "Proposed",
+      "statement": "Configuration version-controlled and validated",
+      "applicability": "All",
+      "requirement": "Config via schema-validated YAML",
+      "evidence": "Schema tests",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-23",
+      "domain": "D4",
+      "name": "Declarative",
+      "status": "Proposed",
+      "statement": "Describe desired state, not steps",
+      "applicability": "Core/Cap",
+      "requirement": "Ansible modules over `command/shell`",
+      "evidence": "ansible-lint rules",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-24",
+      "domain": "D4",
+      "name": "Idempotence",
+      "status": "Proposed",
+      "statement": "Repeated run without side effect",
+      "applicability": "Core/Cap",
+      "requirement": "Second run: `changed=0`",
+      "evidence": "VM idempotence test",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-25",
+      "domain": "D4",
+      "name": "Reproducibility",
+      "status": "Proposed",
+      "statement": "Same input → same result",
+      "applicability": "All",
+      "requirement": "Pinned versions, lockfiles, digests",
+      "evidence": "Rebuild comparison",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-26",
+      "domain": "D4",
+      "name": "Dependency Minimization",
+      "status": "Proposed",
+      "statement": "No dependency without demonstrable necessity",
+      "applicability": "All",
+      "requirement": "Every dependency with ADR or standard list",
+      "evidence": "Dependency inventory",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-27",
+      "domain": "D4",
+      "name": "Simplicity (by Design)",
+      "status": "Accepted",
+      "statement": "Simplest solution that covers the requirements",
+      "applicability": "All",
+      "requirement": "Review question \"can this be simpler?\" mandatory",
+      "evidence": "PR checklist",
+      "consolidation": "P-27+P-28 [V]",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-28",
+      "domain": "D4",
+      "name": "No Unnecessary Abstraction",
+      "status": "Accepted",
+      "statement": "No layer without a current consumer",
+      "applicability": "All",
+      "requirement": "No empty directories/wrappers; abstraction only at ≥2 real consumers",
+      "evidence": "Structure review",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-29",
+      "domain": "D5",
+      "name": "Testability",
+      "status": "Proposed",
+      "statement": "All behavior testable",
+      "applicability": "All",
+      "requirement": "Every requirement has a verification method",
+      "evidence": "Traceability matrix",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-30",
+      "domain": "D5",
+      "name": "Observability",
+      "status": "Proposed",
+      "statement": "State readable without intervention",
+      "applicability": "All",
+      "requirement": "Structured status/logs per run and node",
+      "evidence": "Status schema test",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-31",
+      "domain": "D5",
+      "name": "Recoverability",
+      "status": "Proposed",
+      "statement": "Recovery designed and tested",
+      "applicability": "All",
+      "requirement": "Backup/rollback only where tested",
+      "evidence": "Restore test",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-32",
+      "domain": "D5",
+      "name": "Traceability",
+      "status": "Proposed",
+      "statement": "Principle → requirement → ADR → WP → test → evidence",
+      "applicability": "All",
+      "requirement": "Stable IDs in all artifacts",
+      "evidence": "Matrix §14",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-33",
+      "domain": "D5",
+      "name": "Controlled Compatibility",
+      "status": "Proposed",
+      "statement": "Compatibility explicit and versioned",
+      "applicability": "All",
+      "requirement": "SemVer + support matrix; no universal claims",
+      "evidence": "Compat tests",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-34",
+      "domain": "D5",
+      "name": "Maintainability",
+      "status": "Proposed",
+      "statement": "Understandable and maintainable",
+      "applicability": "All",
+      "requirement": "Docs with every module; lint clean",
+      "evidence": "CI + review",
+      "consolidation": "—",
+      "owner_principle": null,
+      "origin": null
+    },
+    {
+      "id": "P-35",
+      "domain": "D6",
+      "name": "Product Agnostic",
+      "status": "Proposed",
+      "statement": "No product-/application-specific assumptions",
+      "applicability": "Core/Cap",
+      "requirement": "No product names in reusable code",
+      "evidence": "CI pattern scan",
+      "consolidation": "—",
+      "owner_principle": "Application agnosticism [A]",
+      "origin": null
+    },
+    {
+      "id": "P-36",
+      "domain": "D6",
+      "name": "Repository Agnostic",
+      "status": "Proposed",
+      "statement": "Works in every derived repo",
+      "applicability": "Core",
+      "requirement": "No repo locators/IDs in code",
+      "evidence": "CI pattern scan (REQ-ARC-008)",
+      "consolidation": "with P-38 [V]",
+      "owner_principle": "Name agnosticism [A]",
+      "origin": null
+    },
+    {
+      "id": "P-37",
+      "domain": "D6",
+      "name": "Environment Agnostic",
+      "status": "Proposed",
+      "statement": "No environment assumptions",
+      "applicability": "Core/Cap",
+      "requirement": "Environment via profile/inventory",
+      "evidence": "Profile test",
+      "consolidation": "—",
+      "owner_principle": "—",
+      "origin": null
+    },
+    {
+      "id": "P-38",
+      "domain": "D6",
+      "name": "No Hardcoded Identities",
+      "status": "Proposed",
+      "statement": "No fixed names, hosts, accounts, IDs",
+      "applicability": "All",
+      "requirement": "Identities via vars/contract",
+      "evidence": "CI pattern scan",
+      "consolidation": "—",
+      "owner_principle": "Name agnosticism [A]",
+      "origin": null
+    },
+    {
+      "id": "P-39",
+      "domain": "D6",
+      "name": "Vendor Neutrality",
+      "status": "Proposed",
+      "statement": "No unnecessary vendor lock-in",
+      "applicability": "All",
+      "requirement": "Provider behind contract; one tested implementation",
+      "evidence": "Capability catalog",
+      "consolidation": "—",
+      "owner_principle": "—",
+      "origin": null
+    },
+    {
+      "id": "P-40",
+      "domain": "D6",
+      "name": "Portable Configuration",
+      "status": "Proposed",
+      "statement": "Config independent of platform/location",
+      "applicability": "All",
+      "requirement": "Config schema without host paths/IPs",
+      "evidence": "Schema review",
+      "consolidation": "—",
+      "owner_principle": "—",
+      "origin": null
+    },
+    {
+      "id": "P-41",
+      "domain": "D7",
+      "name": "Location Independence",
+      "status": "Proposed",
+      "statement": "Service not bound to a specific host",
+      "applicability": "Core/Cap",
+      "requirement": "Placement via inventory",
+      "evidence": "Relocation test A→B",
+      "consolidation": "P-41–P-43 [V]",
+      "owner_principle": "Topology independence [A]",
+      "origin": null
+    },
+    {
+      "id": "P-42",
+      "domain": "D7",
+      "name": "Topology Independence",
+      "status": "Proposed",
+      "statement": "Works single- and multi-node",
+      "applicability": "Core/Cap",
+      "requirement": "Same roles in both profiles",
+      "evidence": "Single + ≥2 VM test",
+      "consolidation": "—",
+      "owner_principle": "ditto",
+      "origin": null
+    },
+    {
+      "id": "P-43",
+      "domain": "D7",
+      "name": "Service Independence",
+      "status": "Proposed",
+      "statement": "Services independently relocatable",
+      "applicability": "Core/Cap",
+      "requirement": "One service per endpoint contract",
+      "evidence": "Relocation test",
+      "consolidation": "—",
+      "owner_principle": "Service portability [A]",
+      "origin": null
+    },
+    {
+      "id": "P-44",
+      "domain": "D7",
+      "name": "Horizontal Scaling (readiness)",
+      "status": "Proposed",
+      "statement": "Design does not preclude scaling out",
+      "applicability": "Cap",
+      "requirement": "No singleton assumption without ADR",
+      "evidence": "Review (T4)",
+      "consolidation": "P-44+P-45 [V]",
+      "owner_principle": "—",
+      "origin": null
+    },
+    {
+      "id": "P-45",
+      "domain": "D7",
+      "name": "Vertical Scaling (readiness)",
+      "status": "Proposed",
+      "statement": "Resources adjustable without redesign",
+      "applicability": "Cap",
+      "requirement": "Resource limits as parameters",
+      "evidence": "Review",
+      "consolidation": "—",
+      "owner_principle": "—",
+      "origin": null
+    },
+    {
+      "id": "P-46",
+      "domain": "D7",
+      "name": "Service Discovery (endpoint indirection)",
+      "status": "Proposed",
+      "statement": "Clients via logical endpoint (T3)",
+      "applicability": "Core/Cap",
+      "requirement": "No host address in client config",
+      "evidence": "Relocation test",
+      "consolidation": "—",
+      "owner_principle": "Service portability",
+      "origin": null
+    },
+    {
+      "id": "P-47",
+      "domain": "D7",
+      "name": "Failure Isolation",
+      "status": "Proposed",
+      "statement": "Failure stays confined to the unit",
+      "applicability": "All",
+      "requirement": "Per-node status, partial failure reported",
+      "evidence": "Partial-failure test",
+      "consolidation": "—",
+      "owner_principle": "—",
+      "origin": null
+    },
+    {
+      "id": "P-48",
+      "domain": "D7",
+      "name": "Distributed Trust",
+      "status": "Proposed",
+      "statement": "No shared identity between nodes",
+      "applicability": "Cap",
+      "requirement": "Unique host/service identity",
+      "evidence": "IT tests",
+      "consolidation": "—",
+      "owner_principle": "—",
+      "origin": null
+    },
+    {
+      "id": "P-49",
+      "domain": "D7",
+      "name": "State Portability",
+      "status": "Proposed",
+      "statement": "State explicitly external or local, relocatable",
+      "applicability": "Cap",
+      "requirement": "State location in workload contract",
+      "evidence": "DS/RR migration test",
+      "consolidation": "—",
+      "owner_principle": "Service portability",
+      "origin": null
+    },
+    {
+      "id": "P-50",
+      "domain": "D7",
+      "name": "HA Readiness",
+      "status": "Proposed",
+      "statement": "HA possible later, not claimed",
+      "applicability": "Cap",
+      "requirement": "No HA claim without test",
+      "evidence": "Review (T4)",
+      "consolidation": "—",
+      "owner_principle": "—",
+      "origin": null
+    },
+    {
+      "id": "P-51",
+      "domain": "D8",
+      "name": "Ansible-first",
+      "status": "Accepted",
+      "statement": null,
+      "applicability": null,
+      "requirement": "Infrastructure via standard Ansible constructs; Bash only as thin trusted initialization; no custom engine; no dependency on existing Bash bootstrap framework",
+      "evidence": "ansible-lint; Bash line budget per entrypoint; review",
+      "consolidation": null,
+      "owner_principle": null,
+      "origin": "Contract + owner decision"
+    },
+    {
+      "id": "P-52",
+      "domain": "D8",
+      "name": "Single- and multi-node support",
+      "status": "Accepted",
+      "statement": null,
+      "applicability": null,
+      "requirement": "Every core function and every `validated` capability tested in both profiles",
+      "evidence": "VM test matrix",
+      "consolidation": null,
+      "owner_principle": null,
+      "origin": "Owner decision"
+    },
+    {
+      "id": "P-53",
+      "domain": "D8",
+      "name": "Service portability",
+      "status": "Accepted",
+      "statement": null,
+      "applicability": null,
+      "requirement": "Controlled relocation with plan, readiness, cutover, recovery",
+      "evidence": "Relocation test",
+      "consolidation": null,
+      "owner_principle": null,
+      "origin": "Owner decision (bundles P-41/43/46/49)"
+    }
+  ],
+  "portability_criteria": [
+    {
+      "id": "PC-01",
+      "criterion": "Language portability",
+      "test": "Contracts language-neutral (JSON Schema/OpenAPI)"
+    },
+    {
+      "id": "PC-02",
+      "criterion": "Compute portability",
+      "test": "Workload contract independent of native/container"
+    },
+    {
+      "id": "PC-03",
+      "criterion": "Infrastructure portability",
+      "test": "No cloud-/hypervisor-specific assumption in core"
+    },
+    {
+      "id": "PC-04",
+      "criterion": "Data portability",
+      "test": "Export/import format documented per datastore"
+    },
+    {
+      "id": "PC-05",
+      "criterion": "Provider portability",
+      "test": "Provider behind capability contract, replaceable per ADR"
+    }
+  ],
+  "engineering_standards": [
+    {
+      "id": "ES-01",
+      "standard": "Branching & merge",
+      "content": "Only PR to `main`; squash; title = Conventional Commits style (`type(scope): …`); `Refs #n`, never closing keywords (T14)"
+    },
+    {
+      "id": "ES-02",
+      "standard": "Definition of Ready",
+      "content": "Stable key, goal, scope/non-scope, requirement IDs, dependencies resolved or planned, acceptance criteria, test approach, risks, authorization present"
+    },
+    {
+      "id": "ES-03",
+      "standard": "Definition of Done",
+      "content": "Acceptance criteria demonstrable; CI green on exact SHA; docs/ADR updated; traceability updated; review done; evidence linked; owner acceptance; **only then** close"
+    },
+    {
+      "id": "ES-04",
+      "standard": "ADR format",
+      "content": "MADR variant: context, decision, alternatives, consequences, status (Proposed/Accepted/Superseded/Rejected), date, owner; numbered `NNNN-titel.md`, never renumber"
+    },
+    {
+      "id": "ES-05",
+      "standard": "Secure SDLC",
+      "content": "Threat model → requirements → design → implementation → negative tests → review → acceptance; security checklist in PR template"
+    },
+    {
+      "id": "ES-06",
+      "standard": "Testing",
+      "content": "Proportional TDD: tests first for contracts, schemas and security controls; Bats for Bash; VM integration for OS behavior; idempotence mandatory"
+    },
+    {
+      "id": "ES-07",
+      "standard": "Ansible",
+      "content": "FQCN modules; `ansible-lint` production profile [V]; no `shell/command` without `changed_when` and justification; handlers for restarts; no `ignore_errors` without ADR; variables prefixed per role"
+    },
+    {
+      "id": "ES-08",
+      "standard": "Bash",
+      "content": "`set -euo pipefail`; ShellCheck + shfmt; no network download-and-execute; at most thin entrypoint logic (≈ init, preflight, delegate to Ansible)"
+    },
+    {
+      "id": "ES-09",
+      "standard": "YAML/JSON",
+      "content": "yamllint; JSON Schema draft 2020-12; unknown and duplicate keys rejected"
+    },
+    {
+      "id": "ES-10",
+      "standard": "GitHub Actions",
+      "content": "Full SHA pins (enforced); `permissions:` minimal per job; no `pull_request_target` with checkout of PR code; no secrets in fork runs; `persist-credentials: false`"
+    },
+    {
+      "id": "ES-11",
+      "standard": "Version control",
+      "content": "SemVer for template (§18); Keep a Changelog"
+    },
+    {
+      "id": "ES-12",
+      "standard": "Documentation",
+      "content": "English in repo [B-21]; every module has a README with purpose, contract, limitations; no claims without evidence"
+    },
+    {
+      "id": "ES-13",
+      "standard": "Evidence",
+      "content": "Evidence = exact SHA + CI run URL + artifact checksum; PASS only with evidence; FAIL/BLOCKED/DEFERRED/UNVERIFIED explicit"
+    },
+    {
+      "id": "ES-14",
+      "standard": "Policy as code",
+      "content": "Policy rules (name agnosticism, forbidden patterns, workflow permissions) as machine-checkable rules in `policy/`"
+    },
+    {
+      "id": "ES-15",
+      "standard": "GitOps principles",
+      "content": "Git is the desired state; change via PR; no permanent reconciler required; drift is detected and corrected via an approved run"
+    },
+    {
+      "id": "ES-16",
+      "standard": "GitHub metadata",
+      "content": "GitHub metadata exclusively via `scripts/github/` (gh CLI) with plan/apply/verify (§9.6)."
+    }
+  ]
+}

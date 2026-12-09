@@ -1,0 +1,360 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "decisions": [
+    {
+      "id": "B-01",
+      "title": "Single canonical execution contract in the repository",
+      "status": "Accepted",
+      "needed_before": "G02",
+      "adrs": [
+        "0026"
+      ],
+      "responsible_work_packages": "EA04",
+      "content": "One version-controlled contract `docs/governance/execution-contract.md`; assignments reference an approved contract version or commit SHA; changes only through PR, independent review and owner acceptance; the contract grants no authorization; missing or conflicting authorization stops execution.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-02",
+      "title": "Add principles P-51 to P-53",
+      "status": "Accepted",
+      "needed_before": "G02",
+      "adrs": [],
+      "responsible_work_packages": "EA02",
+      "content": "P-51 Ansible-first, P-52 Single-node and multi-node support, P-53 Service portability; P-01 to P-50 preserved; no consolidation or renumbering.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-03",
+      "title": "FA01 as a standalone leaf without parent Epic",
+      "status": "Open",
+      "needed_before": "G03",
+      "adrs": [],
+      "responsible_work_packages": "RG04",
+      "content": "Recommendation: yes.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-04",
+      "title": "LICENSE and SECURITY.md published in RG02",
+      "status": "Open",
+      "needed_before": "G04",
+      "adrs": [
+        "0002"
+      ],
+      "responsible_work_packages": "RG02",
+      "content": "Apache-2.0 is accepted (ADR-0002); publication through a separate RG02 pull request remains open.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-05",
+      "title": "Consolidation of principles",
+      "status": "Open",
+      "needed_before": "non-blocking",
+      "adrs": [],
+      "responsible_work_packages": "EA02",
+      "content": "Recommendation: not now. Principle identifiers are not consolidated or renumbered.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-06",
+      "title": "Dual Ubuntu LTS support scope",
+      "status": "Accepted",
+      "needed_before": "G02",
+      "adrs": [
+        "0008"
+      ],
+      "responsible_work_packages": "EA04, CR05",
+      "content": "Ubuntu 24.04 LTS and 26.04 LTS on amd64, single-node and multi-node, required; arm64 deferred; actual VM-based OS integration tests; no Ubuntu Pro dependency in the core; no support claim without validation. Final ansible-core version (B-17) and VM infrastructure (B-07) not decided.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-07",
+      "title": "VM test infrastructure",
+      "status": "Open",
+      "needed_before": "CR05",
+      "adrs": [
+        "0015"
+      ],
+      "responsible_work_packages": "CR05",
+      "content": "Recommendation: verify GitHub-hosted KVM first; local libvirt/KVM as fallback.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-08",
+      "title": "Planning-as-code mechanism",
+      "status": "Superseded",
+      "needed_before": "—",
+      "adrs": [],
+      "responsible_work_packages": "—",
+      "content": "Superseded by B-27.",
+      "superseded_by": "B-27"
+    },
+    {
+      "id": "B-09",
+      "title": "Native issue types",
+      "status": "Open",
+      "needed_before": "G03",
+      "adrs": [
+        "0022"
+      ],
+      "responsible_work_packages": "RG04",
+      "content": "Recommendation: not for now.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-10",
+      "title": "Project title",
+      "status": "Open",
+      "needed_before": "G03",
+      "adrs": [
+        "0022"
+      ],
+      "responsible_work_packages": "RG04",
+      "content": "Recommendation: `Engineering Roadmap`.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-11",
+      "title": "Priority scale",
+      "status": "Open",
+      "needed_before": "G03",
+      "adrs": [
+        "0022"
+      ],
+      "responsible_work_packages": "RG04",
+      "content": "Recommendation: P0–P3.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-12",
+      "title": "Blocked view",
+      "status": "Open",
+      "needed_before": "G03",
+      "adrs": [
+        "0022"
+      ],
+      "responsible_work_packages": "RG04",
+      "content": "Recommendation: accept UNVERIFIED; no duplicate label.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-13",
+      "title": "Project automations",
+      "status": "Open",
+      "needed_before": "G03",
+      "adrs": [
+        "0022"
+      ],
+      "responsible_work_packages": "RG04",
+      "content": "Recommendation: auto-add and added→Backlog on; PR merged→Done off.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-14",
+      "title": "`Refs #` instead of `Closes #`",
+      "status": "Open",
+      "needed_before": "G04",
+      "adrs": [],
+      "responsible_work_packages": "RG03",
+      "content": "Recommendation: yes.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-15",
+      "title": "Capability milestone codes `M-<CAP>`",
+      "status": "Open",
+      "needed_before": "first capability selection",
+      "adrs": [],
+      "responsible_work_packages": "—",
+      "content": "Recommendation: yes.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-16",
+      "title": "Central trust ownership",
+      "status": "Accepted",
+      "needed_before": "G01",
+      "adrs": [
+        "0012"
+      ],
+      "responsible_work_packages": "AF07",
+      "content": "AF07 is the sole owner of the common managed trust contract and system truststore; AF02 uses independently verified initial trust anchors that exist before the runtime; capabilities declare trust needs through the contract; no overwriting, silent expansion, TLS bypass, plaintext fallback or trust on first use; trust additions, rotation and revocation explicitly authorized and traceable; isolated application truststores only under explicit policy.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-17",
+      "title": "Ansible runtime distribution and version",
+      "status": "Open",
+      "needed_before": "AF02",
+      "adrs": [
+        "0009"
+      ],
+      "responsible_work_packages": "AF02",
+      "content": "Recommendation: venv with hash-locked dependencies; offline wheelhouse (mandatory for `isolated`).",
+      "superseded_by": null
+    },
+    {
+      "id": "B-18",
+      "title": "SBOM format and SLSA target",
+      "status": "Open",
+      "needed_before": "CR03/CR04",
+      "adrs": [
+        "0018"
+      ],
+      "responsible_work_packages": "CR03, CR04",
+      "content": "Recommendation: decide after tool verification; target SLSA Build L2.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-19",
+      "title": "Roadmap dates",
+      "status": "Open",
+      "needed_before": "non-blocking",
+      "adrs": [],
+      "responsible_work_packages": "—",
+      "content": "Recommendation: no dates; sequence view.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-20",
+      "title": "Pages and Discussions disabled",
+      "status": "Open",
+      "needed_before": "non-blocking",
+      "adrs": [],
+      "responsible_work_packages": "—",
+      "content": "Recommendation: yes (unchanged).",
+      "superseded_by": null
+    },
+    {
+      "id": "B-21",
+      "title": "English as the canonical engineering language",
+      "status": "Accepted",
+      "needed_before": "G02",
+      "adrs": [
+        "0025"
+      ],
+      "responsible_work_packages": "EA01",
+      "content": "All repository engineering content in English (ES-12); Dutch permitted for local preparation and owner communication; application UI languages independent; stable identifiers preserved; no paid translation or language-checking dependency.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-22",
+      "title": "Commit signing / DCO",
+      "status": "Open",
+      "needed_before": "non-blocking",
+      "adrs": [],
+      "responsible_work_packages": "—",
+      "content": "Recommendation: not now.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-23",
+      "title": "Immutable releases",
+      "status": "Open",
+      "needed_before": "CR04",
+      "adrs": [
+        "0005"
+      ],
+      "responsible_work_packages": "CR04",
+      "content": "Recommendation: at the first real release.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-24",
+      "title": "Typed and profile-driven dependency model",
+      "status": "Accepted",
+      "needed_before": "G01",
+      "adrs": [
+        "0027"
+      ],
+      "responsible_work_packages": "EA05",
+      "content": "Build, runtime, conditional and acceptance dependencies; no unresolved cycles; automated graph and selection validation; no custom dependency engine; minimum closure; separate acceptance groups; internal connectivity does not imply external or public exposure; isolated multi-node supported; stateless never requires Data & Storage; selection never grants installation authorization; eligibility only from validated combinations of capability, provider, OS, architecture, topology, release, configuration and capability interoperability; validation matrix empty until genuine evidence exists.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-25",
+      "title": "Strict evidence-based acceptance",
+      "status": "Accepted",
+      "needed_before": "G01",
+      "adrs": [
+        "0028"
+      ],
+      "responsible_work_packages": "EA06",
+      "content": "Only evidence-supported PASS satisfies an applicable mandatory requirement; FAIL, BLOCKED and UNVERIFIED block; DEFERRED only through an approved scope decision; NOT APPLICABLE only with documented justification and review; risk acceptance is not evidence; no gate depends on later evidence; evidence bound to exact SHA or configuration version and invalidated by relevant change.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-26",
+      "title": "Isolated candidate template certification",
+      "status": "Accepted",
+      "needed_before": "G01",
+      "adrs": [
+        "0029"
+      ],
+      "responsible_work_packages": "TC05, TC06",
+      "content": "Separately authorized disposable candidate repository tied to an exact approved tree SHA; synthetic data only; separate authorization to create and delete test repositories; Template Repository status disabled until formal TC06 acceptance.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-27",
+      "title": "Separation of automation responsibilities",
+      "status": "Accepted",
+      "needed_before": "G01",
+      "adrs": [
+        "0016",
+        "0030"
+      ],
+      "responsible_work_packages": "RG04, TC04",
+      "content": "Ansible Core for infrastructure; minimal Bash for trusted initialization and entrypoints; GitHub CLI for GitHub automation; Python standard library only where necessary; GitHub Actions for CI/CD; declarative manifests and schemas. GitHub automation with separate plan, apply and verify and the contract of ADR-0016. Supersedes B-08.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-28",
+      "title": "GitHub-native evidence management",
+      "status": "Accepted",
+      "needed_before": "G01",
+      "adrs": [
+        "0004",
+        "0014"
+      ],
+      "responsible_work_packages": "EA06, RG01, RG04",
+      "content": "Git holds generic principles, architecture, requirements, ADRs, policies, contracts, planning manifests, verification specifications and stable evidence keys; repository-specific data and execution evidence stay outside the reusable template tree (GitHub-native metadata, gate PRs, CI records, release assets); expiring CI artifacts are never the sole long-term evidence; no confidential data in public records; no additional evidence repository, external service or evidence engine without authorization.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-29",
+      "title": "Exposure-driven security (SEL-07)",
+      "status": "Accepted",
+      "needed_before": "G02",
+      "adrs": [
+        "0027"
+      ],
+      "responsible_work_packages": "EA05",
+      "content": "SEL-07: `public_exposure` requires SYS regardless of production status; applicable security controls are validated before public exposure is permitted; public exposure is never enabled automatically; default deny; no generic obligation to implement every hardening mechanism; no paid security services; no silent exceptions.",
+      "superseded_by": null
+    }
+  ],
+  "earlier_owner_decisions": [
+    {
+      "decision": "Repository visibility: public repository, private future Project",
+      "reference": "ADR-0003"
+    },
+    {
+      "decision": "License: Apache-2.0",
+      "reference": "ADR-0002"
+    },
+    {
+      "decision": "Ansible-first for infrastructure",
+      "reference": "P-51, ADR-0007"
+    },
+    {
+      "decision": "Name agnosticism is mandatory",
+      "reference": "P-35–P-40"
+    },
+    {
+      "decision": "Repository security and governance baseline of assignment 01 (G00), including accepted residual risks",
+      "reference": "ADR-0004, evidence key EVD-G00"
+    }
+  ]
+}

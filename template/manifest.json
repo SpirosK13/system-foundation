@@ -1,0 +1,515 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "capabilities": [
+    {
+      "id": "CORE",
+      "name": "Mandatory engineering foundation (L1)",
+      "layer": "L1",
+      "obligation": "Mandatory",
+      "development_status": "designed",
+      "build": [],
+      "runtime": [],
+      "conditional": []
+    },
+    {
+      "id": "NET",
+      "name": "Network Foundation",
+      "layer": "L2",
+      "obligation": "Conditionally mandatory",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": [
+        {
+          "cap": "SYS",
+          "when": [
+            "production"
+          ]
+        },
+        {
+          "cap": "IDT",
+          "when": [
+            "production",
+            "multi_node"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IDT",
+      "name": "Identity & Trust",
+      "layer": "L2",
+      "obligation": "Conditionally mandatory",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": []
+    },
+    {
+      "id": "SYS",
+      "name": "System Security",
+      "layer": "L2",
+      "obligation": "Conditionally mandatory",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": []
+    },
+    {
+      "id": "CMP",
+      "name": "Compute",
+      "layer": "L2",
+      "obligation": "Optional",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": [
+        {
+          "cap": "SYS",
+          "when": [
+            "production"
+          ]
+        },
+        {
+          "cap": "NET",
+          "when": [
+            "networked"
+          ]
+        },
+        {
+          "cap": "IDT",
+          "when": [
+            "production"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DAT",
+      "name": "Data & Storage",
+      "layer": "L2",
+      "obligation": "Conditionally mandatory",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": [
+        {
+          "cap": "IDT",
+          "when": [
+            "remote_data_access"
+          ]
+        },
+        {
+          "cap": "NET",
+          "when": [
+            "remote_data_access"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OBS",
+      "name": "Observability",
+      "layer": "L2",
+      "obligation": "Conditionally mandatory",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": []
+    },
+    {
+      "id": "RES",
+      "name": "Resilience & Recovery",
+      "layer": "L2",
+      "obligation": "Conditionally mandatory",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": [
+        {
+          "cap": "DAT",
+          "when": [
+            "stateful"
+          ]
+        },
+        {
+          "cap": "IDT",
+          "when": [
+            "production"
+          ]
+        },
+        {
+          "cap": "OBS",
+          "when": [
+            "production"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "APP",
+      "name": "Application Engineering",
+      "layer": "L3",
+      "obligation": "Optional",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": [
+        {
+          "cap": "CMP",
+          "when": [
+            "deploy_workload"
+          ]
+        },
+        {
+          "cap": "DAT",
+          "when": [
+            "stateful"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS",
+      "name": "Operations & Lifecycle",
+      "layer": "L4",
+      "obligation": "Conditionally mandatory",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": [
+        {
+          "cap": "OBS",
+          "when": [
+            "production"
+          ]
+        },
+        {
+          "cap": "RES",
+          "when": [
+            "stateful",
+            "production"
+          ]
+        },
+        {
+          "cap": "SYS",
+          "when": [
+            "production"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TPL",
+      "name": "Template Certification",
+      "layer": "L5",
+      "obligation": "Mandatory before template flag",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": []
+    },
+    {
+      "id": "INIT",
+      "name": "System Repo Initialization",
+      "layer": "L6",
+      "obligation": "Mandatory per instance",
+      "development_status": "designed",
+      "build": [
+        "CORE"
+      ],
+      "runtime": [],
+      "conditional": []
+    }
+  ],
+  "acceptance_groups": [
+    {
+      "id": "AG-01",
+      "caps": [
+        "DAT",
+        "RES"
+      ],
+      "when": [
+        "stateful"
+      ],
+      "note": "Accept data and recovery together for stateful systems"
+    }
+  ],
+  "acceptance_dependencies": [
+    {
+      "cap": "NET",
+      "requires_gate": "G06",
+      "note": "Core acceptance before capability acceptance"
+    },
+    {
+      "cap": "IDT",
+      "requires_gate": "G06",
+      "note": "Core acceptance before capability acceptance"
+    },
+    {
+      "cap": "SYS",
+      "requires_gate": "G06",
+      "note": "Core acceptance before capability acceptance"
+    },
+    {
+      "cap": "CMP",
+      "requires_gate": "G06",
+      "note": "Core acceptance before capability acceptance"
+    },
+    {
+      "cap": "DAT",
+      "requires_gate": "G06",
+      "note": "Core acceptance before capability acceptance"
+    },
+    {
+      "cap": "OBS",
+      "requires_gate": "G06",
+      "note": "Core acceptance before capability acceptance"
+    },
+    {
+      "cap": "RES",
+      "requires_gate": "G06",
+      "note": "Core acceptance before capability acceptance"
+    },
+    {
+      "cap": "APP",
+      "requires_gate": "G06",
+      "note": "Core acceptance before capability acceptance"
+    },
+    {
+      "cap": "OPS",
+      "requires_gate": "G06",
+      "note": "Core acceptance before capability acceptance"
+    },
+    {
+      "cap": "TPL",
+      "requires_gate": "G06",
+      "note": "Core acceptance before capability acceptance"
+    },
+    {
+      "cap": "INIT",
+      "requires_gate": "G-TC06",
+      "note": "Real instances; test mode within TC05 requires only TC04 + candidate snapshot"
+    }
+  ],
+  "attributes": [
+    {
+      "id": "internal_connectivity",
+      "description": "Network traffic between the system's own nodes/services within the system"
+    },
+    {
+      "id": "multi_node",
+      "description": "More than one node"
+    },
+    {
+      "id": "ingress_external",
+      "description": "Incoming traffic from outside the system"
+    },
+    {
+      "id": "egress_external",
+      "description": "Outgoing traffic to outside the system"
+    },
+    {
+      "id": "public_exposure",
+      "description": "Reachable from public networks (internet)"
+    },
+    {
+      "id": "isolated",
+      "description": "No external ingress or egress (air-gapped or closed segment)"
+    },
+    {
+      "id": "production",
+      "description": "Production use"
+    },
+    {
+      "id": "stateful",
+      "description": "Stores data that requires recovery"
+    },
+    {
+      "id": "remote_data_access",
+      "description": "Data is accessed over the network"
+    },
+    {
+      "id": "deploy_workload",
+      "description": "Rolls out a workload"
+    }
+  ],
+  "derived_attributes": [
+    {
+      "id": "networked",
+      "any": [
+        "internal_connectivity",
+        "ingress_external",
+        "egress_external"
+      ],
+      "description": "System has some network connectivity"
+    }
+  ],
+  "profile_constraints": [
+    {
+      "id": "PC-MN",
+      "if": "multi_node",
+      "require_true": [
+        "internal_connectivity"
+      ],
+      "require_false": [],
+      "note": "Multi-node requires internal connectivity; it does not require external or public exposure"
+    },
+    {
+      "id": "PC-PUB",
+      "if": "public_exposure",
+      "require_true": [
+        "ingress_external"
+      ],
+      "require_false": [],
+      "note": "Public exposure is a form of external ingress"
+    },
+    {
+      "id": "PC-ISO",
+      "if": "isolated",
+      "require_true": [],
+      "require_false": [
+        "ingress_external",
+        "egress_external",
+        "public_exposure"
+      ],
+      "note": "Isolated excludes external ingress, egress and public exposure"
+    },
+    {
+      "id": "PC-RDA",
+      "if": "remote_data_access",
+      "require_true": [
+        "networked"
+      ],
+      "require_false": [],
+      "note": "Remote data access requires network connectivity"
+    }
+  ],
+  "selection_rules": [
+    {
+      "id": "SEL-01",
+      "when": [
+        "networked"
+      ],
+      "require": [
+        "NET"
+      ]
+    },
+    {
+      "id": "SEL-02",
+      "when": [
+        "production"
+      ],
+      "require": [
+        "SYS",
+        "IDT",
+        "OPS"
+      ]
+    },
+    {
+      "id": "SEL-03",
+      "when": [
+        "production",
+        "multi_node"
+      ],
+      "require": [
+        "IDT"
+      ]
+    },
+    {
+      "id": "SEL-04",
+      "when": [
+        "stateful"
+      ],
+      "require": [
+        "DAT",
+        "RES"
+      ]
+    },
+    {
+      "id": "SEL-06",
+      "when": [],
+      "require": [
+        "CORE",
+        "INIT"
+      ]
+    },
+    {
+      "id": "SEL-07",
+      "when": [
+        "public_exposure"
+      ],
+      "require": [
+        "SYS"
+      ]
+    }
+  ],
+  "eligibility": {
+    "triggers": [
+      "production",
+      "public_exposure"
+    ],
+    "exempt": [
+      "TPL",
+      "INIT"
+    ],
+    "dimensions": [
+      "cap",
+      "provider",
+      "os",
+      "arch",
+      "topology",
+      "release",
+      "configuration",
+      "selection"
+    ]
+  },
+  "supported_platforms": [
+    {
+      "os": "Ubuntu 24.04 LTS",
+      "arch": "amd64",
+      "single_node": "Required",
+      "multi_node": "Required"
+    },
+    {
+      "os": "Ubuntu 26.04 LTS",
+      "arch": "amd64",
+      "single_node": "Required",
+      "multi_node": "Required"
+    },
+    {
+      "os": "Ubuntu 24.04 LTS",
+      "arch": "arm64",
+      "single_node": "Deferred",
+      "multi_node": "Deferred"
+    },
+    {
+      "os": "Ubuntu 26.04 LTS",
+      "arch": "arm64",
+      "single_node": "Deferred",
+      "multi_node": "Deferred"
+    }
+  ],
+  "validation_matrix": []
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/work-packages.schema.json",
+  "title": "Core work package baseline",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "Proposed",
+        "Accepted"
+      ]
+    },
+    "epics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{2}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "milestone": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^M\\d{2}$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "milestone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^M\\d{2}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "work_packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{2}\\d{2}$|^INIT-[A-D]$|^OPD01$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "epic": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "milestone": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^M\\d{2}$"
+          },
+          "area": {
+            "type": "string",
+            "minLength": 1
+          },
+          "work_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]{2}\\d{2}$|^INIT-[A-D]$|^OPD01$"
+            },
+            "uniqueItems": true
+          },
+          "gate": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^G(\\d{2}|-[A-Z0-9]+)$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "epic",
+          "milestone",
+          "area",
+          "work_type",
+          "depends_on",
+          "gate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gate_order": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^G(\\d{2}|-[A-Z0-9]+)$"
+      },
+      "uniqueItems": true
+    },
+    "work_package_gates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^G(\\d{2}|-[A-Z0-9]+)$"
+      }
+    },
+    "gate_requirements": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Z]{2}\\d{2}$|^INIT-[A-D]$|^OPD01$"
+        },
+        "uniqueItems": true
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "epics",
+    "milestones",
+    "work_packages",
+    "gate_order",
+    "work_package_gates",
+    "gate_requirements"
+  ],
+  "additionalProperties": false
+}
