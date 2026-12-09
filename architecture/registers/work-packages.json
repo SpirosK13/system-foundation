@@ -416,7 +416,8 @@
       "work_type": "Implementation",
       "depends_on": [
         "BF01",
-        "AF04"
+        "AF04",
+        "AF05"
       ],
       "gate": "G06"
     },

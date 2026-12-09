@@ -1361,7 +1361,8 @@
       "capability": "CORE",
       "responsible_work_package": "AF05",
       "contributing_work_packages": [
-        "AF05"
+        "AF05",
+        "BF02"
       ],
       "principles": [
         "P-47"
@@ -1372,7 +1373,7 @@
       "source": "03",
       "verification_id": "VT-AUT-006",
       "verification_method": "T",
-      "verification": "Parallel run test",
+      "verification": "Parallel run test; mutating bootstrap phase without a valid AF05 lock is refused",
       "latest_acceptance_gate": "G06"
     },
     {

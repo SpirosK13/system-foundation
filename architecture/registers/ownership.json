@@ -89,15 +89,15 @@
       "resource": "Host and shared-resource locks and lock records",
       "owner": "AF05",
       "lifecycle_boundary": "Held for the duration of one mutating run; unknown execution state persists until resolved",
-      "rule": "Unknown execution state blocks conflicting runs; consumers acquire and release through the AF05 contract only",
-      "decision": "ADR-0013",
+      "rule": "Unknown execution state blocks conflicting runs; connection loss alone does not prove that a run has stopped; consumers acquire and release through the AF05 contract only; no automatic unsafe removal or forced recovery without authorization",
+      "decision": "B-30",
       "consumers": [
         {
           "work_package": "BF02",
           "phase": "runtime",
-          "ordering": "acceptance",
+          "ordering": "build",
           "access": "use",
-          "note": "Bootstrap phases mutate the host; no build dependency on AF05 exists, so locking is guaranteed at bootstrap acceptance (BF04), not during BF02 development"
+          "note": "Mutating bootstrap phases run only with a valid AF05 lock (B-30); no separate bootstrap locking"
         },
         {
           "work_package": "BF03",

@@ -32,6 +32,18 @@ Rules:
 9. Formal gate acceptance requires independent review and explicit owner acceptance.
 10. Issues, Epics and milestones are closed only after acceptance of their required evidence.
 
+## Repository governance publication (decision B-04)
+
+LICENSE (unmodified Apache-2.0 text) and SECURITY.md are published together in one separate repository governance pull request (RG02), independent of the architecture publication.
+
+| Item | Status |
+|---|---|
+| License selection (Apache-2.0) | Accepted |
+| Publication strategy (one separate RG02 pull request) | Accepted (B-04) |
+| Draft pull request publication | Authorized |
+| Repository publication | Pending merge |
+| RG02 acceptance | Pending; evidence by stable key `EVD-RG02` |
+
 ## CI transition policy
 
 Scope: only until the applicable CI pipeline is operational and accepted (CR01 to CR06).

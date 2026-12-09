@@ -36,14 +36,15 @@
     },
     {
       "id": "B-04",
-      "title": "LICENSE and SECURITY.md published in RG02",
-      "status": "Open",
+      "title": "Separate repository governance publication",
+      "status": "Accepted",
       "needed_before": "G04",
       "adrs": [
-        "0002"
+        "0002",
+        "0004"
       ],
       "responsible_work_packages": "RG02",
-      "content": "Apache-2.0 is accepted (ADR-0002); publication through a separate RG02 pull request remains open.",
+      "content": "LICENSE (unmodified Apache-2.0 text) and SECURITY.md are published together in one separate draft pull request, independent of the architecture publication; neither file is added to the architecture publication. License selection and publication strategy are accepted and draft pull request publication is authorized; repository publication is pending merge and RG02 acceptance is pending (evidence key EVD-RG02).",
       "superseded_by": null
     },
     {
@@ -332,6 +333,16 @@
       ],
       "responsible_work_packages": "EA05",
       "content": "SEL-07: `public_exposure` requires SYS regardless of production status; applicable security controls are validated before public exposure is permitted; public exposure is never enabled automatically; default deny; no generic obligation to implement every hardening mechanism; no paid security services; no silent exceptions.",
+      "superseded_by": null
+    },
+    {
+      "id": "B-30",
+      "title": "Explicit AF05 dependency of BF02",
+      "status": "Accepted",
+      "needed_before": "G02",
+      "adrs": [],
+      "responsible_work_packages": "AF05, BF02",
+      "content": "AF05 is an explicit build dependency of BF02 (exactly one added core dependency). BF02 does not execute mutating bootstrap phases unless the common AF05 locking mechanism is available and a valid applicable lock has been acquired. AF05 remains the sole owner of host and shared-resource locking; BF02 reuses the AF05 locking contract; no separate bootstrap locking. Unknown execution state blocks conflicting execution; connection loss alone does not establish that a previous execution has stopped; no automatic unsafe lock removal or forced recovery; existing recovery authorization preserved. Related ADR-0013 remains Proposed and records these conditions as accepted principles.",
       "superseded_by": null
     }
   ],

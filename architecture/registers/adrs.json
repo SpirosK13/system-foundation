@@ -14,6 +14,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -23,17 +24,35 @@
       "decision": "Owner decision; LICENSE via separate PR (RG02)",
       "decision_dependencies": [],
       "design_constraints": [],
-      "owner_decisions": [],
-      "accepted_scope": "Apache-2.0 is the license of the template (earlier owner decision)",
+      "owner_decisions": [
+        "B-04"
+      ],
+      "accepted_scope": "Apache-2.0 is the license of the template (earlier owner decision); the unmodified license text is published as LICENSE together with SECURITY.md in one separate repository governance pull request (RG02), independent of the architecture publication (B-04)",
       "accepted_principles": [],
-      "proposed_choices": [
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
+      "implementation_status": [
         {
-          "item": "Publication of LICENSE in RG02",
-          "ref": "B-04",
-          "rationale": "Publication timing does not change the license choice"
+          "item": "License selection",
+          "status": "Accepted (earlier owner decision)"
+        },
+        {
+          "item": "Publication strategy",
+          "status": "Accepted (B-04)"
+        },
+        {
+          "item": "Draft pull request publication",
+          "status": "Authorized (B-04)"
+        },
+        {
+          "item": "Repository publication",
+          "status": "Pending merge"
+        },
+        {
+          "item": "RG02 acceptance",
+          "status": "Pending (evidence key EVD-RG02)"
         }
       ],
-      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -48,6 +67,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -60,12 +80,14 @@
       ],
       "design_constraints": [],
       "owner_decisions": [
+        "B-04",
         "B-28"
       ],
-      "accepted_scope": "Generic repository security baseline as policy; concrete IDs and execution evidence outside the reusable template tree (EVD-G00)",
+      "accepted_scope": "Generic repository security baseline as policy; concrete IDs and execution evidence outside the reusable template tree (EVD-G00); the vulnerability disclosure policy SECURITY.md (private vulnerability reporting) is published together with LICENSE through RG02 (B-04)",
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -91,6 +113,7 @@
         }
       ],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -105,6 +128,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -128,6 +152,7 @@
         }
       ],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -155,6 +180,7 @@
         }
       ],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -171,6 +197,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -185,6 +212,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -212,6 +240,7 @@
           "rationale": "Open owner decision B-17"
         }
       ],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -228,6 +257,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -244,9 +274,20 @@
       ],
       "owner_decisions": [],
       "accepted_scope": null,
-      "accepted_principles": [],
-      "proposed_choices": [],
+      "accepted_principles": [
+        "AF05 is an explicit build dependency of BF02 and the sole owner of common host and shared-resource locking; BF02 reuses the AF05 locking contract without a separate bootstrap lock (B-30)",
+        "No mutating bootstrap phase without a valid applicable lock; unknown execution state blocks conflicting execution; connection loss alone does not establish that a previous execution has stopped (B-30)",
+        "No automatic unsafe lock removal or forced recovery; recovery keeps the existing authorization requirements (B-30)"
+      ],
+      "proposed_choices": [
+        {
+          "item": "Lock and status storage design, lock record format and execution identity",
+          "ref": "0013",
+          "rationale": "Not decided by B-30; must remain consistent with the accepted principles"
+        }
+      ],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -263,6 +304,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -279,6 +321,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -307,6 +350,7 @@
           "rationale": "The accepted behavior holds for any serialization format; the format must be decided before RG04 writes the manifest"
         }
       ],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -332,6 +376,7 @@
         }
       ],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -346,6 +391,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -362,6 +408,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -378,6 +425,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -392,6 +440,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -418,6 +467,7 @@
         }
       ],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -434,6 +484,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -460,6 +511,7 @@
         }
       ],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -476,6 +528,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -500,6 +553,7 @@
         }
       ],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -523,6 +577,7 @@
         }
       ],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -539,6 +594,7 @@
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -572,6 +628,7 @@
           "rationale": "The strategy does not depend on status names; the certified manifest does"
         }
       ],
+      "implementation_status": [],
       "superseded_by": null
     },
     {
@@ -597,6 +654,7 @@
           "rationale": "The split itself is accepted directly by B-27; only the detailed limits remain Proposed"
         }
       ],
+      "implementation_status": [],
       "superseded_by": null
     }
   ]

@@ -25,4 +25,4 @@ Principle Accepted; elaboration: Bash only for init/preflight/delegation
 
 ## Status note
 
-This ADR is Proposed. It is not accepted and does not bind implementation until an explicit owner decision.
+This ADR is Proposed. Only the accepted principles listed above are binding (through the cited owner decisions); the remaining content is not accepted and does not bind implementation until an explicit owner decision.

@@ -3,7 +3,7 @@
 | Attribute | Value |
 |---|---|
 | Status | Accepted |
-| Owner decisions | — |
+| Owner decisions | B-04 |
 | Decision dependencies | — |
 | Design constraint with | — |
 | Requirements | REQ-GOV-004 |
@@ -14,10 +14,16 @@ Owner decision; LICENSE via separate PR (RG02)
 
 ## Accepted scope
 
-Apache-2.0 is the license of the template (earlier owner decision).
+Apache-2.0 is the license of the template (earlier owner decision); the unmodified license text is published as LICENSE together with SECURITY.md in one separate repository governance pull request (RG02), independent of the architecture publication (B-04).
 
-## Proposed implementation choices (not accepted)
+## Status of the decision and its execution
 
-| Item | Reference | Note |
-|---|---|---|
-| Publication of LICENSE in RG02 | B-04 | Publication timing does not change the license choice |
+| Item | Status |
+|---|---|
+| License selection | Accepted (earlier owner decision) |
+| Publication strategy | Accepted (B-04) |
+| Draft pull request publication | Authorized (B-04) |
+| Repository publication | Pending merge |
+| RG02 acceptance | Pending (evidence key EVD-RG02) |
+
+Authorization of a pull request is not publication; the files are published only when the pull request is merged.

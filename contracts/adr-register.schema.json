@@ -151,6 +151,27 @@
               ],
               "additionalProperties": false
             }
+          },
+          "implementation_status": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "item",
+                "status"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
@@ -165,7 +186,8 @@
           "accepted_scope",
           "accepted_principles",
           "proposed_choices",
-          "unresolved_prerequisites"
+          "unresolved_prerequisites",
+          "implementation_status"
         ],
         "additionalProperties": false
       },

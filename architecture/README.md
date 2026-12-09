@@ -27,11 +27,11 @@ Governance: [execution contract](../docs/governance/execution-contract.md) and [
 | Capability groups | 12 |
 | Core Epics | 6 |
 | Core work packages | 35 |
-| Core work package dependencies | 68 |
+| Core work package dependencies | 69 |
 | Core milestones | 7 |
 | Proposed GitHub Projects | 1 (private; not created) |
 
-Accepted owner decisions: B-01, B-02, B-06, B-16, B-21, B-24, B-25, B-26, B-27, B-28, B-29. Superseded: B-08 (by B-27). Open decisions: B-03, B-04, B-05, B-07, B-09, B-10, B-11, B-12, B-13, B-14, B-15, B-17, B-18, B-19, B-20, B-22, B-23.
+Accepted owner decisions: B-01, B-02, B-04, B-06, B-16, B-21, B-24, B-25, B-26, B-27, B-28, B-29, B-30. Superseded: B-08 (by B-27). Open decisions: B-03, B-05, B-07, B-09, B-10, B-11, B-12, B-13, B-14, B-15, B-17, B-18, B-19, B-20, B-22, B-23.
 
 ## Conventions
 

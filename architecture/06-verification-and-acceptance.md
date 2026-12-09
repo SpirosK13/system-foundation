@@ -161,7 +161,7 @@ Six Epic parents and FA01 without parent [B-03]. The Requirements column is deri
 | Key | Title | Area | Work type | Requirements | Depends on |
 |---|---|---|---|---|---|
 | BF01 | bootstrap.sh entrypoint (thin) | Bootstrap | Implementation | REQ-AUT-002 | AF03, AF07 |
-| BF02 | Bootstrap profile, phases and time plausibility | Bootstrap | Implementation | REQ-SEC-013, REQ-BOOT-001, REQ-BOOT-003 | BF01, AF04 |
+| BF02 | Bootstrap profile, phases and time plausibility | Bootstrap | Implementation | REQ-AUT-006, REQ-SEC-013, REQ-BOOT-001, REQ-BOOT-003 | BF01, AF04, AF05 |
 | BF03 | Readiness, reboot detection, status invalidation | Bootstrap | Implementation | REQ-SEC-002, REQ-BOOT-002 | BF02, AF06, AF08 |
 | BF04 | Synthetic bootstrap example and VM evidence | Bootstrap | Test | REQ-AUT-005 | BF03, AF10 |
 
@@ -236,6 +236,7 @@ flowchart LR
   AF07 --> BF01
   BF01 --> BF02
   AF04 --> BF02
+  AF05 --> BF02
   BF02 --> BF03
   AF06 --> BF03
   AF08 --> BF03
@@ -256,7 +257,7 @@ flowchart LR
   CR04 --> FA01
 ```
 
-Properties: **35 nodes, 68 dependencies**, acyclic. Roots: EA01, RG02. Only sink: FA01. FA01 has **34 of 34** other work packages as (transitive) predecessors. Topological order: EA01, EA02, EA03, EA04, EA05, EA06, RG01, AF01, RG02, RG03, CR01, CR03, CR04, CR05, RG04, CR02, AF02, AF03, AF04, AF05, AF06, AF07, AF08, AF09, AF10, BF01, BF02, BF03, BF04, CR06, DF01, DF02, DF03, DF04, FA01.
+Properties: **35 nodes, 69 dependencies**, acyclic. Roots: EA01, RG02. Only sink: FA01. FA01 has **34 of 34** other work packages as (transitive) predecessors. Topological order: EA01, EA02, EA03, EA04, EA05, EA06, RG01, AF01, RG02, RG03, CR01, CR03, CR04, CR05, RG04, CR02, AF02, AF03, AF04, AF05, AF06, AF07, AF08, AF09, AF10, BF01, BF02, BF03, BF04, CR06, DF01, DF02, DF03, DF04, FA01.
 
 ** Terminology:** without substantiated execution durations, the term used is the **structural dependency chain**: the longest chain of dependencies in number of steps. No Critical Path Method analysis has been performed; that requires a time model that is missing. The structural chain runs via EA01 → … → EA05 → AF01/AF03 → … → AF10 → BF04 → DF04 → FA01, with CR05 (VM infrastructure, B-07) as an external precondition.
 
@@ -266,7 +267,7 @@ Epic dependencies are **not** created as separate native relations (no duplicati
 
 | From (predecessor) | To (dependent) | Through leaf dependencies |
 |---|---|---|
-| AF | BF | AF03→BF01, AF07→BF01, AF04→BF02, AF06→BF03, AF08→BF03, AF10→BF04 |
+| AF | BF | AF03→BF01, AF07→BF01, AF04→BF02, AF05→BF02, AF06→BF03, AF08→BF03, AF10→BF04 |
 | AF | DF | AF03→DF01, AF05→DF01, AF08→DF03, AF10→DF04 |
 | BF | DF | BF03→DF02, BF04→DF04 |
 | BF | FA01 | BF04→FA01 |
@@ -292,7 +293,7 @@ General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance po
 | EA05 | Contract schemas, ownership schema, `template/manifest.json` with dependency types, profile model, selection rules and validation matrix schema; all examples ([Positive and negative examples](05-contracts-and-capabilities.md#positive-and-negative-examples)) succeed with the expected outcome |
 | EA06 | Test strategy, gate acceptance policy ([Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)), DoR/DoD, evidence model with separation in accordance with [Public information handling and evidence separation](03-security-and-privacy.md#public-information-handling-and-evidence-separation) |
 | RG01 | Structure without empty directories; README with status pre-1.0, `uncertified` |
-| RG02 | `LICENSE` = unmodified Apache-2.0; `SECURITY.md`; `GET /license` = apache-2.0 |
+| RG02 | `LICENSE` = unmodified Apache-2.0; `SECURITY.md` with private vulnerability reporting; both in one separate pull request (B-04); `GET /license` = apache-2.0 |
 | RG03 | PR template with DoR/DoD, security, evidence, name agnosticism; `Refs #` line |
 | RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) specified as acceptance tests; normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; `settings-baseline.yaml` equal to ADR-0004 |
 | CR01 | SHA pins, minimal permissions, no `pull_request_target` with PR checkout; negative fixture fails |
@@ -312,7 +313,7 @@ General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance po
 | AF09 | `changed=0` and independent snapshot comparison ([Independent verification of idempotence](05-contracts-and-capabilities.md#independent-verification-of-idempotence)) |
 | AF10 | Contract and VM tests green at exact SHA |
 | BF01 | Thin entrypoint; ShellCheck/shfmt/Bats |
-| BF02 | Phases demonstrable; time plausibility before trust use; AV-01/AV-02 checked in preflight |
+| BF02 | Phases demonstrable; time plausibility before trust use; AV-01/AV-02 checked in preflight; mutating phases refused without a valid AF05 lock (B-30) |
 | BF03 | `reboot_required`, `stale`, `unknown` block |
 | BF04 | Single node and ≥2 VMs |
 | DF01 | Thin entrypoint |

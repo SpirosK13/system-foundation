@@ -205,7 +205,7 @@ The machine-readable source is [`registers/requirements.json`](registers/require
 | REQ-AUT-003 | P-25 | 0009 | AF02 | AF02 | CORE | VT-AUT-003 | T | Offline mode test | G06 |
 | REQ-AUT-004 | P-18, P-05 | 0010 | AF03 | AF03 | CORE | VT-AUT-004 | T | Negative schema tests | G06 |
 | REQ-AUT-005 | P-42, P-52 | 0024 | AF04, BF04, DF04 | AF04 | CORE | VT-AUT-005 | D | Single + ≥2 VMs | G06 |
-| REQ-AUT-006 | P-47 | 0013 | AF05 | AF05 | CORE | VT-AUT-006 | T | Parallel run test | G06 |
+| REQ-AUT-006 | P-47 | 0013 | AF05, BF02 | AF05 | CORE | VT-AUT-006 | T | Parallel run test; mutating bootstrap phase without a valid AF05 lock is refused | G06 |
 | REQ-AUT-007 | P-30, P-05 | 0013 | AF06 | AF06 | CORE | VT-AUT-007 | T | Interruption test | G06 |
 | REQ-AUT-008 | P-24 | — | AF09 | AF09 | CORE | VT-AUT-008 | D | Second run changed=0 | G06 |
 | REQ-AUT-009 | P-05 | — | AF09 | AF09 | CORE | VT-AUT-009 | R | Review plan output | G06 |
@@ -264,9 +264,9 @@ Each ADR has its own file in [`adr/`](adr/). Every ADR separates its accepted sc
 | ADR | Title | Status | Owner decisions | Decision dependencies | Design constraint with | Unresolved prerequisites | Proposed choices |
 |---|---|---|---|---|---|---|---|
 | [0001](adr/0001-adr-process-and-format.md) | ADR process and format | Proposed | — | — | — | — | — |
-| [0002](adr/0002-license-apache-20.md) | License Apache-2.0 | Accepted | — | — | — | — | 1 |
+| [0002](adr/0002-license-apache-20.md) | License Apache-2.0 | Accepted | B-04 | — | — | — | — |
 | [0003](adr/0003-visibility-public-repo-private-project.md) | Visibility: public repo, private Project | Accepted | — | — | — | — | — |
-| [0004](adr/0004-repository-security-baseline.md) | Repository security baseline | Accepted | B-28 | 0003 | — | — | — |
+| [0004](adr/0004-repository-security-baseline.md) | Repository security baseline | Accepted | B-04, B-28 | 0003 | — | — | — |
 | [0005](adr/0005-release-identity-tag-creation-immutable-releases.md) | Release identity, tag creation, immutable releases | Proposed | — | 0006, 0018 | — | — | 1 |
 | [0006](adr/0006-template-versioning-policy.md) | Template versioning policy | Proposed | — | — | — | — | — |
 | [0007](adr/0007-ansible-first-and-bash-boundary.md) | Ansible-first and Bash boundary | Proposed | — | — | — | — | 1 |
@@ -275,7 +275,7 @@ Each ADR has its own file in [`adr/`](adr/). Every ADR separates its accepted sc
 | [0010](adr/0010-configuration-language-and-schemas.md) | Configuration language and schemas | Proposed | — | — | — | — | — |
 | [0011](adr/0011-initial-trust-boundary.md) | Initial trust boundary | Proposed | — | 0009, 0012 | — | ADR-0009 | — |
 | [0012](adr/0012-ownership-of-the-managed-trust-store.md) | Ownership of the managed trust store | Accepted | B-16 | — | — | — | — |
-| [0013](adr/0013-locking-and-status-storage.md) | Locking and status storage | Proposed | — | 0010, 0023 | 0024 | — | — |
+| [0013](adr/0013-locking-and-status-storage.md) | Locking and status storage | Proposed | — | 0010, 0023 | 0024 | — | 1 |
 | [0014](adr/0014-template-catalog-location-and-evidence-separation.md) | Template catalog location and evidence separation | Accepted | B-28 | — | — | — | — |
 | [0015](adr/0015-vm-test-infrastructure.md) | VM test infrastructure | Proposed | — | 0008 | — | — | — |
 | [0016](adr/0016-planning-automation-with-github-cli.md) | Planning automation with GitHub CLI | Accepted | B-27 | 0010, 0030 | 0022 | ADR-0010 | — |
@@ -334,7 +334,7 @@ The machine-readable source is [`registers/decisions.json`](registers/decisions.
 | B-01 | Single canonical execution contract in the repository | Accepted | G02 | 0026 | EA04 |
 | B-02 | Add principles P-51 to P-53 | Accepted | G02 | — | EA02 |
 | B-03 | FA01 as a standalone leaf without parent Epic | Open | G03 | — | RG04 |
-| B-04 | LICENSE and SECURITY.md published in RG02 | Open | G04 | 0002 | RG02 |
+| B-04 | Separate repository governance publication | Accepted | G04 | 0002, 0004 | RG02 |
 | B-05 | Consolidation of principles | Open | non-blocking | — | EA02 |
 | B-06 | Dual Ubuntu LTS support scope | Accepted | G02 | 0008 | EA04, CR05 |
 | B-07 | VM test infrastructure | Open | CR05 | 0015 | CR05 |
@@ -360,6 +360,7 @@ The machine-readable source is [`registers/decisions.json`](registers/decisions.
 | B-27 | Separation of automation responsibilities | Accepted | G01 | 0016, 0030 | RG04, TC04 |
 | B-28 | GitHub-native evidence management | Accepted | G01 | 0004, 0014 | EA06, RG01, RG04 |
 | B-29 | Exposure-driven security (SEL-07) | Accepted | G02 | 0027 | EA05 |
+| B-30 | Explicit AF05 dependency of BF02 | Accepted | G02 | — | AF05, BF02 |
 
 Earlier owner decisions that remain valid:
 
