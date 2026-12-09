@@ -12,6 +12,16 @@
 
 gh CLI with separate plan, apply and verify; manifest SHA and repository/Project identity binding; plan integrity; current-state fingerprints; stale-plan and conflict detection; safe resumption; protection against concurrent conflicting runs; idempotence without duplicates; no deletes; operator-owned fields not overwritten without authorization; no database, scheduler or external state
 
-## Open items (not accepted)
+## Accepted scope
 
-- Serialization format of planning manifests and plan files — depends on ADR-0010
+Behavioral contract of GitHub automation: plan/apply/verify, identity and manifest binding, fingerprints, stale-plan and conflict detection, concurrency protection, resumption, no deletes, operator-owned fields (B-27).
+
+## Unresolved prerequisites (not accepted)
+
+| Item | Depends on | Blocks | Why the accepted scope does not depend on it |
+|---|---|---|---|
+| Serialization format of planning manifests and plan files | ADR-0010 | RG04 implementation | The accepted behavior holds for any serialization format; the format must be decided before RG04 writes the manifest |
+
+## Design constraints
+
+- Joint design constraint with ADR-0022 (no decision order)

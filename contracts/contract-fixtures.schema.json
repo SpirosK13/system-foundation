@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/contract-fixtures.schema.json",
+  "title": "Contract fixtures",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "Proposed",
+        "Accepted"
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^C-[PN]\\d{2}$"
+          },
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z-]+\\.schema\\.json$"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "covers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "instance": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "schema",
+          "valid",
+          "covers",
+          "reason",
+          "instance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "cases"
+  ],
+  "additionalProperties": false
+}

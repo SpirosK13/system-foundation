@@ -11,3 +11,7 @@
 ## Decision
 
 Generic security baseline (settings baseline, ruleset policy, 0 approvals while solo, residual risks R-01 to R-07); concrete IDs and execution evidence outside the reusable template tree, traceable through evidence key EVD-G00
+
+## Accepted scope
+
+Generic repository security baseline as policy; concrete IDs and execution evidence outside the reusable template tree (EVD-G00).

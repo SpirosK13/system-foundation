@@ -11,3 +11,7 @@
 ## Decision
 
 template/ holds generic content; repository-specific IDs and execution evidence stay outside the reusable template tree in GitHub-native records, traceable through stable evidence keys
+
+## Accepted scope
+
+template/ holds generic content; repository-specific IDs and evidence outside the reusable tree (B-28).

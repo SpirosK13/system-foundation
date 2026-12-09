@@ -43,6 +43,24 @@ Residual limitation: `bounded` time does not protect against a small, malicious 
 - Trust additions, rotation and revocation require explicit authorization and are traceable (REQ-SEC-012). There is no silent trust expansion, no TLS verification bypass, no plaintext fallback and no trust on first use.
 - Application-specific isolated truststores are permitted only under an explicit policy.
 
+### Trust lifecycle stages
+
+| Stage | Steps | Owner | Trust source | Depends on AF07? |
+|---|---|---|---|---|
+| Initial trust anchors | TB-0 | AF02 (verification) | Installation medium verified out-of-band, APT archive keyring and system CA bundle **as shipped in the image**, owner-approved commit or release, hash-pinned lockfile, pre-registered host keys (AV-01) | **No** |
+| Runtime acquisition and activation | TB-1 to TB-4 | AF02 | TB-0 anchors only (time bounds from TB-0(d), TB-0(b), TB-0(c), TB-0(e)) | **No** |
+| Managed system truststore | TB-5 | AF07 | Declared, authorized trust configuration | Is AF07 |
+| Subsequent trust expansion, rotation and revocation | TB-5 | AF07 | Declared configuration, plan output, explicit authorization, logging | Is AF07 |
+
+AF07 depends on AF02 in the work package graph, so the initial runtime can never depend on AF07-managed trust.
+
+**Lifecycle boundary.** The system CA bundle is an initial trust anchor (TB-0(c)) only in the state in which it is shipped in the image. Once AF07 is active, the same system truststore is the managed truststore owned by AF07. Two consequences:
+
+1. Initial runtime acquisition (first bootstrap, and any re-acquisition from a fresh image) uses only the TB-0 anchors and must not rely on trust added through TB-5.
+2. A later runtime update by AF02 on an already managed host reads the managed truststore (lifecycle relation, read-only). The trust it relies on is then the image anchors plus trust extensions that were declared, planned, confirmed and logged through AF07. AF02 never writes the truststore.
+
+The hash check against the lockfile (TB-3) stays independent of TLS in both cases.
+
 ## Remote privilege management
 
 **Privilege model.** The automation account runs Ansible with `become`. Ansible can thereby execute arbitrary code as root. An allowlist for sudo commands does not restrict that in practice. The account is therefore **classified as root-equivalent**. Control is exercised via access to this identity (who, from where, with which key, for how long), not via illusory restrictions on the host. P-03 and REQ-SEC-010 are aligned with this.

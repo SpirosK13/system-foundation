@@ -11,7 +11,7 @@
 
 Every requirement has exactly one verification specification, identified by its verification ID (`VT-<DOMAIN>-<NNN>`), with a method and a verification statement. The complete list is in the [traceability matrix](04-requirements-and-decisions.md#traceability-matrix) and in [`registers/requirements.json`](registers/requirements.json). Acceptance rules, Definition of Ready and Definition of Done are in the [acceptance policy](../docs/governance/acceptance-policy.md).
 
-Architecture verification (graph, schema, selection and binding checks on these registers) is distinct from technical implementation verification (tests on virtual machines and in CI). Architecture verification does not prove technical behavior.
+Architecture verification (graph, schema, selection and binding checks on these registers) is distinct from technical implementation verification (tests on virtual machines and in CI). Architecture verification does not prove technical behavior. Until CI is accepted, the [CI transition policy](../docs/governance/acceptance-policy.md#ci-transition-policy) applies; CI is reported as not yet available.
 
 ## Test layers
 
@@ -294,7 +294,7 @@ General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance po
 | RG01 | Structure without empty directories; README with status pre-1.0, `uncertified` |
 | RG02 | `LICENSE` = unmodified Apache-2.0; `SECURITY.md`; `GET /license` = apache-2.0 |
 | RG03 | PR template with DoR/DoD, security, evidence, name agnosticism; `Refs #` line |
-| RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; `settings-baseline.yaml` equal to ADR-0004 |
+| RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) specified as acceptance tests; normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; `settings-baseline.yaml` equal to ADR-0004 |
 | CR01 | SHA pins, minimal permissions, no `pull_request_target` with PR checkout; negative fixture fails |
 | CR02 | All lint jobs plus manifest, graph and evidence separation check; negative fixtures fail |
 | CR03 | Gitleaks detects synthetic secret fixture; SBOM; CodeQL where applicable |

@@ -12,6 +12,10 @@
 
 Host and shared-resource lock with lock record; unknown execution status blocks; authorized recovery ([Locking and connection loss](../05-contracts-and-capabilities.md#locking-and-connection-loss))
 
+## Design constraints
+
+- Joint design constraint with ADR-0024 (no decision order)
+
 ## Status note
 
 This ADR is Proposed. It is not accepted and does not bind implementation until an explicit owner decision.

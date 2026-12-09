@@ -11,3 +11,7 @@
 ## Decision
 
 Owner decision; issue content is always public
+
+## Accepted scope
+
+Public repository; private GitHub Project; issue content is always public (earlier owner decision).

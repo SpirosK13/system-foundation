@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/capability-provider.schema.json",
+  "title": "Capability provider contract",
+  "description": "Generic declaration of a provider implementing a capability: identity of capability and provider, exclusively owned resources, required capabilities, compatibility and lifecycle. Contains no provider-specific fields.",
+  "type": "object",
+  "properties": {
+    "capability": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z]{3,4}$"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "contract_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "owns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "kind": {
+            "enum": [
+              "file",
+              "package",
+              "service",
+              "network",
+              "storage",
+              "identity",
+              "trust",
+              "other"
+            ]
+          },
+          "exclusive": {
+            "const": true
+          }
+        },
+        "required": [
+          "resource",
+          "kind",
+          "exclusive"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "capability": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{3,4}$"
+          },
+          "min_contract_version": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          }
+        },
+        "required": [
+          "capability",
+          "min_contract_version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "platforms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "os": {
+                "type": "string",
+                "minLength": 1
+              },
+              "arch": {
+                "type": "string",
+                "minLength": 1
+              },
+              "topology": {
+                "enum": [
+                  "single",
+                  "multi"
+                ]
+              }
+            },
+            "required": [
+              "os",
+              "arch",
+              "topology"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "contract_versions": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\d+\\.\\d+\\.\\d+$"
+            },
+            "max_exclusive": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\d+\\.\\d+\\.\\d+$"
+            }
+          },
+          "required": [
+            "min",
+            "max_exclusive"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "platforms",
+        "contract_versions"
+      ],
+      "additionalProperties": false
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "stateful": {
+          "type": "boolean"
+        },
+        "operations": {
+          "type": "object",
+          "properties": {
+            "install": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "idempotent": {
+                  "const": true
+                },
+                "requires_confirmation": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "supported",
+                "idempotent",
+                "requires_confirmation"
+              ],
+              "additionalProperties": false
+            },
+            "upgrade": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "idempotent": {
+                  "const": true
+                },
+                "requires_confirmation": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "supported",
+                "idempotent",
+                "requires_confirmation"
+              ],
+              "additionalProperties": false
+            },
+            "decommission": {
+              "type": "object",
+              "properties": {
+                "supported": {
+                  "type": "boolean"
+                },
+                "idempotent": {
+                  "const": true
+                },
+                "requires_confirmation": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "supported",
+                "idempotent",
+                "requires_confirmation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "install",
+            "upgrade",
+            "decommission"
+          ],
+          "additionalProperties": false
+        },
+        "relocation": {
+          "type": "object",
+          "properties": {
+            "supported": {
+              "type": "boolean"
+            },
+            "data_consistency_check": {
+              "type": "boolean"
+            },
+            "recovery_procedure": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "supported",
+            "data_consistency_check",
+            "recovery_procedure"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "stateful",
+        "operations",
+        "relocation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "capability",
+    "provider",
+    "contract_version",
+    "owns",
+    "requires",
+    "compatibility",
+    "lifecycle"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "stateful": {
+                "const": true
+              },
+              "relocation": {
+                "properties": {
+                  "supported": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lifecycle": {
+            "properties": {
+              "relocation": {
+                "properties": {
+                  "data_consistency_check": {
+                    "const": true
+                  },
+                  "recovery_procedure": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

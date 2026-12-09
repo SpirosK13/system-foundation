@@ -12,6 +12,16 @@
 
 Tag creation by policy only by the owner from an accepted main SHA, not technically enforced (R-01); immutable releases from the first real release onward [B-23]
 
+## Accepted principles (the ADR itself remains Proposed)
+
+- Release tags v* protected against update and deletion (assignment 01 governance, ADR-0004)
+
+## Proposed implementation choices (not accepted)
+
+| Item | Reference | Note |
+|---|---|---|
+| Tag creation policy and immutable releases | B-23 | Open owner decision |
+
 ## Status note
 
 This ADR is Proposed. It is not accepted and does not bind implementation until an explicit owner decision.

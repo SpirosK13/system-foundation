@@ -10,7 +10,10 @@
       "decision_dependencies": [],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -21,12 +24,16 @@
       "decision_dependencies": [],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [
+      "accepted_scope": "Apache-2.0 is the license of the template (earlier owner decision)",
+      "accepted_principles": [],
+      "proposed_choices": [
         {
-          "item": "Publication of LICENSE in RG02 (decision B-04)",
-          "depends_on_adr": null
+          "item": "Publication of LICENSE in RG02",
+          "ref": "B-04",
+          "rationale": "Publication timing does not change the license choice"
         }
       ],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -37,7 +44,10 @@
       "decision_dependencies": [],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": "Public repository; private GitHub Project; issue content is always public (earlier owner decision)",
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -52,7 +62,10 @@
       "owner_decisions": [
         "B-28"
       ],
-      "open_items": [],
+      "accepted_scope": "Generic repository security baseline as policy; concrete IDs and execution evidence outside the reusable template tree (EVD-G00)",
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -66,7 +79,18 @@
       ],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [
+        "Release tags v* protected against update and deletion (assignment 01 governance, ADR-0004)"
+      ],
+      "proposed_choices": [
+        {
+          "item": "Tag creation policy and immutable releases",
+          "ref": "B-23",
+          "rationale": "Open owner decision"
+        }
+      ],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -77,7 +101,10 @@
       "decision_dependencies": [],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -88,7 +115,19 @@
       "decision_dependencies": [],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [
+        "Ansible-first for infrastructure (earlier owner decision)",
+        "Minimal Bash only for trusted initialization and entrypoints (B-27)"
+      ],
+      "proposed_choices": [
+        {
+          "item": "Detailed Bash boundary",
+          "ref": "0007",
+          "rationale": "Elaboration not decided"
+        }
+      ],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -101,16 +140,21 @@
       "owner_decisions": [
         "B-06"
       ],
-      "open_items": [
+      "accepted_scope": "Ubuntu 24.04 LTS and 26.04 LTS on amd64, single-node and multi-node, required; arm64 deferred; VM-based validation; no Ubuntu Pro dependency",
+      "accepted_principles": [],
+      "proposed_choices": [
         {
-          "item": "Final ansible-core version (decision B-17)",
-          "depends_on_adr": "0009"
+          "item": "Final ansible-core version",
+          "ref": "B-17",
+          "rationale": "Downstream choice (ADR-0009 depends on this ADR); it must fit the accepted scope, not the reverse"
         },
         {
-          "item": "VM test infrastructure provider (decision B-07)",
-          "depends_on_adr": "0015"
+          "item": "VM test infrastructure provider",
+          "ref": "B-07",
+          "rationale": "Downstream choice (ADR-0015 depends on this ADR); it must provide the accepted scope"
         }
       ],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -123,7 +167,10 @@
       ],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -134,7 +181,10 @@
       "decision_dependencies": [],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -148,7 +198,20 @@
       ],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [
+        "Trust boundary TB-0 to TB-5 preserved as binding condition (B-16)",
+        "Initial trust never depends on the runtime or on AF07-managed trust (B-16)"
+      ],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [
+        {
+          "item": "Runtime distribution",
+          "depends_on_adr": "0009",
+          "blocks": "AF02 implementation",
+          "rationale": "Open owner decision B-17"
+        }
+      ],
       "superseded_by": null
     },
     {
@@ -161,7 +224,10 @@
       "owner_decisions": [
         "B-16"
       ],
-      "open_items": [],
+      "accepted_scope": "AF07 sole owner of the common managed trust contract and system truststore; initial trust anchors independent of AF07 (B-16)",
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -177,7 +243,10 @@
         "0024"
       ],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -190,7 +259,10 @@
       "owner_decisions": [
         "B-28"
       ],
-      "open_items": [],
+      "accepted_scope": "template/ holds generic content; repository-specific IDs and evidence outside the reusable tree (B-28)",
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -203,7 +275,10 @@
       ],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -221,10 +296,15 @@
       "owner_decisions": [
         "B-27"
       ],
-      "open_items": [
+      "accepted_scope": "Behavioral contract of GitHub automation: plan/apply/verify, identity and manifest binding, fingerprints, stale-plan and conflict detection, concurrency protection, resumption, no deletes, operator-owned fields (B-27)",
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [
         {
           "item": "Serialization format of planning manifests and plan files",
-          "depends_on_adr": "0010"
+          "depends_on_adr": "0010",
+          "blocks": "RG04 implementation",
+          "rationale": "The accepted behavior holds for any serialization format; the format must be decided before RG04 writes the manifest"
         }
       ],
       "superseded_by": null
@@ -240,7 +320,18 @@
       ],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [
+        "Eligibility only from validated combinations (B-24, through ADR-0027)"
+      ],
+      "proposed_choices": [
+        {
+          "item": "Development status names and manifest timing",
+          "ref": "0017",
+          "rationale": "Not decided"
+        }
+      ],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -251,7 +342,10 @@
       "decision_dependencies": [],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -264,7 +358,10 @@
       ],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -277,7 +374,10 @@
       ],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -288,7 +388,10 @@
       "decision_dependencies": [],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -303,7 +406,18 @@
         "0016"
       ],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [
+        "GitHub Project is private (earlier owner decision)"
+      ],
+      "proposed_choices": [
+        {
+          "item": "Issue types, fields, views and automations",
+          "ref": "B-09",
+          "rationale": "Open owner decisions B-09 to B-13"
+        }
+      ],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -316,7 +430,10 @@
       ],
       "design_constraints": [],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -331,7 +448,18 @@
         "0013"
       ],
       "owner_decisions": [],
-      "open_items": [],
+      "accepted_scope": null,
+      "accepted_principles": [
+        "AF02 initial trust anchors and identity provisioning conditions AV-01/AV-02 preserved (B-16)"
+      ],
+      "proposed_choices": [
+        {
+          "item": "Concrete SSH and privilege configuration",
+          "ref": "0024",
+          "rationale": "Implementation choice for AF04"
+        }
+      ],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -344,7 +472,10 @@
       "owner_decisions": [
         "B-21"
       ],
-      "open_items": [],
+      "accepted_scope": "English is the canonical engineering language for all repository content (B-21)",
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -359,12 +490,16 @@
       "owner_decisions": [
         "B-01"
       ],
-      "open_items": [
+      "accepted_scope": "docs/governance/execution-contract.md is the single authoritative execution contract with its own change control (B-01)",
+      "accepted_principles": [],
+      "proposed_choices": [
         {
           "item": "ADR format and process",
-          "depends_on_adr": "0001"
+          "ref": "0001",
+          "rationale": "The contract's change control is defined in the contract itself (PR, independent review, owner acceptance), not by the ADR format"
         }
       ],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -378,25 +513,32 @@
         "B-24",
         "B-29"
       ],
-      "open_items": [
+      "accepted_scope": "Typed dependency model, ten-attribute profile, SEL-01 to SEL-07, combination-based eligibility, empty validation matrix (B-24, B-29)",
+      "accepted_principles": [],
+      "proposed_choices": [
         {
-          "item": "Content of the configuration dimension and interoperability verification (EA05)",
-          "depends_on_adr": null
+          "item": "Content of the configuration dimension and interoperability verification",
+          "ref": "EA05",
+          "rationale": "The accepted rule requires an exact configuration match; how configurations are identified is designed by EA05"
         }
       ],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
       "id": "0028",
       "title": "Gate acceptance policy",
       "status": "Accepted",
-      "decision": "Only evidence-supported PASS satisfies an applicable mandatory requirement; FAIL, BLOCKED and UNVERIFIED block; DEFERRED only through an approved scope decision; NOT APPLICABLE only with documented justification and review; risk acceptance is not evidence; requirements bound to a latest acceptance gate; evidence bound to exact SHA or configuration version",
+      "decision": "Only evidence-supported PASS satisfies an applicable mandatory requirement; FAIL, BLOCKED and UNVERIFIED block; DEFERRED only through an approved scope decision; NOT APPLICABLE only with documented justification and review; risk acceptance is not evidence; requirements bound to a latest acceptance gate; evidence bound to exact SHA or configuration version; until the applicable CI pipeline is accepted, the CI transition policy of the acceptance policy applies (reproducible local validation and independent review; no simulated CI result; required technical tests are never waived)",
       "decision_dependencies": [],
       "design_constraints": [],
       "owner_decisions": [
         "B-25"
       ],
-      "open_items": [],
+      "accepted_scope": "Strict evidence-based acceptance with statuses, requirement-gate binding and the CI transition policy (B-25)",
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [],
       "superseded_by": null
     },
     {
@@ -413,14 +555,21 @@
       "owner_decisions": [
         "B-26"
       ],
-      "open_items": [
+      "accepted_scope": "Isolated, separately authorized disposable candidate template tied to an exact approved tree SHA; Template Repository status disabled until TC06 (B-26)",
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [
         {
           "item": "Template versioning",
-          "depends_on_adr": "0006"
+          "depends_on_adr": "0006",
+          "blocks": "TC01 and TC05 implementation",
+          "rationale": "Isolation, tree-SHA binding and authorization hold for any version scheme; candidate identification needs the scheme"
         },
         {
-          "item": "Capability development status model",
-          "depends_on_adr": "0017"
+          "item": "Capability development status model and early manifest",
+          "depends_on_adr": "0017",
+          "blocks": "TC01 certified manifest",
+          "rationale": "The strategy does not depend on status names; the certified manifest does"
         }
       ],
       "superseded_by": null
@@ -437,10 +586,15 @@
       "owner_decisions": [
         "B-27"
       ],
-      "open_items": [
+      "accepted_scope": "Responsibility split: Ansible Core for infrastructure, minimal Bash for trusted initialization and entrypoints, GitHub CLI for GitHub, Python standard library only where necessary, GitHub Actions for CI/CD (B-27)",
+      "accepted_principles": [],
+      "proposed_choices": [],
+      "unresolved_prerequisites": [
         {
-          "item": "Detailed Bash boundary",
-          "depends_on_adr": "0007"
+          "item": "Detailed Bash boundary (allowed functions of entrypoints)",
+          "depends_on_adr": "0007",
+          "blocks": "BF01 and DF01 implementation",
+          "rationale": "The split itself is accepted directly by B-27; only the detailed limits remain Proposed"
         }
       ],
       "superseded_by": null

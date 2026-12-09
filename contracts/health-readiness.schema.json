@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/health-readiness.schema.json",
+  "title": "Health and readiness contract",
+  "description": "The single health and readiness contract (REQ-CTR-003): liveness, readiness and startup checks and readiness dependencies used by readiness gates, cutover and recovery.",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "kind": {
+            "enum": [
+              "liveness",
+              "readiness",
+              "startup"
+            ]
+          },
+          "method": {
+            "enum": [
+              "command",
+              "tcp",
+              "http",
+              "dns"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interval_seconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "failure_threshold": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "method",
+          "target",
+          "interval_seconds",
+          "timeout_seconds",
+          "failure_threshold"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "contains": {
+        "properties": {
+          "kind": {
+            "const": "readiness"
+          }
+        }
+      }
+    },
+    "readiness_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "required_state": {
+            "const": "ready"
+          }
+        },
+        "required": [
+          "subject",
+          "required_state"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "subject",
+    "checks",
+    "readiness_dependencies"
+  ],
+  "additionalProperties": false
+}

@@ -32,13 +32,22 @@ Rules:
 9. Formal gate acceptance requires independent review and explicit owner acceptance.
 10. Issues, Epics and milestones are closed only after acceptance of their required evidence.
 
+## CI transition policy
+
+Scope: only until the applicable CI pipeline is operational and accepted (CR01 to CR06).
+
+1. Applicable architecture and governance requirements are verified through reproducible local validation, independent review, and evidence bound to the exact applicable content (commit SHA or tree hash).
+2. CI is reported as **not yet available**. No simulated CI result and no fabricated PASS is permitted.
+3. Required technical tests are never waived because CI is unavailable. A requirement whose verification needs a technical test that has not run remains UNVERIFIED or BLOCKED.
+4. The transition policy expires for a requirement when the CI pipeline that verifies it is accepted. From then on, the Definition of Done (ES-03) applies in full.
+
 ## Definition of Ready
 
 Stable key, goal, scope/non-scope, requirement IDs, dependencies resolved or planned, acceptance criteria, test approach, risks, authorization present (ES-02)
 
 ## Definition of Done
 
-Acceptance criteria demonstrable; CI green on exact SHA; docs/ADR updated; traceability updated; review done; evidence linked; owner acceptance; **only then** close (ES-03)
+Acceptance criteria demonstrable; CI green on exact SHA; docs/ADR updated; traceability updated; review done; evidence linked; owner acceptance; **only then** close. Until the applicable CI pipeline is accepted, the CI condition is met only through the CI transition policy of the acceptance policy; CI is reported as not yet available. (ES-03)
 
 ## Evidence management and retention
 

@@ -12,6 +12,12 @@
 
 Owner decision; LICENSE via separate PR (RG02)
 
-## Open items (not accepted)
+## Accepted scope
 
-- Publication of LICENSE in RG02 (decision B-04)
+Apache-2.0 is the license of the template (earlier owner decision).
+
+## Proposed implementation choices (not accepted)
+
+| Item | Reference | Note |
+|---|---|---|
+| Publication of LICENSE in RG02 | B-04 | Publication timing does not change the license choice |

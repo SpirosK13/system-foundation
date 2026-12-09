@@ -12,6 +12,16 @@
 
 Manifest from EA05 onward; development status informational; production eligibility via validation matrix ([Validation matrix and eligibility](../05-contracts-and-capabilities.md#validation-matrix-and-eligibility))
 
+## Accepted principles (the ADR itself remains Proposed)
+
+- Eligibility only from validated combinations (B-24, through ADR-0027)
+
+## Proposed implementation choices (not accepted)
+
+| Item | Reference | Note |
+|---|---|---|
+| Development status names and manifest timing | 0017 | Not decided |
+
 ## Status note
 
 This ADR is Proposed. It is not accepted and does not bind implementation until an explicit owner decision.

@@ -68,35 +68,6 @@
             },
             "uniqueItems": true
           },
-          "open_items": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "item": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "depends_on_adr": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "minLength": 1,
-                      "pattern": "^\\d{4}$"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                }
-              },
-              "required": [
-                "item",
-                "depends_on_adr"
-              ],
-              "additionalProperties": false
-            }
-          },
           "superseded_by": {
             "anyOf": [
               {
@@ -108,6 +79,78 @@
                 "type": "null"
               }
             ]
+          },
+          "accepted_scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "accepted_principles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "proposed_choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(\\d{4}|B-\\d{2}|[A-Z]{2}\\d{2})$"
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "item",
+                "ref",
+                "rationale"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unresolved_prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "depends_on_adr": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\d{4}$"
+                },
+                "blocks": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "item",
+                "depends_on_adr",
+                "blocks",
+                "rationale"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
@@ -118,8 +161,11 @@
           "decision_dependencies",
           "design_constraints",
           "owner_decisions",
-          "open_items",
-          "superseded_by"
+          "superseded_by",
+          "accepted_scope",
+          "accepted_principles",
+          "proposed_choices",
+          "unresolved_prerequisites"
         ],
         "additionalProperties": false
       },

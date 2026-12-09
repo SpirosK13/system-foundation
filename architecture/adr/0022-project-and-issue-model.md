@@ -12,6 +12,20 @@
 
 Native relations, no duplicate fields, no fictitious dates ([Project](../06-verification-and-acceptance.md#project))
 
+## Accepted principles (the ADR itself remains Proposed)
+
+- GitHub Project is private (earlier owner decision)
+
+## Proposed implementation choices (not accepted)
+
+| Item | Reference | Note |
+|---|---|---|
+| Issue types, fields, views and automations | B-09 | Open owner decisions B-09 to B-13 |
+
+## Design constraints
+
+- Joint design constraint with ADR-0016 (no decision order)
+
 ## Status note
 
 This ADR is Proposed. It is not accepted and does not bind implementation until an explicit owner decision.

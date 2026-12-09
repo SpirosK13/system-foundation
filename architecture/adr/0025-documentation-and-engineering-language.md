@@ -11,3 +11,7 @@
 ## Decision
 
 English is the canonical engineering language for all repository content; Dutch permitted for local preparation and owner communication; application UI languages independent; stable identifiers preserved
+
+## Accepted scope
+
+English is the canonical engineering language for all repository content (B-21).

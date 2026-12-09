@@ -9,7 +9,15 @@
 
 ## Contract definitions
 
-All machine-readable registers and the capability manifest are validated against JSON Schema (draft 2020-12) definitions in [`contracts/`](../contracts/). The data files are JSON, which is also valid YAML 1.2; the final configuration language remains ADR-0010 (Proposed).
+All machine-readable registers, the capability manifest and the generic runtime contracts are defined as JSON Schema (draft 2020-12) in [`contracts/`](../contracts/).
+
+Three things are deliberately kept apart:
+
+| Subject | Status |
+|---|---|
+| Serialization of the published architecture registers, manifest and fixtures | JSON, chosen for this publication because it is parsed by the Python standard library |
+| Configuration language of future infrastructure configuration (inventories, profiles, variables) | Not decided; ADR-0010 remains Proposed. The use of JSON here does not decide it |
+| Contract validation | JSON Schema draft 2020-12 for every contract and register, independent of the serialization of the instance |
 
 | Schema | Validates |
 |---|---|
@@ -23,20 +31,53 @@ All machine-readable registers and the capability manifest are validated against
 | [`principles-register.schema.json`](../contracts/principles-register.schema.json) | [`registers/principles.json`](registers/principles.json) |
 | [`work-packages.schema.json`](../contracts/work-packages.schema.json) | [`registers/work-packages.json`](registers/work-packages.json) |
 | [`resource-ownership.schema.json`](../contracts/resource-ownership.schema.json) | [`registers/ownership.json`](registers/ownership.json) |
+| [`capability-provider.schema.json`](../contracts/capability-provider.schema.json) | Runtime contract: capability and provider, exclusively owned resources, required capabilities, compatibility, lifecycle |
+| [`service-interface.schema.json`](../contracts/service-interface.schema.json) | Runtime contract: service identity, placement, logical endpoints, protocols and ports, transport security, authentication |
+| [`health-readiness.schema.json`](../contracts/health-readiness.schema.json) | Runtime contract: the single health and readiness contract |
+| [`contract-coverage.schema.json`](../contracts/contract-coverage.schema.json) | [`registers/contract-coverage.json`](registers/contract-coverage.json) |
+| [`contract-fixtures.schema.json`](../contracts/contract-fixtures.schema.json) | [`tests/fixtures/contract-examples.json`](../tests/fixtures/contract-examples.json) |
+
+## Runtime contract coverage
+
+The generic runtime contracts define interfaces only. They contain no concrete provider, PKI, service discovery, deployment or infrastructure implementation (REQ-CTR-002). Related concepts are combined in three schemas for cohesion. Every concept has at least one positive and one negative synthetic fixture.
+
+| Concept | Authoritative schema | JSON pointers | Responsible WP | Implementing WPs | Requirements | Verification | Fixtures (+ / −) |
+|---|---|---|---|---|---|---|---|
+| capability/provider | capability-provider.schema.json | `/properties/capability`<br>`/properties/provider` | EA05 | AF03 | REQ-CTR-001, REQ-CTR-002 | VT-CTR-001, VT-CTR-002 | C-P01 / C-N11 |
+| identity | service-interface.schema.json | `/properties/identity` | EA05 | AF07 | REQ-CTR-001 | VT-CTR-001 | C-P03 / C-N02 |
+| endpoint and placement | service-interface.schema.json | `/properties/endpoints`<br>`/properties/placement` | EA05 | DF03 | REQ-CTR-001 | VT-CTR-001 | C-P03, C-P04 / C-N09 |
+| protocol and ports | service-interface.schema.json | `/$defs/endpoint/properties/protocol`<br>`/$defs/endpoint/properties/port`<br>`/$defs/endpoint/properties/transport_security` | EA05 | DF03 | REQ-CTR-001 | VT-CTR-001 | C-P03 / C-N01, C-N07 |
+| authentication | service-interface.schema.json | `/$defs/endpoint/properties/authentication`<br>`/properties/identity/properties/credential` | EA05 | AF07 | REQ-CTR-001 | VT-CTR-001 | C-P03, C-P04 / C-N08 |
+| resource ownership | capability-provider.schema.json, resource-ownership.schema.json | `/properties/owns`<br>`/properties/resources` | EA05 | AF05 | REQ-CTR-001, REQ-ARC-005 | VT-CTR-001, VT-ARC-005 | C-P01 / C-N10 |
+| lifecycle | capability-provider.schema.json | `/properties/lifecycle` | EA05 | DF03 | REQ-CTR-001 | VT-CTR-001 | C-P01, C-P02 / C-N04, C-N06 |
+| health and readiness | health-readiness.schema.json | `/properties/checks`<br>`/properties/readiness_dependencies` | EA05 | AF06 | REQ-CTR-001, REQ-CTR-003 | VT-CTR-001, VT-CTR-003 | C-P05 / C-N05 |
+| compatibility | capability-provider.schema.json | `/properties/compatibility` | EA05 | TC01 | REQ-CTR-001 | VT-CTR-001 | C-P01 / C-N03 |
+
+Rules encoded in the contracts: credentials are referenced, never embedded; every lifecycle operation is idempotent; stateful relocation requires a data consistency check and a recovery procedure (P-53); external or public plaintext or anonymous access requires an explicit justification (no silent exceptions); group placement names its group; at least one readiness check exists.
 
 ## Resource ownership
 
-Every managed resource has exactly one owner work package (ADR-0023). Consumers use the owner's contract and never modify the resource directly.
+Every managed resource has exactly one owner (ADR-0023): a work package, or the operator for operator-owned GitHub fields. Consumers have read or use access through the owner's contract and never modify the resource directly. Each consumer relation states its phase (initial, runtime, lifecycle) and its ordering:
 
-| Resource | Owner | Consumers | Rule | Decision |
-|---|---|---|---|---|
-| Common managed trust contract and system truststore | AF07 | AF02, NF04, IT03 | Sole owner; consumers declare trust needs through the trust contract | B-16 |
-| Ansible runtime (virtual environment and lockfile) | AF02 | AF03, BF01, DF01 | Acquired and activated only through trust boundary TB-0 to TB-4 | ADR-0011 |
-| Host and shared-resource locks and lock records | AF05 | BF04, DF04 | Unknown execution state blocks conflicting runs | ADR-0013 |
-| Capability manifest | EA05 | CR02, TC01 | Single source of capabilities, dependencies, profiles, selection rules and validation matrix | B-24 |
-| Requirements, ADR and decision registers | EA04 | EA06, RG04 | Stable identifiers; changes only through reviewed pull requests | ADR-0026 |
-| Evidence key catalogue and acceptance policy | EA06 | RG01, RG04, FA01 | Evidence keys only in Git; evidence in GitHub-native records | B-28 |
-| GitHub planning metadata | RG04 | TC04 | Changed only through plan, apply and verify against an accepted manifest SHA | B-27 |
+- **build**: the owner is a predecessor of the consumer in the work package graph;
+- **acceptance**: the owner is accepted before the consumer's Epic is accepted, but there is no build dependency;
+- **lifecycle**: use after both are active, across the stated lifecycle boundary.
+
+Build and acceptance relations never create a cycle with the work package graph (machine-checked).
+
+| Resource | Owner | Lifecycle boundary | Consumers (phase, ordering, access) | Rule | Decision |
+|---|---|---|---|---|---|
+| Initial trust anchors (TB-0) | AF02 | Verified before runtime acquisition; read-only afterwards; never provided by AF07 | BF01 (initial, build, use) | Independently verified anchors from the image and the owner-approved release; never modified by any work package | B-16 |
+| Ansible runtime (virtual environment and lockfile) | AF02 | Acquired and activated through TB-1 to TB-4; consumers use the activated runtime only | AF03 (runtime, build, use); BF01 (runtime, build, use); DF01 (runtime, build, use) | Only AF02 acquires, verifies and activates the runtime | ADR-0011 |
+| Common managed trust contract and system truststore | AF07 | Exists only after AF07 is active (TB-5); trust expansion, rotation and revocation only through AF07 | BF01 (runtime, build, use); NF04 (runtime, build, use); IT03 (runtime, build, use); AF02 (lifecycle, lifecycle, read) | Sole owner; consumers declare trust needs through the trust contract and never write the truststore | B-16 |
+| Host and shared-resource locks and lock records | AF05 | Held for the duration of one mutating run; unknown execution state persists until resolved | BF02 (runtime, acceptance, use); BF03 (runtime, build, use); DF01 (runtime, build, use); DF03 (runtime, build, use); AF08 (runtime, build, use); AF09 (runtime, build, use) | Unknown execution state blocks conflicting runs; consumers acquire and release through the AF05 contract only | ADR-0013 |
+| Capability manifest | EA05 | Changed only through reviewed pull requests | CR02 (runtime, build, read); TC01 (runtime, build, read) | Single source of capabilities, dependencies, profiles, selection rules and validation matrix | B-24 |
+| Requirements, ADR and decision registers | EA04 | Changed only through reviewed pull requests | EA06 (runtime, build, read); RG04 (runtime, build, read); CR02 (runtime, build, read) | Stable identifiers; consumers read only | ADR-0026 |
+| Evidence key catalogue and acceptance policy | EA06 | Changed only through reviewed pull requests | RG03 (runtime, build, read); CR06 (runtime, build, read); FA01 (runtime, build, read) | Evidence keys only in Git; evidence in GitHub-native records | B-28 |
+| Tool-managed GitHub planning fields | RG04 | Changed only by apply of an accepted plan | TC04 (runtime, build, use) | Title, managed body block, milestone, parent, dependencies, Area and Work Type; changed only through plan, apply and verify | B-27 |
+| Operator-owned GitHub fields | OPERATOR | Initialized at creation only; afterwards owned by the operator | RG04 (runtime, lifecycle, read) | Status, open/closed, assignees, Priority and comments are never modified by automation without explicit per-action authorization | B-27 |
+
+**Ordering note (open, for the owner):** BF02 performs the bootstrap mutations and therefore uses the AF05 lock, but the accepted work package graph has no dependency BF02 → AF05. Locking is guaranteed at bootstrap acceptance (BF04 depends on AF05 through BF03 and AF08, and on AF10), not during BF02 development. Adding the dependency would change the accepted baseline of 68 dependencies and requires an owner decision; it is not made here.
 
 ## Capability manifest
 
@@ -320,4 +361,14 @@ In addition to `changed=0` on the second Ansible run, a state snapshot is taken 
 **Bootstrap exception for this Template source:** in assignment 02 the script does not yet exist in the repo (implementation is TC04 in assignment 13). The first materialization is therefore performed with the same plan/apply/verify design via a one-off script outside the repository, as an authorized GitHub metadata action (as in assignment 01). The script and the evidence are recorded in the G03 report.
 | Concurrency | Conflicting concurrent `apply` runs against the same repository or Project are refused (decision B-27) |
 
-The GitHub automation itself is implemented by RG04 and TC04, not in this publication.
+**Required acceptance tests for RG04 and TC04 (REQ-GOV-016, REQ-TPL-002).** A read-before-create check or a stable-key lookup alone is not proof of safe concurrent execution.
+
+| Test | Setup | Expected result |
+|---|---|---|
+| Concurrent apply | Two `apply` runs of the same plan started simultaneously | Exactly one proceeds; the other is refused before any mutation; no duplicate object |
+| Stale plan | An object is changed after `plan` | `apply` refuses before mutating that object; a new `plan` is required |
+| Partial execution recovery | `apply` interrupted after some actions | A new `plan` contains only the remaining actions; `verify` passes after completion |
+| Duplicate prevention | Concurrent `apply` and repeated `apply` with existing stable-key markers | Zero duplicates; second `apply` reports 0 mutations |
+| Operator-owned fields | Status, assignees and open/closed changed manually after creation | Values unchanged after `apply` and `verify` |
+
+The GitHub automation itself, and any locking it needs, is implemented by RG04 and TC04, not in this publication; no distributed locking service is introduced.

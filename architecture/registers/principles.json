@@ -767,7 +767,7 @@
     {
       "id": "ES-03",
       "standard": "Definition of Done",
-      "content": "Acceptance criteria demonstrable; CI green on exact SHA; docs/ADR updated; traceability updated; review done; evidence linked; owner acceptance; **only then** close"
+      "content": "Acceptance criteria demonstrable; CI green on exact SHA; docs/ADR updated; traceability updated; review done; evidence linked; owner acceptance; **only then** close. Until the applicable CI pipeline is accepted, the CI condition is met only through the CI transition policy of the acceptance policy; CI is reported as not yet available."
     },
     {
       "id": "ES-04",
@@ -817,7 +817,7 @@
     {
       "id": "ES-13",
       "standard": "Evidence",
-      "content": "Evidence = exact SHA + CI run URL + artifact checksum; PASS only with evidence; FAIL/BLOCKED/DEFERRED/UNVERIFIED explicit"
+      "content": "Evidence = exact SHA + CI run URL + artifact checksum; PASS only with evidence; FAIL/BLOCKED/DEFERRED/UNVERIFIED explicit. Until CI is accepted: exact content SHA, reproducible local validation output and independent review record instead of a CI run URL (CI transition policy)."
     },
     {
       "id": "ES-14",

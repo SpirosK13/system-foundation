@@ -3,76 +3,253 @@
   "status": "Proposed",
   "resources": [
     {
-      "resource": "Common managed trust contract and system truststore",
-      "owner_work_package": "AF07",
+      "resource": "Initial trust anchors (TB-0)",
+      "owner": "AF02",
+      "lifecycle_boundary": "Verified before runtime acquisition; read-only afterwards; never provided by AF07",
+      "rule": "Independently verified anchors from the image and the owner-approved release; never modified by any work package",
+      "decision": "B-16",
       "consumers": [
-        "AF02",
-        "NF04",
-        "IT03"
-      ],
-      "rule": "Sole owner; consumers declare trust needs through the trust contract",
-      "decision": "B-16"
+        {
+          "work_package": "BF01",
+          "phase": "initial",
+          "ordering": "build",
+          "access": "use",
+          "note": "Bootstrap entrypoint starts runtime acquisition from these anchors"
+        }
+      ]
     },
     {
       "resource": "Ansible runtime (virtual environment and lockfile)",
-      "owner_work_package": "AF02",
+      "owner": "AF02",
+      "lifecycle_boundary": "Acquired and activated through TB-1 to TB-4; consumers use the activated runtime only",
+      "rule": "Only AF02 acquires, verifies and activates the runtime",
+      "decision": "ADR-0011",
       "consumers": [
-        "AF03",
-        "BF01",
-        "DF01"
-      ],
-      "rule": "Acquired and activated only through trust boundary TB-0 to TB-4",
-      "decision": "ADR-0011"
+        {
+          "work_package": "AF03",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "CLI and configuration run on the runtime"
+        },
+        {
+          "work_package": "BF01",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Bootstrap entrypoint delegates to the runtime"
+        },
+        {
+          "work_package": "DF01",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Deploy entrypoint delegates to the runtime"
+        }
+      ]
+    },
+    {
+      "resource": "Common managed trust contract and system truststore",
+      "owner": "AF07",
+      "lifecycle_boundary": "Exists only after AF07 is active (TB-5); trust expansion, rotation and revocation only through AF07",
+      "rule": "Sole owner; consumers declare trust needs through the trust contract and never write the truststore",
+      "decision": "B-16",
+      "consumers": [
+        {
+          "work_package": "BF01",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Host identity and declared trust during bootstrap"
+        },
+        {
+          "work_package": "NF04",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Declares network trust needs"
+        },
+        {
+          "work_package": "IT03",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Declares PKI trust needs"
+        },
+        {
+          "work_package": "AF02",
+          "phase": "lifecycle",
+          "ordering": "lifecycle",
+          "access": "read",
+          "note": "After runtime activation only: a later runtime update on a managed host reads the managed truststore; initial acquisition and re-acquisition from a fresh image use TB-0 anchors only"
+        }
+      ]
     },
     {
       "resource": "Host and shared-resource locks and lock records",
-      "owner_work_package": "AF05",
+      "owner": "AF05",
+      "lifecycle_boundary": "Held for the duration of one mutating run; unknown execution state persists until resolved",
+      "rule": "Unknown execution state blocks conflicting runs; consumers acquire and release through the AF05 contract only",
+      "decision": "ADR-0013",
       "consumers": [
-        "BF04",
-        "DF04"
-      ],
-      "rule": "Unknown execution state blocks conflicting runs",
-      "decision": "ADR-0013"
+        {
+          "work_package": "BF02",
+          "phase": "runtime",
+          "ordering": "acceptance",
+          "access": "use",
+          "note": "Bootstrap phases mutate the host; no build dependency on AF05 exists, so locking is guaranteed at bootstrap acceptance (BF04), not during BF02 development"
+        },
+        {
+          "work_package": "BF03",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Reboot detection and status invalidation"
+        },
+        {
+          "work_package": "DF01",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Deploy entrypoint acquires the run lock"
+        },
+        {
+          "work_package": "DF03",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Lifecycle execution, relocation and recovery"
+        },
+        {
+          "work_package": "AF08",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Backup and rollback operations"
+        },
+        {
+          "work_package": "AF09",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Repeated apply for independent idempotence verification"
+        }
+      ]
     },
     {
       "resource": "Capability manifest",
-      "owner_work_package": "EA05",
-      "consumers": [
-        "CR02",
-        "TC01"
-      ],
+      "owner": "EA05",
+      "lifecycle_boundary": "Changed only through reviewed pull requests",
       "rule": "Single source of capabilities, dependencies, profiles, selection rules and validation matrix",
-      "decision": "B-24"
+      "decision": "B-24",
+      "consumers": [
+        {
+          "work_package": "CR02",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "read",
+          "note": "Schema and graph validation"
+        },
+        {
+          "work_package": "TC01",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "read",
+          "note": "Certification data refers to the manifest"
+        }
+      ]
     },
     {
       "resource": "Requirements, ADR and decision registers",
-      "owner_work_package": "EA04",
+      "owner": "EA04",
+      "lifecycle_boundary": "Changed only through reviewed pull requests",
+      "rule": "Stable identifiers; consumers read only",
+      "decision": "ADR-0026",
       "consumers": [
-        "EA06",
-        "RG04"
-      ],
-      "rule": "Stable identifiers; changes only through reviewed pull requests",
-      "decision": "ADR-0026"
+        {
+          "work_package": "EA06",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "read",
+          "note": "Verification and gate binding"
+        },
+        {
+          "work_package": "RG04",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "read",
+          "note": "Planning manifest references requirement IDs"
+        },
+        {
+          "work_package": "CR02",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "read",
+          "note": "Register validation"
+        }
+      ]
     },
     {
       "resource": "Evidence key catalogue and acceptance policy",
-      "owner_work_package": "EA06",
-      "consumers": [
-        "RG01",
-        "RG04",
-        "FA01"
-      ],
+      "owner": "EA06",
+      "lifecycle_boundary": "Changed only through reviewed pull requests",
       "rule": "Evidence keys only in Git; evidence in GitHub-native records",
-      "decision": "B-28"
+      "decision": "B-28",
+      "consumers": [
+        {
+          "work_package": "RG03",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "read",
+          "note": "Definition of Ready and Done in contribution templates"
+        },
+        {
+          "work_package": "CR06",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "read",
+          "note": "Gate checks on exact SHA"
+        },
+        {
+          "work_package": "FA01",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "read",
+          "note": "Integrated core acceptance"
+        }
+      ]
     },
     {
-      "resource": "GitHub planning metadata",
-      "owner_work_package": "RG04",
+      "resource": "Tool-managed GitHub planning fields",
+      "owner": "RG04",
+      "lifecycle_boundary": "Changed only by apply of an accepted plan",
+      "rule": "Title, managed body block, milestone, parent, dependencies, Area and Work Type; changed only through plan, apply and verify",
+      "decision": "B-27",
       "consumers": [
-        "TC04"
-      ],
-      "rule": "Changed only through plan, apply and verify against an accepted manifest SHA",
-      "decision": "B-27"
+        {
+          "work_package": "TC04",
+          "phase": "runtime",
+          "ordering": "build",
+          "access": "use",
+          "note": "Reusable planning automation for derived repositories"
+        }
+      ]
+    },
+    {
+      "resource": "Operator-owned GitHub fields",
+      "owner": "OPERATOR",
+      "lifecycle_boundary": "Initialized at creation only; afterwards owned by the operator",
+      "rule": "Status, open/closed, assignees, Priority and comments are never modified by automation without explicit per-action authorization",
+      "decision": "B-27",
+      "consumers": [
+        {
+          "work_package": "RG04",
+          "phase": "runtime",
+          "ordering": "lifecycle",
+          "access": "read",
+          "note": "Reads for verify; initializes at creation only"
+        }
+      ]
     }
   ]
 }

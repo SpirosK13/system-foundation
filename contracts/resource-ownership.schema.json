@@ -24,19 +24,14 @@
             "type": "string",
             "minLength": 1
           },
-          "owner_work_package": {
+          "owner": {
             "type": "string",
             "minLength": 1,
-            "pattern": "^[A-Z]{2}\\d{2}$|^INIT-[A-D]$|^OPD01$"
+            "pattern": "^([A-Z]{2}\\d{2}|OPERATOR)$"
           },
-          "consumers": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "^[A-Z]{2}\\d{2}$|^INIT-[A-D]$|^OPD01$"
-            },
-            "uniqueItems": true
+          "lifecycle_boundary": {
+            "type": "string",
+            "minLength": 1
           },
           "rule": {
             "type": "string",
@@ -53,14 +48,60 @@
                 "type": "null"
               }
             ]
+          },
+          "consumers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "work_package": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^([A-Z]{2}\\d{2}|INIT-[A-D])$"
+                },
+                "phase": {
+                  "enum": [
+                    "initial",
+                    "runtime",
+                    "lifecycle"
+                  ]
+                },
+                "ordering": {
+                  "enum": [
+                    "build",
+                    "acceptance",
+                    "lifecycle"
+                  ]
+                },
+                "access": {
+                  "enum": [
+                    "read",
+                    "use"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "work_package",
+                "phase",
+                "ordering",
+                "access",
+                "note"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
           "resource",
-          "owner_work_package",
-          "consumers",
+          "owner",
+          "lifecycle_boundary",
           "rule",
-          "decision"
+          "decision",
+          "consumers"
         ],
         "additionalProperties": false
       }

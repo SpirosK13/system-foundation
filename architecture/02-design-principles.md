@@ -126,7 +126,7 @@ Testable criteria; no universal implementation is claimed.
 |---|---|---|
 | ES-01 | Branching & merge | Only PR to `main`; squash; title = Conventional Commits style (`type(scope): …`); `Refs #n`, never closing keywords (T14) |
 | ES-02 | Definition of Ready | Stable key, goal, scope/non-scope, requirement IDs, dependencies resolved or planned, acceptance criteria, test approach, risks, authorization present |
-| ES-03 | Definition of Done | Acceptance criteria demonstrable; CI green on exact SHA; docs/ADR updated; traceability updated; review done; evidence linked; owner acceptance; **only then** close |
+| ES-03 | Definition of Done | Acceptance criteria demonstrable; CI green on exact SHA; docs/ADR updated; traceability updated; review done; evidence linked; owner acceptance; **only then** close. Until the applicable CI pipeline is accepted, the CI condition is met only through the CI transition policy of the acceptance policy; CI is reported as not yet available. |
 | ES-04 | ADR format | MADR variant: context, decision, alternatives, consequences, status (Proposed/Accepted/Superseded/Rejected), date, owner; numbered `NNNN-titel.md`, never renumber |
 | ES-05 | Secure SDLC | Threat model → requirements → design → implementation → negative tests → review → acceptance; security checklist in PR template |
 | ES-06 | Testing | Proportional TDD: tests first for contracts, schemas and security controls; Bats for Bash; VM integration for OS behavior; idempotence mandatory |
@@ -136,7 +136,7 @@ Testable criteria; no universal implementation is claimed.
 | ES-10 | GitHub Actions | Full SHA pins (enforced); `permissions:` minimal per job; no `pull_request_target` with checkout of PR code; no secrets in fork runs; `persist-credentials: false` |
 | ES-11 | Version control | SemVer for template ([Template versioning and release](04-requirements-and-decisions.md#template-versioning-and-release)); Keep a Changelog |
 | ES-12 | Documentation | English in repo (decision B-21); every module has a README with purpose, contract, limitations; no claims without evidence |
-| ES-13 | Evidence | Evidence = exact SHA + CI run URL + artifact checksum; PASS only with evidence; FAIL/BLOCKED/DEFERRED/UNVERIFIED explicit |
+| ES-13 | Evidence | Evidence = exact SHA + CI run URL + artifact checksum; PASS only with evidence; FAIL/BLOCKED/DEFERRED/UNVERIFIED explicit. Until CI is accepted: exact content SHA, reproducible local validation output and independent review record instead of a CI run URL (CI transition policy). |
 | ES-14 | Policy as code | Policy rules (name agnosticism, forbidden patterns, workflow permissions) as machine-checkable rules in `policy/` |
 | ES-15 | GitOps principles | Git is the desired state; change via PR; no permanent reconciler required; drift is detected and corrected via an approved run |
 | ES-16 | GitHub metadata | GitHub metadata exclusively via `scripts/github/` (gh CLI) with plan/apply/verify ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)). |

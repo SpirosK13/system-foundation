@@ -336,7 +336,7 @@
     },
     {
       "id": "REQ-GOV-016",
-      "text": "Apply checks the current initial state against plan fingerprints; stale plan or conflict fails closed; safe resumption after partial execution",
+      "text": "Apply checks the current initial state against plan fingerprints; stale plan or conflict fails closed; concurrent conflicting apply attempts are refused; safe resumption after partial execution without duplicates",
       "scope": "Template source",
       "capability": "CORE",
       "responsible_work_package": "RG04",
@@ -353,7 +353,7 @@
       "source": "R02-26",
       "verification_id": "VT-GOV-016",
       "verification_method": "T",
-      "verification": "Object changed after plan → apply refuses; interrupted apply → new plan contains only remaining actions, no duplicates",
+      "verification": "Tests: two concurrent apply attempts (one refused, no duplicate); stale plan refused; interrupted apply resumed with only remaining actions; duplicate prevention under concurrency; operator-owned fields preserved",
       "latest_acceptance_gate": "G03"
     },
     {
@@ -1645,7 +1645,7 @@
     },
     {
       "id": "REQ-CTR-001",
-      "text": "Contracts in JSON Schema (capability, identity, endpoint, protocol, auth, owner, lifecycle, health, compatibility)",
+      "text": "Generic contracts in JSON Schema covering capability/provider, identity, endpoint and placement, protocol and ports, authentication, resource ownership, lifecycle, health and readiness, and compatibility",
       "scope": "Core",
       "capability": "CORE",
       "responsible_work_package": "EA05",
@@ -1661,7 +1661,7 @@
       "source": "03",
       "verification_id": "VT-CTR-001",
       "verification_method": "T",
-      "verification": "Schema fixtures",
+      "verification": "Contract coverage matrix complete; positive and negative contract fixtures validate as expected",
       "latest_acceptance_gate": "G02"
     },
     {
@@ -1682,7 +1682,7 @@
       "source": "03",
       "verification_id": "VT-CTR-002",
       "verification_method": "R",
-      "verification": "Review",
+      "verification": "Review plus check that core contract schemas contain no provider-specific names or enumerations",
       "latest_acceptance_gate": "G02"
     },
     {
@@ -1703,7 +1703,7 @@
       "source": "analysis",
       "verification_id": "VT-CTR-003",
       "verification_method": "R",
-      "verification": "Review",
+      "verification": "Review; health/readiness contract schema with positive and negative fixtures",
       "latest_acceptance_gate": "G06"
     },
     {
@@ -1830,7 +1830,7 @@
       "source": "02, 13",
       "verification_id": "VT-TPL-002",
       "verification_method": "T",
-      "verification": "Candidate test: plan/apply/verify in test repo without duplicates",
+      "verification": "Candidate test: plan/apply/verify in test repo without duplicates, including the five concurrency and recovery tests of REQ-GOV-016",
       "latest_acceptance_gate": "G-TC05"
     },
     {

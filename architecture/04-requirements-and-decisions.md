@@ -30,7 +30,7 @@ The machine-readable source is [`registers/requirements.json`](registers/require
 | REQ-GOV-013 | Planning manifest in Git is authoritative; materialization only from an accepted manifest SHA | Template source | CORE | RG04 | P-15, P-32 | I | VT-GOV-013 | G03 |
 | REQ-GOV-014 | GitHub automation via gh CLI with separate plan/apply/verify, no deletes, no external state | Template source | CORE | RG04 | P-28, P-24 | T | VT-GOV-014 | G03 |
 | REQ-GOV-015 | Planning without fictitious deadlines | Template source | CORE | RG04 | P-32 | I | VT-GOV-015 | G03 |
-| REQ-GOV-016 | Apply checks the current initial state against plan fingerprints; stale plan or conflict fails closed; safe resumption after partial execution | Template source | CORE | RG04 | P-05, P-24 | T | VT-GOV-016 | G03 |
+| REQ-GOV-016 | Apply checks the current initial state against plan fingerprints; stale plan or conflict fails closed; concurrent conflicting apply attempts are refused; safe resumption after partial execution without duplicates | Template source | CORE | RG04 | P-05, P-24 | T | VT-GOV-016 | G03 |
 | REQ-GOV-017 | Planning automation does not overwrite manual operational status (status, open/closed, assignees) without explicit authorization | Template source | CORE | RG04 | P-15, P-17 | T | VT-GOV-017 | G03 |
 | REQ-GOV-018 | Traceability to accepted evidence via stable evidence keys (EVD-…) resolved in the correct repository, release and gate context; evidence integrity and provenance verifiable; expiring CI artifacts never the sole long-term evidence | Core | CORE | EA06 | P-32 | I | VT-GOV-018 | G02 |
 | REQ-ARC-001 | C4 context, container and deployment views up to date | Core | CORE | EA01 | P-32 | R | VT-ARC-001 | G02 |
@@ -91,7 +91,7 @@ The machine-readable source is [`registers/requirements.json`](registers/require
 | REQ-BOOT-003 | Bounded time plausibility before trust use; time trust level in status | Core | CORE | BF02 | P-05 | T | VT-BOOT-003 | G06 |
 | REQ-DEP-001 | Deploy checks readiness of all relevant nodes and services | Core | CORE | DF02 | P-05 | D | VT-DEP-001 | G06 |
 | REQ-DEP-002 | Placement-independent endpoint; synthetic service A→B with cutover and recovery | Core | CORE | DF03 | P-53 | D | VT-DEP-002 | G06 |
-| REQ-CTR-001 | Contracts in JSON Schema (capability, identity, endpoint, protocol, auth, owner, lifecycle, health, compatibility) | Core | CORE | EA05 | P-18 | T | VT-CTR-001 | G02 |
+| REQ-CTR-001 | Generic contracts in JSON Schema covering capability/provider, identity, endpoint and placement, protocol and ports, authentication, resource ownership, lifecycle, health and readiness, and compatibility | Core | CORE | EA05 | P-18 | T | VT-CTR-001 | G02 |
 | REQ-CTR-002 | Interfaces without concrete providers in core | Core | CORE | EA05 | P-39 | R | VT-CTR-002 | G02 |
 | REQ-CTR-003 | One health/readiness contract | Core | CORE | AF06 | P-15 | R | VT-CTR-003 | G06 |
 | REQ-TST-001 | Negative test for every security control | Core | CORE | AF10 | P-29 | T | VT-TST-001 | G06 |
@@ -158,7 +158,7 @@ The machine-readable source is [`registers/requirements.json`](registers/require
 | REQ-GOV-013 | P-15, P-32 | 0016 | RG04 | RG04 | CORE | VT-GOV-013 | I | Plan file contains manifest SHA equal to merged SHA | G03 |
 | REQ-GOV-014 | P-28, P-24 | 0016, 0030 | RG04 | RG04 | CORE | VT-GOV-014 | T | Plan read-only; apply only with plan hash; verify exit≠0 on drift; second apply = 0 mutations | G03 |
 | REQ-GOV-015 | P-32 | 0022 | RG04 | RG04 | CORE | VT-GOV-015 | I | Readback: no date fields filled without owner decision | G03 |
-| REQ-GOV-016 | P-05, P-24 | 0016 | RG04 | RG04 | CORE | VT-GOV-016 | T | Object changed after plan → apply refuses; interrupted apply → new plan contains only remaining actions, no duplicates | G03 |
+| REQ-GOV-016 | P-05, P-24 | 0016 | RG04 | RG04 | CORE | VT-GOV-016 | T | Tests: two concurrent apply attempts (one refused, no duplicate); stale plan refused; interrupted apply resumed with only remaining actions; duplicate prevention under concurrency; operator-owned fields preserved | G03 |
 | REQ-GOV-017 | P-15, P-17 | 0016 | RG04 | RG04 | CORE | VT-GOV-017 | T | Manually changed Status remains unchanged after apply | G03 |
 | REQ-GOV-018 | P-32 | 0014, 0028 | EA06 | EA06 | CORE | VT-GOV-018 | I | Every evidence key resolves to retained, integrity-verifiable evidence outside the tree | G02 |
 | REQ-ARC-001 | P-32 | — | EA01 | EA01 | CORE | VT-ARC-001 | R | Review | G02 |
@@ -219,15 +219,15 @@ The machine-readable source is [`registers/requirements.json`](registers/require
 | REQ-BOOT-003 | P-05 | 0011 | BF02, AF07 | BF02 | CORE | VT-BOOT-003 | T | Clock outside bounds fails closed | G06 |
 | REQ-DEP-001 | P-05 | — | DF02 | DF02 | CORE | VT-DEP-001 | D | Negative test | G06 |
 | REQ-DEP-002 | P-53 | — | DF03, DF04 | DF03 | CORE | VT-DEP-002 | D | Relocation test | G06 |
-| REQ-CTR-001 | P-18 | 0020 | EA05 | EA05 | CORE | VT-CTR-001 | T | Schema fixtures | G02 |
-| REQ-CTR-002 | P-39 | 0020 | EA05 | EA05 | CORE | VT-CTR-002 | R | Review | G02 |
-| REQ-CTR-003 | P-15 | 0020 | AF06 | AF06 | CORE | VT-CTR-003 | R | Review | G06 |
+| REQ-CTR-001 | P-18 | 0020 | EA05 | EA05 | CORE | VT-CTR-001 | T | Contract coverage matrix complete; positive and negative contract fixtures validate as expected | G02 |
+| REQ-CTR-002 | P-39 | 0020 | EA05 | EA05 | CORE | VT-CTR-002 | R | Review plus check that core contract schemas contain no provider-specific names or enumerations | G02 |
+| REQ-CTR-003 | P-15 | 0020 | AF06 | AF06 | CORE | VT-CTR-003 | R | Review; health/readiness contract schema with positive and negative fixtures | G06 |
 | REQ-TST-001 | P-29 | — | EA06, AF10 | AF10 | CORE | VT-TST-001 | T | Matrix coverage | G06 |
 | REQ-TST-002 | P-05 | 0017 | AF06, AF10 | AF06 | CORE | VT-TST-002 | T | Fixture attempt fails | G06 |
 | REQ-TST-003 | P-32, P-05 | 0028 | FA01 | FA01 | CORE | VT-TST-003 | I | G06 report with requirement-VT-evidence matrix on exact SHA | G06 |
 | REQ-OPS-001 | P-31 | — | EA04 | EA04 | CORE | VT-OPS-001 | R | Review | G02 |
 | REQ-TPL-001 | P-16 | 0017, 0029 | TC01 | TC01 | TPL | VT-TPL-001 | T | Schema validation | G-TC05 |
-| REQ-TPL-002 | P-36 | 0016 | RG04, TC04 | TC04 | TPL | VT-TPL-002 | T | Candidate test: plan/apply/verify in test repo without duplicates | G-TC05 |
+| REQ-TPL-002 | P-36 | 0016 | RG04, TC04 | TC04 | TPL | VT-TPL-002 | T | Candidate test: plan/apply/verify in test repo without duplicates, including the five concurrency and recovery tests of REQ-GOV-016 | G-TC05 |
 | REQ-TPL-003 | P-05 | 0029 | TC03 | TC03 | TPL | VT-TPL-003 | T | Workflow inventory of candidate | G-TC05 |
 | REQ-TPL-004 | P-05 | 0029 | TC06 | TC06 | TPL | VT-TPL-004 | I | Readback | G-TC06 |
 | REQ-TPL-005 | P-24 | 0029 | TC05 | TC05 | TPL | VT-TPL-005 | D | Candidate run | G-TC05 |
@@ -259,40 +259,40 @@ The machine-readable source is [`registers/requirements.json`](registers/require
 
 ## ADR register
 
-Each ADR has its own file in [`adr/`](adr/). An Accepted ADR that depends on a Proposed ADR, or that leaves implementation choices open, lists these explicitly as open items; those items are **not** accepted.
+Each ADR has its own file in [`adr/`](adr/). Every ADR separates its accepted scope, accepted principles (inside Proposed ADRs), Proposed implementation choices, unresolved prerequisites and design constraints. An Accepted ADR that depends on a Proposed ADR states why the accepted scope does not depend on that choice and which implementation work the unresolved prerequisite blocks. Unresolved prerequisites and Proposed choices are **not** accepted.
 
-| ADR | Title | Status | Owner decisions | Decision dependencies | Design constraint with | Open items |
-|---|---|---|---|---|---|---|
-| [0001](adr/0001-adr-process-and-format.md) | ADR process and format | Proposed | — | — | — | — |
-| [0002](adr/0002-license-apache-20.md) | License Apache-2.0 | Accepted | — | — | — | 1 |
-| [0003](adr/0003-visibility-public-repo-private-project.md) | Visibility: public repo, private Project | Accepted | — | — | — | — |
-| [0004](adr/0004-repository-security-baseline.md) | Repository security baseline | Accepted | B-28 | 0003 | — | — |
-| [0005](adr/0005-release-identity-tag-creation-immutable-releases.md) | Release identity, tag creation, immutable releases | Proposed | — | 0006, 0018 | — | — |
-| [0006](adr/0006-template-versioning-policy.md) | Template versioning policy | Proposed | — | — | — | — |
-| [0007](adr/0007-ansible-first-and-bash-boundary.md) | Ansible-first and Bash boundary | Proposed | — | — | — | — |
-| [0008](adr/0008-support-matrix.md) | Support matrix | Accepted | B-06 | — | — | 2 |
-| [0009](adr/0009-ansible-runtime-distribution.md) | Ansible runtime distribution | Proposed | — | 0008 | — | — |
-| [0010](adr/0010-configuration-language-and-schemas.md) | Configuration language and schemas | Proposed | — | — | — | — |
-| [0011](adr/0011-initial-trust-boundary.md) | Initial trust boundary | Proposed | — | 0009, 0012 | — | — |
-| [0012](adr/0012-ownership-of-the-managed-trust-store.md) | Ownership of the managed trust store | Accepted | B-16 | — | — | — |
-| [0013](adr/0013-locking-and-status-storage.md) | Locking and status storage | Proposed | — | 0010, 0023 | 0024 | — |
-| [0014](adr/0014-template-catalog-location-and-evidence-separation.md) | Template catalog location and evidence separation | Accepted | B-28 | — | — | — |
-| [0015](adr/0015-vm-test-infrastructure.md) | VM test infrastructure | Proposed | — | 0008 | — | — |
-| [0016](adr/0016-planning-automation-with-github-cli.md) | Planning automation with GitHub CLI | Accepted | B-27 | 0010, 0030 | 0022 | 1 |
-| [0017](adr/0017-capability-and-status-model-early-manifest.md) | Capability and status model, early manifest | Proposed | — | 0014, 0027 | — | — |
-| [0018](adr/0018-supply-chain-target-level.md) | Supply chain target level | Proposed | — | — | — | — |
-| [0019](adr/0019-secrets-in-core.md) | Secrets in core | Proposed | — | 0012 | — | — |
-| [0020](adr/0020-contract-format.md) | Contract format | Proposed | — | 0010 | — | — |
-| [0021](adr/0021-threat-model-method.md) | Threat model method | Proposed | — | — | — | — |
-| [0022](adr/0022-project-and-issue-model.md) | Project and issue model | Proposed | — | 0003 | 0016 | — |
-| [0023](adr/0023-ownership-register.md) | Ownership register | Proposed | — | 0010 | — | — |
-| [0024](adr/0024-remote-execution-host-identity-and-privilege-management.md) | Remote execution, host identity and privilege management | Proposed | — | 0012 | 0013 | — |
-| [0025](adr/0025-documentation-and-engineering-language.md) | Documentation and engineering language | Accepted | B-21 | — | — | — |
-| [0026](adr/0026-canonical-execution-contract.md) | Canonical execution contract | Accepted | B-01 | 0001 | — | 1 |
-| [0027](adr/0027-dependency-and-profile-model.md) | Dependency and profile model | Accepted | B-24, B-29 | — | — | 1 |
-| [0028](adr/0028-gate-acceptance-policy.md) | Gate acceptance policy | Accepted | B-25 | — | — | — |
-| [0029](adr/0029-template-certification-strategy.md) | Template certification strategy | Accepted | B-26 | 0006, 0017, 0028 | — | 2 |
-| [0030](adr/0030-separation-of-github-and-infrastructure-automation.md) | Separation of GitHub and infrastructure automation | Accepted | B-27 | 0007 | — | 1 |
+| ADR | Title | Status | Owner decisions | Decision dependencies | Design constraint with | Unresolved prerequisites | Proposed choices |
+|---|---|---|---|---|---|---|---|
+| [0001](adr/0001-adr-process-and-format.md) | ADR process and format | Proposed | — | — | — | — | — |
+| [0002](adr/0002-license-apache-20.md) | License Apache-2.0 | Accepted | — | — | — | — | 1 |
+| [0003](adr/0003-visibility-public-repo-private-project.md) | Visibility: public repo, private Project | Accepted | — | — | — | — | — |
+| [0004](adr/0004-repository-security-baseline.md) | Repository security baseline | Accepted | B-28 | 0003 | — | — | — |
+| [0005](adr/0005-release-identity-tag-creation-immutable-releases.md) | Release identity, tag creation, immutable releases | Proposed | — | 0006, 0018 | — | — | 1 |
+| [0006](adr/0006-template-versioning-policy.md) | Template versioning policy | Proposed | — | — | — | — | — |
+| [0007](adr/0007-ansible-first-and-bash-boundary.md) | Ansible-first and Bash boundary | Proposed | — | — | — | — | 1 |
+| [0008](adr/0008-support-matrix.md) | Support matrix | Accepted | B-06 | — | — | — | 2 |
+| [0009](adr/0009-ansible-runtime-distribution.md) | Ansible runtime distribution | Proposed | — | 0008 | — | — | — |
+| [0010](adr/0010-configuration-language-and-schemas.md) | Configuration language and schemas | Proposed | — | — | — | — | — |
+| [0011](adr/0011-initial-trust-boundary.md) | Initial trust boundary | Proposed | — | 0009, 0012 | — | ADR-0009 | — |
+| [0012](adr/0012-ownership-of-the-managed-trust-store.md) | Ownership of the managed trust store | Accepted | B-16 | — | — | — | — |
+| [0013](adr/0013-locking-and-status-storage.md) | Locking and status storage | Proposed | — | 0010, 0023 | 0024 | — | — |
+| [0014](adr/0014-template-catalog-location-and-evidence-separation.md) | Template catalog location and evidence separation | Accepted | B-28 | — | — | — | — |
+| [0015](adr/0015-vm-test-infrastructure.md) | VM test infrastructure | Proposed | — | 0008 | — | — | — |
+| [0016](adr/0016-planning-automation-with-github-cli.md) | Planning automation with GitHub CLI | Accepted | B-27 | 0010, 0030 | 0022 | ADR-0010 | — |
+| [0017](adr/0017-capability-and-status-model-early-manifest.md) | Capability and status model, early manifest | Proposed | — | 0014, 0027 | — | — | 1 |
+| [0018](adr/0018-supply-chain-target-level.md) | Supply chain target level | Proposed | — | — | — | — | — |
+| [0019](adr/0019-secrets-in-core.md) | Secrets in core | Proposed | — | 0012 | — | — | — |
+| [0020](adr/0020-contract-format.md) | Contract format | Proposed | — | 0010 | — | — | — |
+| [0021](adr/0021-threat-model-method.md) | Threat model method | Proposed | — | — | — | — | — |
+| [0022](adr/0022-project-and-issue-model.md) | Project and issue model | Proposed | — | 0003 | 0016 | — | 1 |
+| [0023](adr/0023-ownership-register.md) | Ownership register | Proposed | — | 0010 | — | — | — |
+| [0024](adr/0024-remote-execution-host-identity-and-privilege-management.md) | Remote execution, host identity and privilege management | Proposed | — | 0012 | 0013 | — | 1 |
+| [0025](adr/0025-documentation-and-engineering-language.md) | Documentation and engineering language | Accepted | B-21 | — | — | — | — |
+| [0026](adr/0026-canonical-execution-contract.md) | Canonical execution contract | Accepted | B-01 | 0001 | — | — | 1 |
+| [0027](adr/0027-dependency-and-profile-model.md) | Dependency and profile model | Accepted | B-24, B-29 | — | — | — | 1 |
+| [0028](adr/0028-gate-acceptance-policy.md) | Gate acceptance policy | Accepted | B-25 | — | — | — | — |
+| [0029](adr/0029-template-certification-strategy.md) | Template certification strategy | Accepted | B-26 | 0006, 0017, 0028 | — | ADR-0006, ADR-0017 | — |
+| [0030](adr/0030-separation-of-github-and-infrastructure-automation.md) | Separation of GitHub and infrastructure automation | Accepted | B-27 | 0007 | — | ADR-0007 | — |
 
 ```mermaid
 flowchart LR
