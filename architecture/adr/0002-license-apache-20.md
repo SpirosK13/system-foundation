@@ -16,14 +16,23 @@ Owner decision; LICENSE via separate PR (RG02)
 
 Apache-2.0 is the license of the template (earlier owner decision); the unmodified license text is published as LICENSE together with SECURITY.md in one separate repository governance pull request (RG02), independent of the architecture publication (B-04).
 
-## Status of the decision and its execution
+## Decision status (template policy)
 
 | Item | Status |
 |---|---|
-| License selection | Accepted (earlier owner decision) |
-| Publication strategy | Accepted (B-04) |
-| Draft pull request publication | Authorized (B-04) |
-| Repository publication | Pending merge |
-| RG02 acceptance | Pending (evidence key EVD-RG02) |
+| Apache-2.0 license selection | Accepted (earlier owner decision) |
+| Publication strategy (one separate RG02 pull request) | Accepted (B-04) |
 
-Authorization of a pull request is not publication; the files are published only when the pull request is merged.
+These decisions are part of the template and apply to every repository derived from it.
+
+## Execution status in the source repository (not inherited)
+
+| Item | Status | Evidence key |
+|---|---|---|
+| RG02 draft pull request publication | Completed (B-04) | `EVD-RG02` |
+| Repository publication of LICENSE and SECURITY.md | Published (B-04) | `EVD-RG02` |
+| RG02 work package acceptance | Accepted (explicit owner acceptance) | `EVD-RG02` |
+| Evidence record EVD-RG02 | Accepted (explicit owner acceptance) | `EVD-RG02` |
+| G02 architecture publication | Pending acceptance | `EVD-G02` |
+
+Scope: this table records the execution in the source repository in which this template is maintained. It is supported only by the evidence records of that repository under the stated keys, held in its GitHub-native records (B-28); this file contains no execution evidence. A repository derived from this template does not inherit this execution status: there, every execution item starts as Not executed and is accepted only on the basis of that repository's own evidence records and an explicit owner decision. Authorization of a pull request is not publication; files are published only when the pull request is merged.

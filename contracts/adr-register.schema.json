@@ -161,14 +161,46 @@
                   "type": "string",
                   "minLength": 1
                 },
+                "scope": {
+                  "enum": [
+                    "template",
+                    "source-repository"
+                  ]
+                },
                 "status": {
-                  "type": "string",
-                  "minLength": 1
+                  "enum": [
+                    "Accepted",
+                    "Authorized",
+                    "Completed",
+                    "Published",
+                    "Pending acceptance",
+                    "Not executed"
+                  ]
+                },
+                "basis": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "evidence": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^EVD-(G\\d\\d|[A-Z]{2}\\d\\d)$"
+                    }
+                  ]
                 }
               },
               "required": [
                 "item",
-                "status"
+                "scope",
+                "status",
+                "basis",
+                "evidence"
               ],
               "additionalProperties": false
             }

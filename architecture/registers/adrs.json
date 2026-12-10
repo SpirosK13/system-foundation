@@ -33,24 +33,53 @@
       "unresolved_prerequisites": [],
       "implementation_status": [
         {
-          "item": "License selection",
-          "status": "Accepted (earlier owner decision)"
+          "item": "Apache-2.0 license selection",
+          "scope": "template",
+          "status": "Accepted",
+          "basis": "earlier owner decision",
+          "evidence": null
         },
         {
-          "item": "Publication strategy",
-          "status": "Accepted (B-04)"
+          "item": "Publication strategy (one separate RG02 pull request)",
+          "scope": "template",
+          "status": "Accepted",
+          "basis": "B-04",
+          "evidence": null
         },
         {
-          "item": "Draft pull request publication",
-          "status": "Authorized (B-04)"
+          "item": "RG02 draft pull request publication",
+          "scope": "source-repository",
+          "status": "Completed",
+          "basis": "B-04",
+          "evidence": "EVD-RG02"
         },
         {
-          "item": "Repository publication",
-          "status": "Pending merge"
+          "item": "Repository publication of LICENSE and SECURITY.md",
+          "scope": "source-repository",
+          "status": "Published",
+          "basis": "B-04",
+          "evidence": "EVD-RG02"
         },
         {
-          "item": "RG02 acceptance",
-          "status": "Pending (evidence key EVD-RG02)"
+          "item": "RG02 work package acceptance",
+          "scope": "source-repository",
+          "status": "Accepted",
+          "basis": "explicit owner acceptance",
+          "evidence": "EVD-RG02"
+        },
+        {
+          "item": "Evidence record EVD-RG02",
+          "scope": "source-repository",
+          "status": "Accepted",
+          "basis": "explicit owner acceptance",
+          "evidence": "EVD-RG02"
+        },
+        {
+          "item": "G02 architecture publication",
+          "scope": "source-repository",
+          "status": "Pending acceptance",
+          "basis": null,
+          "evidence": "EVD-G02"
         }
       ],
       "superseded_by": null

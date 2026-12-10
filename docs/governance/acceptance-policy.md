@@ -36,13 +36,20 @@ Rules:
 
 LICENSE (unmodified Apache-2.0 text) and SECURITY.md are published together in one separate repository governance pull request (RG02), independent of the architecture publication.
 
-| Item | Status |
+| Decision | Status |
 |---|---|
 | License selection (Apache-2.0) | Accepted |
 | Publication strategy (one separate RG02 pull request) | Accepted (B-04) |
-| Draft pull request publication | Authorized |
-| Repository publication | Pending merge |
-| RG02 acceptance | Pending; evidence by stable key `EVD-RG02` |
+
+RG02 execution is repository-specific. In every repository each execution item moves through the following states, and each state is established only by evidence of that repository:
+
+| Execution item | States | Required evidence |
+|---|---|---|
+| RG02 draft pull request publication | Not executed, Authorized, Completed | Owner authorization; pull request record |
+| Repository publication of LICENSE and SECURITY.md | Not executed, Published | Merge into the default branch; file identities |
+| RG02 work package acceptance | Not executed, Pending acceptance, Accepted | Independently reviewed evidence record under the stable key `EVD-RG02` and explicit owner acceptance |
+
+A derived repository does not inherit the RG02 execution status or acceptance of the source repository; every execution item starts as Not executed. The execution status of the source repository is recorded in [ADR-0002](../../architecture/adr/0002-license-apache-20.md#execution-status-in-the-source-repository-not-inherited) and is not evidence for any other repository.
 
 ## CI transition policy
 

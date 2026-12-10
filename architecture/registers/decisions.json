@@ -44,7 +44,7 @@
         "0004"
       ],
       "responsible_work_packages": "RG02",
-      "content": "LICENSE (unmodified Apache-2.0 text) and SECURITY.md are published together in one separate draft pull request, independent of the architecture publication; neither file is added to the architecture publication. License selection and publication strategy are accepted and draft pull request publication is authorized; repository publication is pending merge and RG02 acceptance is pending (evidence key EVD-RG02).",
+      "content": "LICENSE (unmodified Apache-2.0 text) and SECURITY.md are published together in one separate draft pull request, independent of the architecture publication; neither file is added to the architecture publication. License selection and publication strategy are accepted. Execution is repository-specific: it is evidenced under the stable key EVD-RG02 in the GitHub-native records of the repository concerned and accepted only by an explicit owner decision; a derived repository does not inherit the execution status of the source repository (ADR-0002).",
       "superseded_by": null
     },
     {
