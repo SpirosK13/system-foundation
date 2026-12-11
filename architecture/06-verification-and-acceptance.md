@@ -106,7 +106,7 @@ Capability milestones (`M-NET` … `M-OPS`) and `M-TC` are only created upon sel
 
 ## Work package baseline
 
-The machine-readable source is [`registers/work-packages.json`](registers/work-packages.json). The normative planning manifest and its materialization in GitHub belong to RG04 (G03).
+The machine-readable source is [`registers/work-packages.json`](registers/work-packages.json). The normative planning manifest ([`planning-manifest.json`](../template/planning/planning-manifest.json)) and its materialization in GitHub belong to RG04 (G03).
 
 Six Epic parents and FA01 without parent [B-03]. The Requirements column is derived from the register ([Requirements register](04-requirements-and-decisions.md#requirements-register)): a WP shows every requirement that refers to it.
 
@@ -322,54 +322,57 @@ General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance po
 | DF04 | A→B relocation and recovery; no HA claim |
 | FA01 | All applicable mandatory core requirements **PASS** ([Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)); N.A. substantiated; DEFERRED only with formal decision outside scope; no FAIL/BLOCKED/UNVERIFIED; residual risks registered separately; G06 report |
 
-## Planning model (Proposed; materialized at G03)
+## Planning model (materialized at G03)
 
-The items below describe one proposed private GitHub Project. Nothing is created before G03 authorization. Decisions B-03 and B-09 to B-13 are open.
+The machine-readable definition is the planning manifest, [`planning-manifest.json`](../template/planning/planning-manifest.json), checked against [`planning-manifest.schema.json`](../contracts/planning-manifest.schema.json). It derives work packages, dependencies, milestones and requirement links from the registers and adds only planning definitions. It implements decisions B-03, B-09 to B-15 and B-19. Nothing is created in GitHub before the manifest is accepted and merged and the materialization is separately authorized.
 
 ### Project
 
-| Attribute | Proposal |
+| Attribute | Definition |
 |---|---|
 | Owner | The repository owner (user account) |
 | Title | `Engineering Roadmap` [B-10] |
 | Visibility | **Private [A]** |
-| Link | Only the template source repository |
-| Content | Only issues/PRs from this repo; no draft items with confidential content |
+| Identity | Native Project ID, kept in the execution context; never the title alone [B-10] |
+| Link | Only the repository that holds the manifest |
+| Content | Only issues from this repository; pull requests are not added automatically; no draft items with confidential content |
+| Issue types | Epic, Task, Bug, Feature [B-09]; initially 6 Epics and 35 Tasks |
 
 ### Fields
 
 | Field | Type | Values |
 |---|---|---|
-| Status | Single select | Backlog, Ready, In Progress, Review, Done |
-| Priority | Single select | P0–P3 [B-11] |
-| Area | Single select | Governance, Architecture, CI/Release, Automation, Bootstrap, Deploy, Acceptance |
-| Work Type | Single select | Architecture, ADR, Governance, Implementation, Test, Documentation, Acceptance |
-| *Native* | Milestone, Parent, Sub-issues, Assignees, Linked PRs | Do not duplicate |
+| Status | Single select | Backlog, Ready, In progress, In review, Pending acceptance, Done [B-13] |
+| Priority | Single select | P0 Critical, P1 High, P2 Normal (default), P3 Low [B-11] |
+| *Native* | Issue type, Milestone, Parent, Sub-issues, Dependencies, Assignees, Linked PRs | Do not duplicate |
+
+There are no date or iteration fields [B-19]. Area and Work Type stay in the work package register; additional Project fields for them are not decided and not part of the initial materialization.
 
 Stable key in the title prefix and in the hidden marker `<!-- stable-key: EA01 -->`.
 
 ### Views
 
-| View | Layout | Content |
-|---|---|---|
-| Backlog | Table | Status Backlog/Ready |
-| Execution board | Board | Columns = Status |
-| **Sequence** (replaces Roadmap) | Table/Board | Grouped per milestone M01→M07, sorted by stable key; shows order and progress (sub-issues progress) **without dates** |
-| ADR | Table | Work Type = ADR |
-| Blocked | Table | Native blocked-by filter if available — UNVERIFIED [B-12] |
-| Acceptance | Table | Status Review or Work Type Acceptance |
+| View | Layout | Filter | Grouped by | Sorted by | Purpose |
+|---|---|---|---|---|---|
+| Backlog | Table | `is:issue is:open status:Backlog,Ready` | — | Title | Open work that has not started |
+| Board | Board | `is:issue` | Status | Title | Progress by status |
+| Blocked | Table | `is:issue is:open is:blocked` | Milestone | Title | Open issues that wait for another issue |
+| Blocking | Table | `is:issue is:open is:blocking` | Milestone | Title | Open issues that other issues wait for |
+| Sequence | Table | `is:issue -type:Epic` | Milestone | Title | Work packages by milestone and key; a valid prerequisite order, because no prerequisite comes later in this order |
 
-A Roadmap layout requires date or iteration fields. These are only added once the owner decides on real target dates [B-19]; until then no roadmap with fictitious deadlines exists (REQ-GOV-015).
+Blocked and Blocking use the filters `is:blocked` and `is:blocking` [B-12]. The result is checked in the actual Project before the views are relied on. Sequence shows a static order; GitHub does not calculate a dependency order. A roadmap layout needs date or iteration fields and is not used [B-19] (REQ-GOV-015).
 
 ### Workflow
 
-Status flow: Backlog → Ready (DoR) → In Progress (WP authorization) → Review (PR ready, CI green) → Done (only after owner acceptance in accordance with [Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)). Issues are closed manually. Project automation [B-13]: auto-add and "added → Backlog" on; "PR merged → Done" off.
+Status flow: Backlog → Ready (DoR) → In progress (work authorized) → In review (result under review) → Pending acceptance (waiting for the owner) → Done (only after owner acceptance in accordance with [Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)). A status never grants authorization. Issues are closed only on accepted evidence and with explicit authorization; references use `Refs #`, never closing keywords [B-14].
 
-**Work packages already executed at materialization:** WPs that were executed via PR before materialization (e.g. EA01–EA06, RG02, RG04) are created with status Review and an evidence link to the merged PR. They are only closed after owner acceptance.
+Project automation [B-13]: only adding open issues and setting the initial status Backlog are enabled. Every other built-in workflow is disabled, in particular those that set Done, close or reopen issues, synchronize status or archive. This is established before items are added, because a new Project may have such workflows enabled.
+
+**Work packages accepted before materialization:** their issues are created like all others, in Backlog. If the evidence key mapped in the manifest resolves to accepted evidence of the repository concerned, they can be closed and set to Done in a separately authorized step, without repeating the work. A derived repository does not inherit this acceptance.
 
 ### Labels
 
-No new planning labels; existing default labels remain.
+No new planning labels; existing default labels remain. Type, priority and blocking are never expressed as labels [B-09, B-11, B-12].
 
 ## Phased execution strategy
 

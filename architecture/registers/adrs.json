@@ -373,10 +373,10 @@
       "proposed_choices": [],
       "unresolved_prerequisites": [
         {
-          "item": "Serialization format of planning manifests and plan files",
+          "item": "Serialization format of plan files",
           "depends_on_adr": "0010",
           "blocks": "RG04 implementation",
-          "rationale": "The accepted behavior holds for any serialization format; the format must be decided before RG04 writes the manifest"
+          "rationale": "The accepted behavior holds for any serialization format. The planning manifest uses JSON and JSON Schema like the existing registers, by owner decision limited to planning registers; this does not decide ADR-0010. The plan file format must be decided before RG04 implements plan and apply"
         }
       ],
       "implementation_status": [],
@@ -476,7 +476,7 @@
       "id": "0022",
       "title": "Project and issue model",
       "status": "Proposed",
-      "decision": "Native relations, no duplicate fields, no fictitious dates (§9)",
+      "decision": "Native GitHub relations and fields as defined by the planning manifest; no duplicate fields; no fictitious dates (§9)",
       "decision_dependencies": [
         "0003"
       ],
@@ -486,13 +486,32 @@
       "owner_decisions": [],
       "accepted_scope": null,
       "accepted_principles": [
-        "GitHub Project is private (earlier owner decision)"
+        "GitHub Project is private (earlier owner decision)",
+        "FA01 is a standalone Task without parent Epic; no seventh Epic (B-03)",
+        "Native issue types Epic, Task, Bug and Feature; native sub-issues and dependencies; no substitution by labels (B-09)",
+        "One private Project `Engineering Roadmap` per project context, identified by its native ID (B-10)",
+        "One Priority field with P0 to P3 and default P2; no priority labels (B-11)",
+        "69 native dependencies and native blocking views; no Blocked status or label (B-12)",
+        "Only adding open issues and setting the initial Backlog status is automated; six status values; Done only after acceptance (B-13)",
+        "Issues are closed only on accepted evidence; no closing keywords or closing links (B-14)",
+        "Capability milestones `M-<CAPABILITY-ID>` only after authorized capability planning (B-15)",
+        "No dates, iterations or scheduler; dependencies determine the order (B-19)"
       ],
       "proposed_choices": [
         {
-          "item": "Issue types, fields, views and automations",
-          "ref": "B-09",
-          "rationale": "Open owner decisions B-09 to B-13"
+          "item": "Layout, grouping and sorting of the Project views",
+          "ref": "0022",
+          "rationale": "The accepted decisions require the views; their configuration is reviewed with the planning manifest and confirmed in the actual Project"
+        },
+        {
+          "item": "Initial priority of each work package",
+          "ref": "0022",
+          "rationale": "B-11 decides the scale; the assignment per work package is reviewed with the planning manifest"
+        },
+        {
+          "item": "Additional Project fields Area and Work Type",
+          "ref": "0022",
+          "rationale": "Not covered by an owner decision and not part of the initial materialization; the work package register keeps the values"
         }
       ],
       "unresolved_prerequisites": [],

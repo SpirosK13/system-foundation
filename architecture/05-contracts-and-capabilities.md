@@ -25,6 +25,7 @@ Three things are deliberately kept apart:
 | [`selection-fixtures.schema.json`](../contracts/selection-fixtures.schema.json) | [`tests/fixtures/selection-examples.json`](../tests/fixtures/selection-examples.json) |
 | [`profile.schema.json`](../contracts/profile.schema.json) | A system profile |
 | [`validation-record.schema.json`](../contracts/validation-record.schema.json) | One validation matrix record |
+| [`planning-manifest.schema.json`](../contracts/planning-manifest.schema.json) | Planning manifest for GitHub ([Planning model](06-verification-and-acceptance.md#planning-model-materialized-at-g03)) |
 | [`requirements-register.schema.json`](../contracts/requirements-register.schema.json) | [`registers/requirements.json`](registers/requirements.json) |
 | [`adr-register.schema.json`](../contracts/adr-register.schema.json) | [`registers/adrs.json`](registers/adrs.json) |
 | [`decision-register.schema.json`](../contracts/decision-register.schema.json) | [`registers/decisions.json`](registers/decisions.json) |
@@ -354,7 +355,7 @@ In addition to `changed=0` on the second Ansible run, a state snapshot is taken 
 | Conflict | More than one object with the same stable key, or an object with a stable key outside the manifest → stop; manual decision |
 | Safe resumption | Each action is idempotent per stable key. After an interrupted `apply`, a new `plan` yields only the remaining actions; objects already created are found via their marker and not created again |
 | No duplicates | Before each create, the stable-key marker is searched for; found → no create |
-| Field ownership | **Tool-managed:** title, managed block in body (marker, description, requirements), milestone, parent, dependencies, Area, Work Type. **Operator-managed:** Status, open/closed, assignees, Priority, comments. Operator-managed fields are only initialized at creation (Status = Backlog or Review in accordance with [Workflow](06-verification-and-acceptance.md#workflow)) and are thereafter never overwritten without explicit authorization confirmed per action |
+| Field ownership | **Tool-managed:** title, managed block in body (marker, description, requirements), issue type, milestone, parent, dependencies. **Operator-managed:** Status, open/closed, assignees, Priority, comments. Operator-managed fields are only initialized at creation (Status = Backlog, Priority = the approved initial value, in accordance with [Workflow](06-verification-and-acceptance.md#workflow)) and are thereafter never overwritten without explicit authorization confirmed per action |
 | No engine | No database, no state file outside the plan file, no scheduler, no status automation |
 
 **Implementation language:** gh CLI driven by a small script. Options: (a) Python, standard library only; (b) Bash with `jq`. Preference (a): testable, native JSON, no extra dependencies, falls within "Python only where necessary" [B-27].

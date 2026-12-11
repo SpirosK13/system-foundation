@@ -20,7 +20,7 @@ Behavioral contract of GitHub automation: plan/apply/verify, identity and manife
 
 | Item | Depends on | Blocks | Why the accepted scope does not depend on it |
 |---|---|---|---|
-| Serialization format of planning manifests and plan files | ADR-0010 | RG04 implementation | The accepted behavior holds for any serialization format; the format must be decided before RG04 writes the manifest |
+| Serialization format of plan files | ADR-0010 | RG04 implementation | The accepted behavior holds for any serialization format. The planning manifest uses JSON and JSON Schema like the existing registers, by owner decision limited to planning registers; this does not decide ADR-0010. The plan file format must be decided before RG04 implements plan and apply |
 
 ## Design constraints
 
