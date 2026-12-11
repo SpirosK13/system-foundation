@@ -316,7 +316,7 @@ Specific (changes):
 | RG01 | Structure without empty directories; README with status pre-1.0, `uncertified` |
 | RG02 | `LICENSE` = unmodified Apache-2.0; `SECURITY.md` with private vulnerability reporting; both in one separate pull request (B-04); `GET /license` = apache-2.0 |
 | RG03 | PR template with DoR/DoD, security, evidence, name agnosticism; `Refs #` line |
-| RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) specified and executed (GATE-2, GATE-3); normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; settings baseline in `template/` (required artifact; format not decided) equal to ADR-0004 |
+| RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) specified and executed (GATE-2, GATE-3); normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; settings baseline in `template/` (required artifact; JSON with JSON Schema, OD-03; desired values: OD-09) equal to ADR-0004 |
 | CR01 | SHA pins, minimal permissions, no `pull_request_target` with PR checkout; negative fixture fails |
 | CR02 | All lint jobs plus manifest, graph and evidence separation check; negative fixtures fail |
 | CR03 | Gitleaks detects synthetic secret fixture; SBOM; CodeQL where applicable |
@@ -409,12 +409,12 @@ No new planning labels; existing default labels remain. Type, priority and block
 | S08 | 02-B | Complete repository structure and README | Implementation | S04 | RG01 | — |
 | S09 | 02-B | Accept RG01 as work package | Acceptance | S08 | — | — |
 | S10 | 02-B | Complete the settings baseline | Implementation | S09 | Settings baseline of RG04 | — |
-| S11 | 02-B | Build the external planning tool. Condition: Plan file format decided (ADR-0016) | Implementation | S07, S09 | Planning tool of RG04 | — |
+| S11 | 02-B | Build the external planning tool. Condition: Plan file format decided (OD-02) | Implementation | S07, S09 | Planning tool of RG04 | — |
 | S12 | 02-B | Verify the tool locally, with a simulated GitHub API | Verification, phase 1 | S11 | — | — |
 | S13 | 02-B | Verify the tool on GitHub in the isolated test environment | Verification, phase 1 | S12 | Test environment, test objects, changes and deletions, each listed | — |
 | S14 | 02-B | Review the tool independently; result: eligible for operational use or not | Review, phase 1 | S13 | — | — |
-| S15 | 02-B | Establish missing GitHub prerequisites, such as issue type Epic | Execution | — | Each change at account level | — |
-| S16 | 02-B | Generate a fresh plan from the merged manifest, read-only | Plan, phase 2 | S06, S10, S14, S15 | — | — |
+| S15 | 02-B | Establish missing GitHub prerequisites, such as issue type Epic | Execution | — | Each change at account level; the initial Project configuration (OD-11) | — |
+| S16 | 02-B | Generate a fresh plan from the merged manifest, read-only. Condition: Merged manifest explicitly accepted by the owner at its exact commit and SHA-256 (OD-11) | Plan, phase 2 | S06, S10, S14, S15 | — | — |
 | S17 | 02-B | Apply the plan | Execution, phase 2 | S16 | Exactly this plan | — |
 | S18 | 02-B | Read back objects, relations, Project configuration and workflows | Verification, phase 2 | S17 | — | — |
 | S19 | 02-B | Attach evidence to earlier accepted work and close it | Execution, phase 2 | S18 | Each closure | — |
@@ -458,7 +458,7 @@ Phase 2 uses a fresh plan from the merged manifest and needs authorization for e
 | Duplicate stable keys are detected and prevented | Yes | Yes | Yes | REQ-GOV-009, REQ-GOV-016 |
 | Reconciliation logic | Yes | Yes | — | REQ-GOV-014 |
 | Simulated permission failure, rate limit and connection loss | Yes | — | — | REQ-GOV-016 |
-| Simulated uncertain outcome of a change | Yes | — | — | REQ-GOV-016, GATE-2 |
+| Simulated uncertain outcome of a change | Yes | Yes | — | REQ-GOV-016, GATE-2, OD-07 |
 | Partial execution and safe resumption | Yes | Yes | — | REQ-GOV-016 |
 | Concurrent apply is refused | Yes | Yes | — | REQ-GOV-016 |
 | Operator-owned values are preserved | Yes | Yes | Yes | REQ-GOV-017 |
@@ -467,7 +467,7 @@ Phase 2 uses a fresh plan from the merged manifest and needs authorization for e
 | Milestone creation and assignment | — | Yes | Yes | B-15 |
 | Private Project, membership, Status and Priority | — | Yes | Yes | B-10, B-11, B-13, REQ-GOV-015 |
 | Views and Project workflows | — | Yes | Yes | B-12, B-13 |
-| Complete backlog: number of objects, parents, dependencies and milestones | — | — | Yes | REQ-ARC-012 |
+| Complete backlog: number of objects, parents, dependencies and milestones | — | Yes | Yes | REQ-ARC-012; isolated: synthetic backlog in environment B (OD-07) |
 | Evidence attachment and authorized closure of earlier accepted work | — | — | Yes | B-14 |
 | Complete readback | — | Yes | Yes | REQ-GOV-014 |
 | Repeated planning gives no actions | Yes | Yes | Yes | REQ-GOV-014 |
@@ -478,6 +478,8 @@ Phase 2 uses a fresh plan from the merged manifest and needs authorization for e
 **Isolated test environment.**
 
 - A temporary private repository and a separate temporary private Project, both bound by their native identity.
+- Two such pairs are used in succession (OD-07): environment A for safety and recovery, then environment B for full scale. B begins only after the applicable safety requirements of A are satisfied. The conditions of OD-07 in the [decision register](registers/decisions.json) list what each environment verifies.
+- The tests use a separate authentication context without access to change the development repository (OD-05). It does not replace the binding by native identity. Local simulated tests use no live credentials.
 - Synthetic issues, milestones, relations and operator values only; no production, personal or confidential data, no credentials in fixtures, no paid features.
 - Never the development repository, and never the candidate repository of B-26.
 - Creation, test changes and deletion each need separate authorization; one authorization may list several exact objects and operations.

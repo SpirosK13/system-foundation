@@ -503,5 +503,478 @@
       ],
       "grants_execution_authorization": false
     }
+  ],
+  "operational_decisions": [
+    {
+      "id": "OD-01",
+      "title": "Latest Stable Compatible",
+      "status": "Accepted",
+      "kind": "policy",
+      "content": "Software is selected at implementation time as the latest stable, actively supported and security-maintained version that satisfies the applicable compatibility, trust, licensing and operational requirements. The policy covers the whole project.",
+      "conditions": [
+        "Supported LTS releases and distribution-maintained packages are preferred where appropriate",
+        "Within a selected release line, the latest suitable stable security-maintained patch release is preferred",
+        "Ubuntu 24.04 LTS and 26.04 LTS stay supported; a selected version is validated against all applicable supported configurations",
+        "No alpha, beta, release candidate or nightly dependency in the accepted production scope",
+        "Only authoritative trusted sources; the exact selected version and its integrity identity are recorded",
+        "No dynamic deployment of unverified latest versions; upgrades are evaluated and verified in a controlled way first",
+        "Required security maintenance is preserved; no rigid pinning of operating system packages that prevents applicable security updates",
+        "An Ubuntu package is not replaced by an external source merely because upstream offers a higher version number",
+        "The policy distinguishes Ubuntu packages, kernel and firmware, Ansible Core, Python runtimes, Python dependencies, GitHub CLI, GitHub Actions, container images, infrastructure services, external APIs, and development and validation tools",
+        "For GitHub CLI, the verified official upstream release with exact version and checksum is preferred where the distribution package does not satisfy the accepted security and support requirements; this is checked again against current official information at implementation time",
+        "The policy is expressed within existing principles and documentation; it adds no principle"
+      ],
+      "limits": [
+        "Does not authorize installing, upgrading or selecting a version",
+        "Does not decide B-17 or B-18",
+        "Does not authorize reactivation of Dependabot security updates"
+      ],
+      "related_decisions": [
+        "B-06",
+        "B-16",
+        "B-17",
+        "B-18",
+        "B-27",
+        "GATE-2"
+      ],
+      "adrs": [
+        "0008",
+        "0030"
+      ],
+      "work_packages": [
+        "EA04"
+      ],
+      "requirements": [
+        "REQ-ARC-007",
+        "REQ-SUP-001",
+        "REQ-SUP-005",
+        "REQ-SUP-006",
+        "REQ-SEC-005",
+        "REQ-SEC-006",
+        "REQ-AUT-003"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "OD-02",
+      "title": "Deterministic JSON executable plans",
+      "status": "Accepted",
+      "kind": "policy",
+      "content": "The RG04 tool and the TC04 automation use the same strict deterministic JSON format for their executable plans.",
+      "conditions": [
+        "Scope, by owner clarification: the same format is mandatory for both RG04 and TC04",
+        "Serialization is canonical, deterministic and precisely specified: UTF-8 encoding, escaping, key order, array order, integers and newlines; nothing relies on unspecified implementation defaults",
+        "A plan is identified by its exact SHA-256",
+        "Duplicate keys and unknown keys are rejected; the structure is validated strictly, by an explicit schema or an equivalent",
+        "No floating-point values; an explicit schema version; a stable timestamp representation",
+        "A plan names the exact repository identity, the exact Project identity or an explicitly authorized planned identity, the exact manifest commit and SHA-256, and a fingerprint of the current state",
+        "A plan lists the intended mutations in order with explicit preconditions and is bound to an explicit owner authorization",
+        "The general configuration-language decision in ADR-0010 stays open"
+      ],
+      "limits": [
+        "Does not authorize building the plan parser or any other part of a tool",
+        "Does not authorize generating or applying a plan",
+        "Does not decide the format of infrastructure configuration",
+        "Does not authorize implementing TC04",
+        "Does not decide the acceptance of TC04: TC04 needs its own verification and acceptance, and acceptance of RG04 does not provide it"
+      ],
+      "related_decisions": [
+        "B-27",
+        "B-28",
+        "GATE-2"
+      ],
+      "adrs": [
+        "0016"
+      ],
+      "work_packages": [
+        "RG04",
+        "TC04"
+      ],
+      "requirements": [
+        "REQ-GOV-013",
+        "REQ-GOV-014",
+        "REQ-GOV-016",
+        "REQ-TPL-002"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "OD-03",
+      "title": "Settings-baseline format",
+      "status": "Accepted",
+      "kind": "policy",
+      "content": "The normative settings baseline uses JSON with JSON Schema.",
+      "conditions": [
+        "The desired configuration is name-agnostic and contains no repository-specific object identifiers, credentials or sensitive account data",
+        "The baseline is strictly validated against its schema",
+        "Required, temporary and unresolved settings are explicitly distinguished",
+        "Every setting has an explicit verification method",
+        "Desired settings are kept separate from the actual observed state"
+      ],
+      "limits": [
+        "Does not authorize creating the baseline file or its schema",
+        "Does not authorize changing a GitHub setting"
+      ],
+      "related_decisions": [
+        "B-27",
+        "B-28"
+      ],
+      "adrs": [
+        "0004",
+        "0014"
+      ],
+      "work_packages": [
+        "RG04"
+      ],
+      "requirements": [
+        "REQ-GOV-001",
+        "REQ-GOV-012",
+        "REQ-INI-001"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "OD-04",
+      "title": "GitHub-native cross-host coordination",
+      "status": "Accepted",
+      "kind": "design-direction",
+      "content": "Investigation and future development of a repository-native coordination record, based on a GitHub lock reference, is accepted as a design direction only. GitHub-native coordination metadata in the explicitly bound repository is potentially compatible with the prohibition on an external state service.",
+      "conditions": [
+        "The mechanism is not technically accepted; it must satisfy the full existing concurrency requirements, and REQ-GOV-014 and REQ-GOV-016 are not weakened",
+        "Acquisition is atomic and exclusive; conflicting apply attempts are refused across hosts",
+        "The record is bound to the exact repository and Project, and ownership to one authorized execution",
+        "No automatic lock expiry, no automatic deletion of coordination references, and recovery only under control and with owner authorization",
+        "No confidential data in public coordination metadata; no permanent external locking service; no external database; no additional normative source of planning truth",
+        "Uncertain acquisition outcomes, network loss, process crash, stale execution plans and operator interference are handled safely",
+        "A uniqueness constraint alone is not proof of the complete locking protocol; a read followed by a GitHub write is not atomic fencing if another executor can change ownership in between",
+        "Without suitable fencing semantics, it is assessed, not assumed, whether a recovery protocol that requires verified termination or revocation of the previous executor satisfies the accepted requirements",
+        "Every remaining unavoidable race is documented",
+        "Normal release is resolved without automatically deleting references, weakening repository protections or introducing unauthorized force updates; safe reuse of a permanent reference is not assumed",
+        "If no demonstrably safe implementation exists, `apply` stays blocked and the smallest necessary further owner decision is identified"
+      ],
+      "limits": [
+        "Does not authorize creating a branch, reference, tag, issue or other coordination object",
+        "Does not authorize building or running `apply`",
+        "Does not authorize a ruleset or any other settings change",
+        "Does not decide that the mechanism meets REQ-GOV-014 or REQ-GOV-016"
+      ],
+      "related_decisions": [
+        "B-27",
+        "B-28",
+        "B-30",
+        "GATE-2",
+        "GATE-3"
+      ],
+      "adrs": [
+        "0016"
+      ],
+      "work_packages": [
+        "RG04"
+      ],
+      "requirements": [
+        "REQ-GOV-014",
+        "REQ-GOV-016",
+        "REQ-GOV-007",
+        "REQ-GOV-012"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "OD-05",
+      "title": "Separate test authentication",
+      "status": "Accepted",
+      "kind": "policy",
+      "content": "Isolated tests use a separate test authentication context.",
+      "conditions": [
+        "Preferred design: a separate GitHub machine account for isolated testing",
+        "The test identity has no access to change the development repository and is never used against it",
+        "Local simulated tests use no live credentials",
+        "Operational authentication is separately authorized",
+        "A separate test identity does not replace explicit identity binding of repository and Project",
+        "A functional incompatibility that needs an additional owner decision is reported"
+      ],
+      "limits": [
+        "Does not authorize creating an account or a token",
+        "Does not authorize requesting scopes or changing existing authentication"
+      ],
+      "related_decisions": [
+        "B-10",
+        "B-27",
+        "GATE-3"
+      ],
+      "adrs": [
+        "0003",
+        "0016"
+      ],
+      "work_packages": [
+        "RG04"
+      ],
+      "requirements": [
+        "REQ-GOV-007",
+        "REQ-GOV-013",
+        "REQ-GOV-014",
+        "REQ-SEC-008"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "OD-06",
+      "title": "Native Epic Issue Type",
+      "status": "Accepted",
+      "kind": "policy",
+      "content": "Native availability of the issue type Epic is established through a future controlled manual owner action.",
+      "conditions": [
+        "First verify the current availability at account level, whether Epic already exists, whether an existing Epic type is compatible, and whether activation or creation is actually necessary",
+        "Verify the effect on other repositories of the account",
+        "The action needs separate execution authorization; afterwards the availability for the repository is verified",
+        "Existing issue types at account level are not renamed, deleted or redefined, and native types are not duplicated with labels",
+        "No additional authorization scopes are requested for an automation client solely for this purpose"
+      ],
+      "limits": [
+        "Does not authorize enabling or creating Epic",
+        "Does not authorize changing an existing issue type"
+      ],
+      "related_decisions": [
+        "B-09",
+        "GATE-3"
+      ],
+      "adrs": [
+        "0022"
+      ],
+      "work_packages": [
+        "RG04"
+      ],
+      "requirements": [
+        "REQ-GOV-009"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "OD-07",
+      "title": "Two isolated verification environments",
+      "status": "Accepted",
+      "kind": "policy",
+      "content": "Isolated GitHub verification uses two successive pairs of a private repository and a private Project.",
+      "conditions": [
+        "Environment A verifies safety and recovery, with a target of eight synthetic issues. Applicable scenarios: repository identity rejection, plan integrity, stale plans, concurrent acquisition, duplicate prevention, uncertain outcomes, partial failure, safe resumption, operator-owned fields, malicious stable-key injection, workflow safety and recovery authorization",
+        "Environment B simulates operation at full scale, with a target of 41 synthetic issues. The applicable complete structure is verified: Epics, work packages, relations, dependencies and milestones, Project membership, Priority and Status, approved views, applicable native workflows, complete readback, repeated planning and idempotence",
+        "Synthetic data only",
+        "Environment B begins only after the applicable safety requirements of environment A are satisfied",
+        "Evidence is preserved before any separately authorized cleanup; environment A is not deleted automatically",
+        "Every creation, mutation and deletion requires explicit bounded authorization"
+      ],
+      "limits": [
+        "Does not authorize creating, changing or deleting a test repository, test Project or test object"
+      ],
+      "related_decisions": [
+        "B-25",
+        "B-26",
+        "B-27",
+        "B-28",
+        "GATE-3"
+      ],
+      "adrs": [
+        "0014",
+        "0016",
+        "0028",
+        "0029"
+      ],
+      "work_packages": [
+        "RG04"
+      ],
+      "requirements": [
+        "REQ-GOV-013",
+        "REQ-GOV-014",
+        "REQ-GOV-015",
+        "REQ-GOV-016",
+        "REQ-GOV-017",
+        "REQ-ARC-012"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "OD-08",
+      "title": "RG01 implementation scope and sequence",
+      "status": "Accepted",
+      "kind": "policy",
+      "content": "RG01 follows the controlled publication of the planning manifest.",
+      "conditions": [
+        "Expected change: `README.md` only, unless a verified mandatory RG01 requirement genuinely requires another change",
+        "RG01 assesses repository purpose, current architecture status, uncertified template status, repository structure, documentation references, security policy reference, absence of technical production validation and existing support scope, without premature implementation claims",
+        "That the architecture validator normally omits `README.md` must not cause false acceptance of a requirement",
+        "No empty directories are created"
+      ],
+      "limits": [
+        "Does not authorize editing `README.md` or any other file",
+        "Does not decide the acceptance of RG01"
+      ],
+      "related_decisions": [
+        "B-06",
+        "B-21",
+        "B-26",
+        "B-28",
+        "GATE-1"
+      ],
+      "adrs": [
+        "0008",
+        "0014",
+        "0028",
+        "0029"
+      ],
+      "work_packages": [
+        "RG01"
+      ],
+      "requirements": [
+        "REQ-GOV-012",
+        "REQ-ARC-009"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "OD-09",
+      "title": "Settings-baseline desired policy",
+      "status": "Accepted",
+      "kind": "policy",
+      "content": "The settings baseline consolidates the previously accepted governance values of G00 and the approved settings-baseline proposal.",
+      "conditions": [
+        "Visibility and features: public repository, private Project, Issues and Projects enabled, Wiki disabled, Template Repository disabled until applicable certification acceptance",
+        "Default branch `main`: pull requests required, linear history, conversation resolution required, protected against force pushes and deletion, zero bypass actors, zero required approvals during the current solo-development phase",
+        "Merging: squash only, no merge commits, no rebase merging, automatic deletion of merged branches; the applicable release-tag protection policy applies",
+        "GitHub Actions: enabled with the approved policy for GitHub-owned actions, full commit SHA pinning, read-only default workflow token, no approval of pull requests by Actions, approval required for workflows of external contributors",
+        "Security: dependency graph, Dependabot alerts, secret scanning, push protection and Private Vulnerability Reporting",
+        "Approved future squash commit message policy: the pull request title, without automatically incorporating the complete pull request description",
+        "Accepted temporary limitations are preserved",
+        "GitHub Pages, GitHub Discussions, commit signing, DCO and immutable releases stay unresolved and are not silently decided",
+        "The available GitHub settings and their exact semantics are verified",
+        "For every item are identified: normative source, owner acceptance reference, desired value, observed value, verification method, conformity, applicable temporary limitation and any future change authorization; desired and observed values are kept separate (OD-03)"
+      ],
+      "limits": [
+        "Does not authorize changing merge settings or any other setting",
+        "Does not decide Pages, Discussions, commit signing, DCO or immutable releases"
+      ],
+      "related_decisions": [
+        "B-04",
+        "B-14",
+        "B-20",
+        "B-22",
+        "B-23",
+        "B-26",
+        "B-28"
+      ],
+      "adrs": [
+        "0003",
+        "0004",
+        "0029"
+      ],
+      "work_packages": [
+        "RG04"
+      ],
+      "requirements": [
+        "REQ-GOV-001",
+        "REQ-GOV-002",
+        "REQ-GOV-003",
+        "REQ-GOV-005",
+        "REQ-GOV-008",
+        "REQ-SEC-003",
+        "REQ-SEC-004",
+        "REQ-SEC-005",
+        "REQ-SUP-004",
+        "REQ-SUP-006",
+        "REQ-CI-002",
+        "REQ-TPL-004",
+        "REQ-INI-001"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "OD-10",
+      "title": "Local tooling and evidence management",
+      "status": "Accepted",
+      "kind": "policy",
+      "content": "The RG04 tool stays outside the reusable repository tree. The existing local project organization is preserved.",
+      "conditions": [
+        "The tool release has an exact identity, an SHA-256 integrity inventory and reproducible validation; historical releases are preserved",
+        "Execution plans and reports are kept separately and locally",
+        "Confidential evidence has appropriate confidential storage and a second protected copy",
+        "Public acceptance records are GitHub-native and contain no sensitive data",
+        "Where the location or implementation of the protected backup is not approved, it is a separate execution prerequisite",
+        "No additional repository or paid service, no new external storage provider, and no copy of confidential files to an unapproved destination"
+      ],
+      "limits": [
+        "Does not authorize an additional repository, a paid service or a storage provider",
+        "Does not decide the storage location of confidential evidence"
+      ],
+      "related_decisions": [
+        "B-27",
+        "B-28",
+        "GATE-2",
+        "GATE-3"
+      ],
+      "adrs": [
+        "0014",
+        "0016"
+      ],
+      "work_packages": [
+        "RG04"
+      ],
+      "requirements": [
+        "REQ-GOV-007",
+        "REQ-GOV-012",
+        "REQ-GOV-018"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "OD-11",
+      "title": "Operational tool rules",
+      "status": "Accepted",
+      "kind": "policy",
+      "content": "Five operational rules apply to the RG04 tool and the TC04 automation: plan validity, stable-key integrity, recovery of missing operator fields, manifest acceptance and safe Project initialization.",
+      "conditions": [
+        "Scope, by owner clarification: all five rules are mandatory for both RG04 and TC04",
+        "Rule 1, plan validity: the maximum initial plan age is 30 minutes until the start of `apply`; current-state and identity validation is still required within that period, and the time limit does not replace stale-plan protection",
+        "Rule 1, time: timestamps are handled reliably in UTC and clock anomalies are rejected",
+        "Rule 2, stable-key integrity: a stable key in an issue created or altered by an unauthorized actor is a conflict; the object is not automatically adopted",
+        "Rule 2, provenance: trusted object provenance and identity verification are required; text markers in publicly writable issues alone are not sufficient",
+        "Rule 3, missing operator fields: a missing Status or Priority after a partial failure requires a separately authorized recovery action where operator ownership or the original authorized initialization boundary is uncertain; operator choices are not silently overwritten",
+        "Rule 4, manifest acceptance: an executable plan requires explicit owner acceptance of the manifest, its exact merged commit and SHA-256, the correct repository binding and the applicable acceptance evidence; a draft pull request is never the operational normative baseline",
+        "Rule 5, safe Project initialization: the initial Project configuration requires separate authorization before backlog materialization; default workflows that can close issues or set Done are disabled and verified before the first operational item is added",
+        "Rule 5, limits: limitations of native workflow configuration stay explicit"
+      ],
+      "limits": [
+        "Does not authorize configuring the actual Project",
+        "Does not decide the acceptance of the planning manifest",
+        "Does not authorize generating or applying a plan",
+        "Does not authorize implementing TC04",
+        "Does not decide the acceptance of TC04: TC04 needs its own verification and acceptance, and acceptance of RG04 does not provide it"
+      ],
+      "related_decisions": [
+        "B-10",
+        "B-11",
+        "B-13",
+        "B-14",
+        "B-27",
+        "GATE-2",
+        "GATE-3"
+      ],
+      "adrs": [
+        "0016",
+        "0022"
+      ],
+      "work_packages": [
+        "RG04",
+        "TC04"
+      ],
+      "requirements": [
+        "REQ-GOV-009",
+        "REQ-GOV-013",
+        "REQ-GOV-014",
+        "REQ-GOV-016",
+        "REQ-GOV-017",
+        "REQ-SEC-001",
+        "REQ-TPL-002"
+      ],
+      "grants_execution_authorization": false
+    }
   ]
 }

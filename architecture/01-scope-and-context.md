@@ -207,7 +207,7 @@ Only directories with actual content are created (P-28).
 ├── template/
 │   ├── manifest.json           # EA05 — capability manifest, status designed
 │   ├── planning/               # RG04 — normative planning manifest, generic
-│   └── (settings baseline)     # RG04 — required artifact; format not decided, does not exist yet
+│   └── (settings baseline)     # RG04 — required artifact; JSON with JSON Schema (OD-03), does not exist yet
 ├── platform/                   # only when CAP-APP is selected
 └── .github/
 ```

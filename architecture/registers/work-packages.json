@@ -869,7 +869,7 @@
         "S09"
       ],
       "authorization": "Planning tool of RG04",
-      "condition": "Plan file format decided (ADR-0016)"
+      "condition": "Plan file format decided (OD-02)"
     },
     {
       "id": "S12",
@@ -920,7 +920,7 @@
         "RG04"
       ],
       "requires": [],
-      "authorization": "Each change at account level"
+      "authorization": "Each change at account level; the initial Project configuration (OD-11)"
     },
     {
       "id": "S16",
@@ -936,7 +936,8 @@
         "S14",
         "S15"
       ],
-      "verification_phase": 2
+      "verification_phase": 2,
+      "condition": "Merged manifest explicitly accepted by the owner at its exact commit and SHA-256 (OD-11)"
     },
     {
       "id": "S17",
