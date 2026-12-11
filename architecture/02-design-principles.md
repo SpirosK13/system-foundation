@@ -139,6 +139,6 @@ Testable criteria; no universal implementation is claimed.
 | ES-13 | Evidence | Evidence = exact SHA + CI run URL + artifact checksum; PASS only with evidence; FAIL/BLOCKED/DEFERRED/UNVERIFIED explicit. Until CI is accepted: exact content SHA, reproducible local validation output and independent review record instead of a CI run URL (CI transition policy). |
 | ES-14 | Policy as code | Policy rules (name agnosticism, forbidden patterns, workflow permissions) as machine-checkable rules in `policy/` |
 | ES-15 | GitOps principles | Git is the desired state; change via PR; no permanent reconciler required; drift is detected and corrected via an approved run |
-| ES-16 | GitHub metadata | GitHub metadata exclusively via `scripts/github/` (gh CLI) with plan/apply/verify ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)). |
+| ES-16 | GitHub metadata | GitHub metadata exclusively via the gh CLI with separate plan, apply and verify ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)). Reusable automation in the repository tree: only in `scripts/github/` (TC04). The external RG04 tool for the development repository stays outside the tree and meets the same contract (GATE-2). |
 
 ES-03 refers to the [gate acceptance policy](../docs/governance/acceptance-policy.md) for acceptance.

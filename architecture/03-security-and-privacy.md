@@ -17,6 +17,42 @@
 | Remote privilege | Stolen automation key | — | No sudo audit | — | Lockout | Root-equivalent account | [Remote privilege management](#remote-privilege-management) |
 | Derived repos | Template imitation | Unrequested update | — | Instance data in template | — | Template workflows with privileges | No auto-sync, separation of evidence ([Public information handling and evidence separation](#public-information-handling-and-evidence-separation)) |
 | Planning | — | Materialization bypassing the manifest | — | Sensitive info in public issues | — | `project` scope over all Projects | Manifest SHA binding, Project ID binding ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)) |
+| Planning manifest and executable plan | Outdated plan used as current | Manifest or plan changed after approval | Apply without record of its plan | Operational identifiers in the reusable tree | Conflicting or repeated apply | Apply without authorization | Exact commit, plan hash, authorization of exactly one plan, separation of evidence ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract), [Public information handling and evidence separation](#public-information-handling-and-evidence-separation)) |
+| RG04 planning tool and GitHub session | Wrong repository or Project | Changed tool | Change without readback | Credential in plan, log or evidence | Uncertain outcome after connection loss | Change at account level | Identity binding, tool version and checksum, readback, separate authorization ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)) |
+| RG04 test environment | Test evidence presented as operational | Fixtures changed during a test | Evidence lost at deletion | Operational data used as test data | Deletion of the wrong object | Creation or deletion without authorization | Isolation, synthetic data, evidence stored outside the environment, separate authorization ([Test layers](06-verification-and-acceptance.md#test-layers)) |
+
+### Planning automation
+
+This part covers the external RG04 tool and its staged verification (decisions GATE-2 and GATE-3). None of it has been built or created. The reusable automation of TC04 meets the same contract and needs its own assessment before it is built.
+
+**Actors:** the owner authorizes; the operator runs the tool with a GitHub session; the independent reviewer assesses evidence. A second run, another tool or a manual change can act at the same time. External contributors have no role in planning execution.
+
+**Assets:** approved manifest; executable plan; GitHub session; temporary private test repository and test Project; synthetic test data; development repository and its Project; evidence.
+
+| Trust boundary | Data flow | Condition to cross |
+|---|---|---|
+| PB-1 Git to tool | Planning manifest | Operational use only of the merged manifest at an exact commit with its SHA-256 |
+| PB-2 Plan to apply | Executable plan | Plan hash and all recorded identities match; exactly this plan is authorized |
+| PB-3 Tool to GitHub | Session, reads and changes | Native identity of repository and Project equals the authorized identity |
+| PB-4 Isolated test to operation | Result of phase 1 | Gives only eligibility to request authorization. Operation needs a fresh plan; test plans, identifiers and objects are not reused |
+| PB-5 Execution to evidence | Readbacks, reports, checksums | Stored outside the reusable tree and outside the test environment, with the repository and gate it belongs to |
+
+| Threat | STRIDE | Boundary | Accepted safeguard | RG04 control, to be built | Technical proof, still needed | Residual risk |
+|---|---|---|---|---|---|---|
+| PT-01 Wrong repository or Project | S, T | PB-3 | Identity binding (ADR-0016, REQ-GOV-013) | Compare native identities before the first change; refuse a mismatch | Refusal shown locally and in isolation; identity check in operation | The session can reach other Projects (R-19) |
+| PT-02 Execution without authorization | E | PB-2 | Authorization of exactly one plan; no status, acceptance or gate decision authorizes (GATE-1, GATE-3) | `apply` takes only an explicitly named plan with its hash | Refusal of a changed plan | A tool cannot establish that the owner authorized; this stays a procedural control |
+| PT-03 Manifest, plan or tool changed | T | PB-1, PB-2 | Merged manifest, plan hash, tool identified by version (REQ-GOV-013, REQ-GOV-014, GATE-2) | Recalculate hashes before `apply`; record the tool checksum | Refusal of a changed manifest and plan; independent review of the tool | A fault that the review does not find |
+| PT-04 Test evidence presented as operational evidence | S, R | PB-4, PB-5 | Phase 1 accepts no requirement; evidence is resolved in the correct repository and gate context (GATE-3, B-28) | Every record states environment, native identity and tool version | Phase 2 readback from the development repository | Depends on careful review (R-25) |
+| PT-05 Credential disclosure | I | PB-3, PB-5 | No secrets in repository, issues, Project, logs or artifacts (REQ-GOV-007, REQ-SEC-008) | Never write the session to plan, log, report or fixture | Scan of all output | A compromised workstation exposes the session (R-17) |
+| PT-06 Operational data used as test data | I | PB-4 | Synthetic data only, in a private environment (GATE-3) | Fixtures with generated values only | Scan and review of fixtures before use | Human error (R-08) |
+| PT-07 Duplicate or conflicting changes | T, D | PB-3 | Conflicting runs are refused; a marker search alone is not sufficient (B-27, REQ-GOV-016) | Protection against runs in other processes and on other hosts; the mechanism is not chosen | Concurrent apply, locally and in isolation | Another tool or a person can change an object between check and change |
+| PT-08 Unsafe recovery after an uncertain outcome | T, R | PB-3 | Read back first; never repeat a create blindly; resume only through a new plan (REQ-GOV-016, GATE-2) | Stop until the actual state is established | Simulated connection loss; partial execution in isolation | A readback can be incomplete; then execution stays blocked |
+| PT-09 Change at account level without authorization | E | PB-3 | Separate authorization, named per change (GATE-3) | Report the missing prerequisite; do not change it | Comparison of settings before and after | The session may have more permission than the task needs (R-19) |
+| PT-10 Deletion of the test environment without authorization | D, E | PB-4 | The tool deletes nothing; deletion is authorized per object (GATE-2, GATE-3) | No delete function | Review of the tool; identity check before a manual deletion | Deletion cannot be undone; the wrong object can be chosen by hand |
+| PT-11 Evidence changed or lost | T, R | PB-5 | Verifiable integrity and provenance; stored before anything is deleted (B-28, GATE-3) | Checksums for every record | Evidence complete and readable before deletion | Long-term retention depends on EA06 |
+| PT-12 Operational plan or identifier published in the tree | I | PB-5 | Separation of generic and repository-specific content (REQ-GOV-012, B-28) | Write plans and evidence outside the tree only | Local validator; review of every pull request | Unusual identifiers that a pattern does not find |
+
+An accepted safeguard is a rule, not a working control. The columns *to be built* and *still needed* are open until RG04 has been verified. Residual risks are described here, not accepted. The [risk register](#risk-register) and earlier risk acceptances are unchanged. The protection between hosts is an open RG04 design point ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)).
 
 ## Initial trust boundary
 
@@ -89,13 +125,26 @@ On "Use this template", GitHub copies all files. A marking such as `template-sou
 |---|---|---|
 | Generic policy definitions and architecture decisions | Git tree | ADR-0004 as policy ("main ruleset with PR, linear history, no bypass") |
 | Evidence keys | Git tree (the key only) | `EVD-G00` in ADR-0004 and in the requirements register |
-| Actual IDs (repository, ruleset, Project, milestone, issue IDs) | Exclusively in GitHub itself; discovered via API or stable-key marker | Ruleset IDs of this source |
+| Actual IDs (repository, ruleset, Project, milestone, issue IDs) | GitHub itself; discovered via API or stable-key marker. Copies only in plans and evidence outside the tree | Ruleset IDs of this source |
 | Execution evidence (readbacks, reports, CI runs, SHAs) | Gate PR of the template source (description/comments) and, if necessary, release assets of the template source; these are not copied by GitHub Templates | G00 report of assignment 01 |
 | Instance configuration and secrets | Outside Git in the derived environment | — |
 
 **Traceability:** each evidence key (`EVD-<gate>-<subject>`) refers to exactly one evidence source outside the tree. The mapping key → location is stored in the gate PR of the template source itself. `verify` ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)) and the gate reports check that every key resolves (REQ-GOV-018). The evidence of assignment 01 (G00) is recorded as `EVD-G00` with the first documentation PR.
 
-**Check:** the local validator (later CI via CR02) refuses repository locators, owner names, numeric GitHub IDs and evidence files in the reusable content (REQ-GOV-012). Planning documents and assignment files are not stored in this repository.
+**Check:** the local validator (later CI via CR02) refuses repository locators, owner names, numeric GitHub IDs and evidence files in the reusable content (REQ-GOV-012). Generic planning content belongs in the tree; planning documents of one repository or one assignment do not.
+
+**Planning content (decisions B-27 and B-28):**
+
+| Inside the reusable Git tree: generic and normative | Outside the reusable Git tree: repository-specific and operational |
+|---|---|
+| Planning manifest | Executable materialization plans |
+| Work package definitions | Assignment working documents |
+| Contracts and schemas | Observed GitHub state |
+| Stable evidence keys | Repository-specific identifiers and their mapping to stable keys |
+| Execution and reconciliation policies | Execution reports and independent review packages |
+| | Acceptance evidence of a repository |
+
+Git is the only normative source for planning content. A materialization plan is derived from the merged manifest for one repository and Project. It never replaces or changes the manifest. Operational state in GitHub, such as status and assignees, is owned by the operator ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)).
 
 **Evidence management (decision B-28, Accepted):**
 

@@ -48,9 +48,15 @@ flowchart LR
   subgraph GH[GitHub]
     TPL[(Template source\nrepository\npublic)]
     CAND[(Disposable candidate template\nonly after separate authorization)]
-    PRJ[[Private Project\nEngineering Roadmap]]
+    PRJ[[Private Project\nEngineering Roadmap\ndevelopment repository only]]
     INST[(Derived system repo\nper instance)]
+    subgraph TENV[Isolated RG04 test environment, only after separate authorization]
+      TREPO[(Temporary private\ntest repository)]
+      TPRJ[[Temporary private\ntest Project]]
+    end
   end
+  RG04T[RG04 planning tool\nexternal, development repository only]
+  OPS[(Operational plans and evidence\noutside the reusable tree)]
   VM[[Isolated test VMs]]
   TGT[[Target hosts of derived system\noutside template scope]]
   Owner -->|PR, decisions, ADR| TPL
@@ -59,10 +65,20 @@ flowchart LR
   TPL -. candidate snapshot .-> CAND
   CAND -. end-to-end template test .-> INST
   TPL -->|after TC06: Use this template + assignment 14| INST
-  TPL -. planning via gh CLI .-> PRJ
+  TPL -. merged planning manifest at exact commit .-> RG04T
+  Owner -. authorizes exactly one plan .-> RG04T
+  RG04T -. phase 1, synthetic data .-> TENV
+  RG04T -. phase 2, issues, milestones and relations .-> TPL
+  RG04T -. phase 2, Project items and fields .-> PRJ
+  RG04T -. plans, readbacks, reports .-> OPS
+  Reviewer -. reviews evidence .-> OPS
   TPL -->|CI tests| VM
   INST -->|Ansible bootstrap/deploy| TGT
+  classDef designed stroke-dasharray: 5 5
+  class CAND,PRJ,INST,TREPO,TPRJ,RG04T,VM,TGT designed
 ```
+
+A dashed border marks a component that is designed and does not exist yet. Derived repositories do not use the RG04 tool: they receive the reusable automation of TC04 with the template.
 
 ## C4 — Container view (template source)
 
@@ -76,10 +92,19 @@ flowchart TB
     SC[automation/schemas + contracts/]
     POL[policy/]
     ARC[architecture/\nprinciples, ADR, C4, ownership]
-    TPLD[template/\nmanifest, planning manifest,\nsettings baseline]
-    GHA[scripts/github/\ngh CLI plan/apply/verify]
+    TPLD[template/\nmanifest, canonical planning manifest]
+    SETB[template/\nsettings baseline]
+    GHA[scripts/github/\nTC04, reusable automation\nfor derived repositories]
     TST[tests/]
     WF[.github/]
+  end
+  subgraph Ext[Outside the reusable tree]
+    RG04X[RG04 planning tool\ngh CLI plan/apply/verify]
+    OPSX[(Repository-specific plans,\nobserved state, evidence)]
+  end
+  subgraph GHN[GitHub native]
+    API[Repository APIs\nissues, milestones, relations]
+    PRJX[[Projects]]
   end
   EP --> RT --> AN
   AN --> PF
@@ -87,10 +112,32 @@ flowchart TB
   POL --> SC
   WF --> TST --> AN
   TPLD --> SC
+  SETB --> SC
   GHA --> TPLD
+  TPLD -. merged manifest at exact commit .-> RG04X
+  RG04X -. test environment in phase 1,\ndevelopment repository in phase 2 .-> API
+  RG04X -. same binding .-> PRJX
+  RG04X -. writes .-> OPSX
+  GHA -. in a derived repository only .-> API
+  GHA -. in a derived repository only .-> PRJX
+  classDef designed stroke-dasharray: 5 5
+  class EP,RT,AN,PF,POL,SETB,GHA,WF,RG04X,PRJX designed
 ```
 
-`scripts/github/` is the only place for GitHub metadata automation (ADR-0030); infrastructure automation remains entirely in `automation/ansible/`.
+A dashed border marks a component that is designed and does not exist yet. Of `automation/schemas + contracts/` only `contracts/` exists, and of `tests/` only the fixtures. *Projects* stands for the Project of the repository concerned, which exists only after its authorized creation.
+
+**Planning components (decision GATE-2).** Inside the repository tree, `scripts/github/` is the only place for reusable GitHub metadata automation (ADR-0030). The RG04 tool for the development repository is not part of the tree. Infrastructure automation remains entirely in `automation/ansible/`.
+
+| Component | Responsibility | Location | Status |
+|---|---|---|---|
+| Canonical planning manifest | Only normative source for work package definitions and planning | `template/planning/` in Git | Defined; used for execution only after merge, at an exact commit |
+| RG04 planning tool | Materializes the backlog of the development repository; bound to one authorized repository and Project | Outside the tree | Designed, not implemented |
+| RG04 test environment | Temporary private repository and Project with synthetic data for phase 1 (GATE-3) | GitHub, separate from the development repository | Designed, not created; every creation, change and deletion needs separate authorization |
+| GitHub Projects and repository APIs | Native planning functions; show and store operational state | GitHub | Functions provided by GitHub; objects exist only after authorized materialization |
+| TC04 automation | Reusable planning automation for derived repositories | `scripts/github/` in the tree | Designed, not implemented; the directory does not exist |
+| Operational plans and evidence | Repository-specific plans, observed state, readbacks and reports | Outside the tree ([Public information handling and evidence separation](03-security-and-privacy.md#public-information-handling-and-evidence-separation)) | Created only by authorized execution |
+
+The RG04 tool reads the manifest and is not a source of normative state. It is run when authorized and is no permanent service. Both stages meet the same contract ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)). Acceptance of the RG04 tool does not implement or accept TC04.
 
 ## Deployment views
 
@@ -154,7 +201,7 @@ Only directories with actual content are created (P-28).
 │   ├── profiles/               # AF04
 │   └── schemas/                # AF03
 ├── scripts/
-│   └── github/                 # TC04 — gh CLI plan/apply/verify (ADR-0016/0030)
+│   └── github/                 # TC04 — reusable planning automation (ADR-0016/0030), does not exist yet; the RG04 tool stays outside the tree
 ├── tests/
 ├── docs/governance/            # execution-contract, DoR/DoD, gate acceptance policy
 ├── template/
@@ -165,4 +212,4 @@ Only directories with actual content are created (P-28).
 └── .github/
 ```
 
-This publication creates only `architecture/`, `contracts/`, `docs/governance/`, `template/manifest.json` and `tests/fixtures/`. The other directories are created by their responsible work packages when they have real content.
+Of these directories only `architecture/`, `contracts/`, `docs/governance/`, `template/` (capability manifest and planning manifest) and `tests/fixtures/` exist. The other directories are created by their responsible work packages when they have real content.

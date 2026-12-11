@@ -832,7 +832,7 @@
     {
       "id": "ES-16",
       "standard": "GitHub metadata",
-      "content": "GitHub metadata exclusively via `scripts/github/` (gh CLI) with plan/apply/verify (§9.6)."
+      "content": "GitHub metadata exclusively via the gh CLI with separate plan, apply and verify (§9.6). Reusable automation in the repository tree: only in `scripts/github/` (TC04). The external RG04 tool for the development repository stays outside the tree and meets the same contract (GATE-2)."
     }
   ]
 }
