@@ -283,6 +283,7 @@ Synthetic fixtures (tests only, not validation evidence):
 - **Combination, not individual capability (decision B-24):** a record proves only the capability set in its `selection` field. A capability validated on its own is not proof that an arbitrary combination is safe (N12).
 - **Configuration:** the `configuration` dimension identifies the validated configuration baseline. Its content and the interoperability verification are defined by EA05 at the appropriate engineering stage.
 - **Public exposure:** the eligibility check also applies to non-production profiles with `public_exposure` (B-29; X9, N10).
+- **Target admission comes first:** a concrete target must be admitted to the approved support scope before eligibility or mutation authorization is considered ([Target admission](04-requirements-and-decisions.md#target-admission)). Admission is not validation, and a validation record never admits an unsupported platform. The platform names in the eligibility fixtures (OS-A) are synthetic and are not admitted.
 - The validation matrix stays empty until genuine technical evidence exists. Synthetic fixtures are never validation evidence.
 
 ## Template certification strategy
