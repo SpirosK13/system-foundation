@@ -14,7 +14,7 @@ gh CLI with separate plan, apply and verify; manifest SHA and repository/Project
 
 ## Accepted scope
 
-Behavioral contract of GitHub automation: plan/apply/verify, identity and manifest binding, fingerprints, stale-plan and conflict detection, concurrency protection, resumption, no deletes, operator-owned fields (B-27).
+Behavioral contract of GitHub automation: plan/apply/verify, identity and manifest binding, fingerprints, stale-plan and conflict detection, concurrency protection, resumption, no deletes, operator-owned fields (B-27). The contract applies in full to both stages: the external RG04 tool for the development repository and the reusable TC04 automation for derived repositories (GATE-2). RG04 is verified in two phases: before operational use and on the actual materialization (GATE-3).
 
 ## Unresolved prerequisites (not accepted)
 

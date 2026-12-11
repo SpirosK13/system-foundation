@@ -65,6 +65,14 @@
       "minItems": 1,
       "uniqueItems": true
     },
+    "gate_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^GATE-\\d+$"
+      },
+      "uniqueItems": true
+    },
     "expected_counts": {
       "type": "object",
       "properties": {
@@ -1095,12 +1103,79 @@
             "additionalProperties": false
           },
           "minItems": 1
+        },
+        "verification_phases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "phase": {
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "environment": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "establishes": {
+                "type": "string",
+                "minLength": 1
+              },
+              "does_not_establish": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "phase",
+              "name",
+              "environment",
+              "purpose",
+              "establishes",
+              "does_not_establish"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "requires_separate_authorization": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "fault_injection_in_development_repository": {
+          "const": false
         }
       },
       "required": [
         "declared_ready",
         "rule",
-        "prerequisites"
+        "prerequisites",
+        "verification_phases",
+        "requires_separate_authorization",
+        "fault_injection_in_development_repository"
       ],
       "additionalProperties": false
     },
@@ -1250,6 +1325,7 @@
     "description",
     "derived_from",
     "decisions",
+    "gate_decisions",
     "expected_counts",
     "project",
     "issue_types",

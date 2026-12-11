@@ -362,6 +362,16 @@ The machine-readable source is [`registers/decisions.json`](registers/decisions.
 | B-29 | Exposure-driven security (SEL-07) | Accepted | G02 | 0027 | EA05 |
 | B-30 | Explicit AF05 dependency of BF02 | Accepted | G02 | — | AF05, BF02 |
 
+### Gate decisions
+
+Three owner decisions clarify how existing gates are used. They add no gate, work package or requirement and are separate from the 30 B-decisions. None of them authorizes any execution. Conditions, limits and rationale are in `gate_decisions` of the same register.
+
+| ID | Decision | Status | Meaning | ADRs | Work packages |
+|---|---|---|---|---|---|
+| GATE-1 | Implementation authorization scope | Accepted | G05 applies only to work packages whose acceptance gate is G06. Governance and preparation work packages with an earlier acceptance gate can be separately authorized and executed before G05. | 0028 | RG01, RG03, RG04 |
+| GATE-2 | Staged planning automation | Accepted | RG04 provides an external planning tool that materializes the backlog of the development repository. TC04 later provides the reusable planning automation for derived repositories. | 0016, 0030 | RG04, TC04 |
+| GATE-3 | Staged technical verification | Accepted | The RG04 tool is verified in two phases within the existing gates. Phase 1 verifies it before operational use. Phase 2 verifies the actual materialization in the development repository. | 0016, 0028, 0029 | RG04, TC04 |
+
 Earlier owner decisions that remain valid:
 
 - Repository visibility: public repository, private future Project (ADR-0003)

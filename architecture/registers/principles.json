@@ -251,7 +251,7 @@
       "status": "Proposed",
       "statement": "One owner per resource",
       "applicability": "All",
-      "requirement": "`architecture/ownership.yaml` covers every managed resource",
+      "requirement": "`architecture/registers/ownership.json` covers every managed resource",
       "evidence": "Schema + conflict test",
       "consolidation": "with P-15 [V]",
       "owner_principle": null,

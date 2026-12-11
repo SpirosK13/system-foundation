@@ -104,13 +104,125 @@
         ],
         "additionalProperties": false
       }
+    },
+    "gate_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^GATE-\\d+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "Accepted",
+              "Open",
+              "Superseded"
+            ]
+          },
+          "option": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "related_decisions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^B-\\d{2}$"
+            },
+            "minItems": 1
+          },
+          "adrs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\d{4}$"
+            },
+            "minItems": 1
+          },
+          "work_packages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "gates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^G(\\d{2}|-[A-Z0-9]+|-<CAP>)$"
+            },
+            "minItems": 1
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^REQ-[A-Z]+-\\d{3}$"
+            },
+            "minItems": 1
+          },
+          "grants_execution_authorization": {
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "status",
+          "option",
+          "content",
+          "rationale",
+          "conditions",
+          "limits",
+          "related_decisions",
+          "adrs",
+          "work_packages",
+          "gates",
+          "requirements",
+          "grants_execution_authorization"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
     "schema_version",
     "status",
     "decisions",
-    "earlier_owner_decisions"
+    "earlier_owner_decisions",
+    "gate_decisions"
   ],
   "additionalProperties": false
 }

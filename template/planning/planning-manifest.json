@@ -21,6 +21,11 @@
     "B-15",
     "B-19"
   ],
+  "gate_decisions": [
+    "GATE-1",
+    "GATE-2",
+    "GATE-3"
+  ],
   "expected_counts": {
     "projects": 1,
     "epics": 6,
@@ -365,7 +370,7 @@
       "issue_type": "Epic",
       "milestone": "M02",
       "purpose": "Make the repository governable before the core is implemented",
-      "scope": "Repository structure, license and security policy, review and contribution process, planning manifest, settings baseline, and the plan, apply and verify behavior for GitHub metadata",
+      "scope": "Repository structure, license and security policy, review and contribution process, planning manifest, settings baseline, and the external planning tool for GitHub metadata",
       "non_scope": "CI workflows; changes to repository settings without separate authorization",
       "children": [
         "RG01",
@@ -631,7 +636,7 @@
         "EA04"
       ],
       "purpose": "Define contracts before implementations exist",
-      "scope": "Contract schemas, ownership register, capability manifest, dependency and profile model, selection and eligibility rules, validation matrix schema",
+      "scope": "Provider-neutral contract schemas, ownership register, capability manifest, dependency and profile model, selection and eligibility rules, validation matrix schema",
       "non_scope": "Providers and runtime code",
       "responsible_requirements": [
         "REQ-ARC-010",
@@ -790,8 +795,8 @@
         "EA06"
       ],
       "purpose": "Make review and contribution follow the acceptance policy",
-      "scope": "CONTRIBUTING; pull request template with Definition of Ready and Done, security, evidence and name agnosticism; issue templates; closure only on accepted evidence, with a check of pull request text for closing keywords and a readback of the Project workflows (B-14)",
-      "non_scope": "CI workflows that automate these checks (CR01, CR02)",
+      "scope": "CONTRIBUTING; pull request template with Definition of Ready and Done, security, evidence, name agnosticism and plain references to issues; issue templates; closure only on accepted evidence, with a check of pull request text for closing keywords and a readback of the Project workflows (B-14)",
+      "non_scope": "CI workflows (CR01, CR02)",
       "responsible_requirements": [
         "REQ-GOV-006",
         "REQ-GOV-008"
@@ -827,8 +832,8 @@
         "RG01"
       ],
       "purpose": "Make planning and repository settings reproducible from Git",
-      "scope": "Planning manifest without unapproved dates; settings baseline; plan, apply and verify behavior for GitHub metadata with its five acceptance tests; preservation of operator-owned fields",
-      "non_scope": "Planning engine, scheduler or database; materialization without separate authorization",
+      "scope": "Planning manifest without unapproved dates; settings baseline; external tool for plan, apply and verify of GitHub metadata, verified in two phases with its five acceptance tests; materialization of the approved manifest after separate authorization; preservation of operator-owned fields",
+      "non_scope": "Reusable planning automation for derived repositories (TC04); planning engine, scheduler or database",
       "responsible_requirements": [
         "REQ-GOV-001",
         "REQ-GOV-009",
@@ -854,7 +859,7 @@
         "VT-TPL-002"
       ],
       "verification_approach": "Inspection: VT-GOV-001, VT-GOV-013, VT-GOV-015; Test: VT-GOV-009, VT-GOV-014, VT-GOV-016, VT-GOV-017, VT-ARC-012, VT-TPL-002",
-      "acceptance_criteria": "Planning contract GitHub automation contract (architecture/05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of GitHub automation contract (architecture/05-contracts-and-capabilities.md#github-automation-contract) specified as acceptance tests; normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to Work package baseline (architecture/06-verification-and-acceptance.md#work-package-baseline)/Core — native \"blocked by\" relations (leaf level) (architecture/06-verification-and-acceptance.md#core--native-blocked-by-relations-leaf-level); accepted via PR before materialization; settings baseline in `template/` (required artifact; format not decided) equal to ADR-0004",
+      "acceptance_criteria": "Planning contract GitHub automation contract (architecture/05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of GitHub automation contract (architecture/05-contracts-and-capabilities.md#github-automation-contract) specified and executed (GATE-2, GATE-3); normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to Work package baseline (architecture/06-verification-and-acceptance.md#work-package-baseline)/Core — native \"blocked by\" relations (leaf level) (architecture/06-verification-and-acceptance.md#core--native-blocked-by-relations-leaf-level); accepted via PR before materialization; settings baseline in `template/` (required artifact; format not decided) equal to ADR-0004",
       "initial_priority": "P1",
       "priority_justification": "Required for G03, the gate now in preparation; subject of this manifest",
       "evidence": {
@@ -919,7 +924,7 @@
         "RG04"
       ],
       "purpose": "Reject invalid, confidential or non-generic content automatically",
-      "scope": "Lint and shell test jobs; schema, manifest and graph checks; checks for evidence separation, name agnosticism and confidential or personal data",
+      "scope": "Lint and shell test jobs; schema, manifest and graph checks; checks for evidence separation, name agnosticism, forbidden patterns and confidential or personal data",
       "non_scope": "Secret and dependency scanning tools (CR03); VM tests",
       "responsible_requirements": [
         "REQ-GOV-007",
@@ -1151,7 +1156,7 @@
         "CR02"
       ],
       "purpose": "Obtain and activate the automation runtime from verified sources only",
-      "scope": "Trust boundaries TB-0 to TB-4, pinned runtime and dependencies, integrity checks, activation, offline mode",
+      "scope": "Trust boundaries TB-0 to TB-4, pinned runtime and dependencies, integrity and clock checks that fail closed, activation, offline mode",
       "non_scope": "Managed trust store (AF07)",
       "responsible_requirements": [
         "REQ-SEC-006",
@@ -1263,7 +1268,7 @@
         "AF03"
       ],
       "purpose": "Prevent conflicting changes to hosts and shared resources",
-      "scope": "Host and shared-resource locks with lock record, blocking of unknown execution state, authorized recovery, resource ownership conflict check",
+      "scope": "Host and shared-resource locks with lock record, blocking of unknown execution state, independent check of lock and process, authorized recovery, resource ownership conflict check",
       "non_scope": "Separate lock mechanisms in consumers",
       "responsible_requirements": [
         "REQ-ARC-005",
@@ -1301,7 +1306,7 @@
         "AF03"
       ],
       "purpose": "Report state in one reliable format",
-      "scope": "Logs without personal data, status per node and in total, one health and readiness contract, separation of test and production status",
+      "scope": "Logs without personal data, atomic status per node and in total with invalidation, one health and readiness contract, separation of test and production status",
       "non_scope": "Central monitoring",
       "responsible_requirements": [
         "REQ-PRV-001",
@@ -1570,7 +1575,7 @@
         "AF08"
       ],
       "purpose": "Make readiness a verified state",
-      "scope": "Readiness, reboot detection, invalidation of outdated or unknown status",
+      "scope": "Readiness that blocks on unknown, outdated, failed, unreachable or reboot-required state; reboot detection; status invalidation",
       "non_scope": "Monitoring after bootstrap",
       "responsible_requirements": [
         "REQ-SEC-002",
@@ -1859,6 +1864,50 @@
   "materialization": {
     "declared_ready": false,
     "rule": "This manifest never declares materialization ready or authorized. Accepting or merging it resolves none of the prerequisites",
+    "verification_phases": [
+      {
+        "phase": 1,
+        "name": "Pre-execution verification",
+        "environment": [
+          "local with simulated GitHub API",
+          "isolated GitHub test environment"
+        ],
+        "purpose": "Show that the planning tool is safe enough for operational use",
+        "establishes": "Eligibility to request authorization for one exact plan",
+        "does_not_establish": [
+          "Acceptance of any requirement",
+          "Acceptance of RG04",
+          "Acceptance of G03",
+          "Authorization of apply"
+        ]
+      },
+      {
+        "phase": 2,
+        "name": "Operational verification",
+        "environment": [
+          "development repository"
+        ],
+        "purpose": "Verify the actual materialization",
+        "establishes": "Evidence for the acceptance of RG04 and G03, after independent review",
+        "does_not_establish": [
+          "Acceptance of TC04",
+          "Certification of the template"
+        ]
+      }
+    ],
+    "requires_separate_authorization": [
+      "Create the test repository",
+      "Create the test Project",
+      "Create or change issue types at account level",
+      "Create test objects",
+      "Run tests that change GitHub",
+      "Delete test objects",
+      "Delete the test Project",
+      "Delete the test repository",
+      "Apply a materialization plan",
+      "Attach evidence, close issues and set Done"
+    ],
+    "fault_injection_in_development_repository": false,
     "prerequisites": [
       {
         "subject": "Plan, apply and verify behavior, with protection against concurrent runs",
@@ -1944,7 +1993,8 @@
       "Separately authorized for exactly one plan",
       "Refuses a changed plan, a stale plan, a different manifest or identity, and a concurrent run",
       "Never deletes; stops at the first error; resumes only through a new plan",
-      "Closing issues and setting Done are separate authorized actions"
+      "Closing issues and setting Done are separate authorized actions",
+      "After an uncertain outcome, the actual state is read back first; a create is never repeated blindly"
     ],
     "verify": [
       "Compares the complete state with the manifest",

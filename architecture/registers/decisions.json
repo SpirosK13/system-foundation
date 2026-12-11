@@ -375,5 +375,133 @@
       "decision": "Repository security and governance baseline of assignment 01 (G00), including accepted residual risks",
       "reference": "ADR-0004, evidence key EVD-G00"
     }
+  ],
+  "gate_decisions": [
+    {
+      "id": "GATE-1",
+      "title": "Implementation authorization scope",
+      "status": "Accepted",
+      "option": "A",
+      "content": "G05 applies only to work packages whose acceptance gate is G06. Governance and preparation work packages with an earlier acceptance gate can be separately authorized and executed before G05.",
+      "rationale": "RG01 and RG04 are required for G03, and RG03 for G04. Both gates precede G05. If G05 also applied to these work packages, G03 could never be accepted.",
+      "conditions": [
+        "Gates, work packages, acceptance gates and dependencies stay unchanged",
+        "G05 stays mandatory for every work package accepted at G06",
+        "Every execution still needs its own explicit authorization",
+        "Technical acceptance requirements stay unchanged"
+      ],
+      "limits": [
+        "Does not authorize RG01, RG03, RG04 or any other work package"
+      ],
+      "related_decisions": [
+        "B-25"
+      ],
+      "adrs": [
+        "0028"
+      ],
+      "work_packages": [
+        "RG01",
+        "RG03",
+        "RG04"
+      ],
+      "gates": [
+        "G03",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "requirements": [
+        "REQ-GOV-011"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "GATE-2",
+      "title": "Staged planning automation",
+      "status": "Accepted",
+      "option": "A",
+      "content": "RG04 provides an external planning tool that materializes the backlog of the development repository. TC04 later provides the reusable planning automation for derived repositories.",
+      "rationale": "G03 needs a tested tool, but TC04 is accepted only after G06. Two stages remove that conflict without lowering a safety requirement.",
+      "conditions": [
+        "Both stages meet the complete GitHub automation contract; no safety requirement of RG04 moves to TC04",
+        "The RG04 tool and its operational artifacts stay outside the reusable tree; the planning manifest stays inside it",
+        "The RG04 tool is reproducible, independently reviewable, identified by version and bound to the authorized repository",
+        "TC04 may reuse RG04 components, but is accepted only on its own evidence",
+        "One planning manifest, native GitHub functions and official APIs; no object deletion, paid service, own issue tracker, scheduler or permanent planning platform"
+      ],
+      "limits": [
+        "Does not authorize building or running either tool",
+        "Does not decide the plan file format or the configuration language"
+      ],
+      "related_decisions": [
+        "B-27",
+        "B-28"
+      ],
+      "adrs": [
+        "0016",
+        "0030"
+      ],
+      "work_packages": [
+        "RG04",
+        "TC04"
+      ],
+      "gates": [
+        "G03",
+        "G-TC05"
+      ],
+      "requirements": [
+        "REQ-GOV-013",
+        "REQ-GOV-014",
+        "REQ-GOV-016",
+        "REQ-GOV-017",
+        "REQ-TPL-002"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "GATE-3",
+      "title": "Staged technical verification",
+      "status": "Accepted",
+      "option": "A",
+      "content": "The RG04 tool is verified in two phases within the existing gates. Phase 1 verifies it before operational use. Phase 2 verifies the actual materialization in the development repository.",
+      "rationale": "The tool must be proven before it changes the development repository, while part of the evidence for G03 exists only after it has done so.",
+      "conditions": [
+        "Phase 1 gives eligibility to request authorization for one exact plan; it accepts no requirement, work package or gate",
+        "Phase 1 includes tests on actual GitHub objects in an isolated environment; simulated API responses alone are not sufficient",
+        "Final acceptance of RG04 and G03 needs the evidence of phase 2",
+        "The test environment is a temporary private repository and a separate temporary private Project with synthetic data only",
+        "Test evidence is kept independently of the test environment",
+        "The RG04 test environment does not replace the certification environment of B-26"
+      ],
+      "limits": [
+        "Does not authorize creating, changing or deleting a test repository, test Project, test object or issue type",
+        "Does not authorize the materialization"
+      ],
+      "related_decisions": [
+        "B-25",
+        "B-26",
+        "B-27"
+      ],
+      "adrs": [
+        "0016",
+        "0028",
+        "0029"
+      ],
+      "work_packages": [
+        "RG04",
+        "TC04"
+      ],
+      "gates": [
+        "G03"
+      ],
+      "requirements": [
+        "REQ-GOV-013",
+        "REQ-GOV-014",
+        "REQ-GOV-015",
+        "REQ-GOV-016",
+        "REQ-GOV-017"
+      ],
+      "grants_execution_authorization": false
+    }
   ]
 }
