@@ -63,16 +63,12 @@
             ]
           },
           "statement": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string",
+            "minLength": 10
           },
           "applicability": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string",
+            "minLength": 3
           },
           "requirement": {
             "type": "string",

@@ -1103,5 +1103,261 @@
         "NOT_VALIDATED:SYS"
       ]
     }
+  ],
+  "admission_examples": [
+    {
+      "id": "AP01",
+      "description": "Approved scope: Ubuntu 24.04 LTS, amd64, single-node",
+      "target": {
+        "os": "Ubuntu 24.04 LTS",
+        "arch": "amd64",
+        "topology": "single"
+      },
+      "profile": null,
+      "expect_errors": []
+    },
+    {
+      "id": "AP02",
+      "description": "Approved scope: Ubuntu 24.04 LTS, amd64, multi-node",
+      "target": {
+        "os": "Ubuntu 24.04 LTS",
+        "arch": "amd64",
+        "topology": "multi"
+      },
+      "profile": null,
+      "expect_errors": []
+    },
+    {
+      "id": "AP03",
+      "description": "Approved scope: Ubuntu 26.04 LTS, amd64, single-node",
+      "target": {
+        "os": "Ubuntu 26.04 LTS",
+        "arch": "amd64",
+        "topology": "single"
+      },
+      "profile": null,
+      "expect_errors": []
+    },
+    {
+      "id": "AP04",
+      "description": "Approved scope: Ubuntu 26.04 LTS, amd64, multi-node",
+      "target": {
+        "os": "Ubuntu 26.04 LTS",
+        "arch": "amd64",
+        "topology": "multi"
+      },
+      "profile": null,
+      "expect_errors": []
+    },
+    {
+      "id": "AN01",
+      "description": "Unsupported operating system",
+      "target": {
+        "os": "Debian 13",
+        "arch": "amd64",
+        "topology": "single"
+      },
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:UNSUPPORTED-OS"
+      ]
+    },
+    {
+      "id": "AN02",
+      "description": "Unsupported release of a supported distribution",
+      "target": {
+        "os": "Ubuntu 22.04 LTS",
+        "arch": "amd64",
+        "topology": "single"
+      },
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:UNSUPPORTED-OS"
+      ]
+    },
+    {
+      "id": "AN03",
+      "description": "Deferred arm64, single-node",
+      "target": {
+        "os": "Ubuntu 24.04 LTS",
+        "arch": "arm64",
+        "topology": "single"
+      },
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:DEFERRED-PLATFORM"
+      ]
+    },
+    {
+      "id": "AN04",
+      "description": "Deferred arm64, multi-node",
+      "target": {
+        "os": "Ubuntu 26.04 LTS",
+        "arch": "arm64",
+        "topology": "multi"
+      },
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:DEFERRED-PLATFORM"
+      ]
+    },
+    {
+      "id": "AN05",
+      "description": "Unsupported processor architecture",
+      "target": {
+        "os": "Ubuntu 24.04 LTS",
+        "arch": "riscv64",
+        "topology": "single"
+      },
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:UNSUPPORTED-ARCH"
+      ]
+    },
+    {
+      "id": "AN06",
+      "description": "Missing operating system identity",
+      "target": {
+        "arch": "amd64",
+        "topology": "single"
+      },
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:MISSING-OS"
+      ]
+    },
+    {
+      "id": "AN07",
+      "description": "Missing architecture identity",
+      "target": {
+        "os": "Ubuntu 24.04 LTS",
+        "topology": "single"
+      },
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:MISSING-ARCH"
+      ]
+    },
+    {
+      "id": "AN08",
+      "description": "Invalid topology",
+      "target": {
+        "os": "Ubuntu 24.04 LTS",
+        "arch": "amd64",
+        "topology": "cluster"
+      },
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:INVALID-TOPOLOGY"
+      ]
+    },
+    {
+      "id": "AN09",
+      "description": "Missing topology",
+      "target": {
+        "os": "Ubuntu 24.04 LTS",
+        "arch": "amd64"
+      },
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:MISSING-TOPOLOGY"
+      ]
+    },
+    {
+      "id": "AN10",
+      "description": "Unsupported platform in a non-production profile without public exposure",
+      "target": {
+        "os": "Debian 13",
+        "arch": "amd64",
+        "topology": "single"
+      },
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": false,
+        "egress_external": false,
+        "public_exposure": false,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "expect_errors": [
+        "ADMISSION:UNSUPPORTED-OS"
+      ]
+    },
+    {
+      "id": "AN11",
+      "description": "Unsupported platform in a production profile",
+      "target": {
+        "os": "Debian 13",
+        "arch": "amd64",
+        "topology": "single"
+      },
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": false,
+        "egress_external": false,
+        "public_exposure": false,
+        "isolated": false,
+        "production": true,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "expect_errors": [
+        "ADMISSION:UNSUPPORTED-OS"
+      ]
+    },
+    {
+      "id": "AN12",
+      "description": "Deferred platform in a public non-production profile",
+      "target": {
+        "os": "Ubuntu 24.04 LTS",
+        "arch": "arm64",
+        "topology": "single"
+      },
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": false,
+        "public_exposure": true,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "expect_errors": [
+        "ADMISSION:DEFERRED-PLATFORM"
+      ]
+    },
+    {
+      "id": "AN13",
+      "description": "Incomplete identity that resembles a supported platform (no normalization)",
+      "target": {
+        "os": "Ubuntu 24.04",
+        "arch": "amd64",
+        "topology": "single"
+      },
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:UNSUPPORTED-OS"
+      ]
+    },
+    {
+      "id": "AN14",
+      "description": "Empty target identity",
+      "target": {},
+      "profile": null,
+      "expect_errors": [
+        "ADMISSION:MISSING-OS",
+        "ADMISSION:MISSING-ARCH",
+        "ADMISSION:MISSING-TOPOLOGY"
+      ]
+    }
   ]
 }

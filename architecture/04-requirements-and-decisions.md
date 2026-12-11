@@ -5,7 +5,7 @@
 | Work package | EA04 |
 | Document version | 1.0.0 |
 | Status | Architecture accepted at G01; this publication is pending G02 acceptance |
-| Purpose | Requirements register, verification identifiers, ADR register, owner decisions, support matrix and release policy |
+| Purpose | Requirements register, verification identifiers, ADR register, owner decisions, support matrix, target admission, service objectives framework and release policy |
 
 ## Requirements register
 
@@ -393,6 +393,93 @@ Upstream verification (verification date 2026-12-09):
 | Ubuntu 26.04 packages ansible-core 2.20.1 (universe) | https://packages.ubuntu.com/resolute/ansible-core |
 
 Consequences for later decisions (not decided here): an ansible-core release whose control-node range includes Python 3.12 and 3.14 can use the distribution Python on both LTS releases; ansible-core 2.22 cannot use the Python 3.12 of Ubuntu 24.04 as a control node. The final ansible-core version is decision B-17; the VM infrastructure is decision B-07. The Ubuntu 24.04 ansible-core package version could not be retrieved (the package site did not respond) and is UNVERIFIED.
+
+### Target admission
+
+Target admission decides whether a concrete target platform lies within the approved support scope (REQ-ARC-007, ADR-0008). The machine-readable rule is `target_admission` in [`template/manifest.json`](../template/manifest.json). It reads only the support matrix above: it depends neither on the system profile nor on validation records, so an unsupported platform is rejected in every profile, production or not.
+
+- A target is identified by operating system (distribution and release), architecture and topology. Values are compared exactly; nothing is normalized or guessed.
+- A target is admitted only if all three are present and the combination is **Required** in the support matrix. Every other target is rejected before mutation authorization (fail closed).
+- Where no concrete target is involved, for example when capabilities are selected for an architecture study, admission is not evaluated and capability selection is unchanged. As soon as a concrete target is required, a missing identity is a rejection.
+
+| Error | Rejected when |
+|---|---|
+| `ADMISSION:MISSING-OS` | Operating system identity absent or empty |
+| `ADMISSION:UNSUPPORTED-OS` | Operating system identity (distribution and release) not in the support matrix |
+| `ADMISSION:MISSING-ARCH` | Architecture identity absent or empty |
+| `ADMISSION:UNSUPPORTED-ARCH` | Architecture not in the support matrix for the operating system |
+| `ADMISSION:MISSING-TOPOLOGY` | Topology absent or empty |
+| `ADMISSION:INVALID-TOPOLOGY` | Topology is neither single nor multi |
+| `ADMISSION:DEFERRED-PLATFORM` | Combination is in the support matrix but Deferred |
+
+Four decisions stay separate. Admission is a precondition for the other three, and a positive result of one never implies another:
+
+| Step | Question | Established by |
+|---|---|---|
+| 1. Target admission | Is the platform within the approved support scope? | This rule |
+| 2. Technical validation | Has the exact combination been tested on actual virtual machines? | Validation matrix records; currently none |
+| 3. Eligibility | May the combination be used for production or public exposure? | SEL-05 and SEL-07 in [Contracts and capabilities](05-contracts-and-capabilities.md) |
+| 4. Mutation authorization | May this target be changed now? | Separate explicit authorization |
+
+Synthetic fixtures ([`selection-examples.json`](../tests/fixtures/selection-examples.json), `admission_examples`):
+
+| Fixture | Description | Target (OS / architecture / topology) | Profile | Expected |
+|---|---|---|---|---|
+| AP01 | Approved scope: Ubuntu 24.04 LTS, amd64, single-node | Ubuntu 24.04 LTS / amd64 / single | — | Admitted |
+| AP02 | Approved scope: Ubuntu 24.04 LTS, amd64, multi-node | Ubuntu 24.04 LTS / amd64 / multi | — | Admitted |
+| AP03 | Approved scope: Ubuntu 26.04 LTS, amd64, single-node | Ubuntu 26.04 LTS / amd64 / single | — | Admitted |
+| AP04 | Approved scope: Ubuntu 26.04 LTS, amd64, multi-node | Ubuntu 26.04 LTS / amd64 / multi | — | Admitted |
+| AN01 | Unsupported operating system | Debian 13 / amd64 / single | — | Error: ADMISSION:UNSUPPORTED-OS |
+| AN02 | Unsupported release of a supported distribution | Ubuntu 22.04 LTS / amd64 / single | — | Error: ADMISSION:UNSUPPORTED-OS |
+| AN03 | Deferred arm64, single-node | Ubuntu 24.04 LTS / arm64 / single | — | Error: ADMISSION:DEFERRED-PLATFORM |
+| AN04 | Deferred arm64, multi-node | Ubuntu 26.04 LTS / arm64 / multi | — | Error: ADMISSION:DEFERRED-PLATFORM |
+| AN05 | Unsupported processor architecture | Ubuntu 24.04 LTS / riscv64 / single | — | Error: ADMISSION:UNSUPPORTED-ARCH |
+| AN06 | Missing operating system identity | (missing) / amd64 / single | — | Error: ADMISSION:MISSING-OS |
+| AN07 | Missing architecture identity | Ubuntu 24.04 LTS / (missing) / single | — | Error: ADMISSION:MISSING-ARCH |
+| AN08 | Invalid topology | Ubuntu 24.04 LTS / amd64 / cluster | — | Error: ADMISSION:INVALID-TOPOLOGY |
+| AN09 | Missing topology | Ubuntu 24.04 LTS / amd64 / (missing) | — | Error: ADMISSION:MISSING-TOPOLOGY |
+| AN10 | Unsupported platform in a non-production profile without public exposure | Debian 13 / amd64 / single | non-production, no attributes | Error: ADMISSION:UNSUPPORTED-OS |
+| AN11 | Unsupported platform in a production profile | Debian 13 / amd64 / single | production | Error: ADMISSION:UNSUPPORTED-OS |
+| AN12 | Deferred platform in a public non-production profile | Ubuntu 24.04 LTS / arm64 / single | ingress_external+public_exposure | Error: ADMISSION:DEFERRED-PLATFORM |
+| AN13 | Incomplete identity that resembles a supported platform (no normalization) | Ubuntu 24.04 / amd64 / single | — | Error: ADMISSION:UNSUPPORTED-OS |
+| AN14 | Empty target identity | (missing) / (missing) / (missing) | — | Error: ADMISSION:MISSING-OS, ADMISSION:MISSING-ARCH, ADMISSION:MISSING-TOPOLOGY |
+
+These fixtures demonstrate the rule at design level only. Rejection on an actual host, based on facts read from that host, is a future obligation of the bootstrap implementation (BF02) and has not been implemented or tested.
+
+## Service objectives and risk acceptance framework
+
+Generic framework for service level objectives, recovery objectives and formal risk acceptance (REQ-OPS-001, P-31). It defines how objectives and accepted risks are stated, measured, evidenced and reviewed. It sets **no targets**: availability percentages, recovery targets, retention periods, criticality tiers and products are determined later, per system, from the system profile, the service requirements and the capability decisions concerned. Nothing in this section claims that monitoring, backup or recovery has been implemented or tested.
+
+| Term | Definition |
+|---|---|
+| Service level indicator (SLI) | A measurement: the quantity observed at the logical endpoint of a service, with its unit and measuring point. An indicator has a value, never a target |
+| Service level objective (SLO) | A target for exactly one indicator over a stated measurement window. An objective without a defined indicator is invalid |
+| Recovery time objective (RTO) | Maximum accepted time from the recovery starting point to the restoration condition. Starting point: the start of the disruption or, if that cannot be established, its first detection; the record states which one was used. Restoration condition: the service passes its readiness and health checks at its logical endpoint and, for stateful services, the data consistency check |
+| Recovery point objective (RPO) | Maximum accepted data-loss interval: the time between the last consistent recoverable state and the disruption, for an explicitly stated data scope. Data outside the stated scope has no recovery claim |
+| Accepted residual risk | A risk that remains after the applicable requirements have been met, or that lies outside their scope, accepted by the owner for a stated scope and period |
+
+Each objective or accepted risk is a record that covers every aspect below. A record with a missing aspect is incomplete and cannot support acceptance.
+
+| Aspect | SLO | RTO | RPO | Risk acceptance |
+|---|---|---|---|---|
+| Purpose and applicability | States the service quality users may rely on; applies to services with a logical endpoint that declare an objective | Bounds the interruption of a service; applies to every service for which recovery is claimed | Bounds the loss of data; applies to stateful services, per data scope. Stateless services state that no data scope applies | Makes a remaining risk explicit; applies to residual risks only |
+| Responsible owner | Service owner; the system owner approves the target | Service owner; the system owner approves the target | Data owner; the system owner approves the target | System owner decides; for this template the repository owner |
+| Measurement method | Indicator, unit, measuring point and calculation, defined before the target | Timed recovery exercise from starting point to restoration condition | Comparison of the recovered state with the state at the disruption, for the data scope | Likelihood and impact assessed with the rating of the risk register, including existing measures |
+| Measurement window | Stated with the objective; the target has no meaning without it | Each exercise and each actual recovery; no averaging across events | Each exercise and each actual recovery; no averaging across events | Validity period stated in the record |
+| Required target definition | Numeric target, unit and window; set per system, none set here | Duration, starting point and restoration condition; set per system, none set here | Interval and data scope; set per system, none set here | Scope, remaining likelihood and impact, rationale and conditions |
+| Evidence requirements | Measurements over a complete window, bound to the configuration measured | Result of a restore exercise on a clean node (REQ-RES-001), bound to the configuration tested | Result of the same exercise, including the data consistency check | Explicit owner decision with date, under a stable evidence key |
+| Handling of deviations | Record, find the cause, correct, or have the owner approve a changed objective; the target is never adjusted silently | The recovery claim is withdrawn until a new exercise meets the objective | The recovery claim is withdrawn until a new exercise meets the objective | Conditions no longer met: the acceptance lapses and the risk is open again |
+| Review and expiry conditions | Review date in the record; also on a change of service, indicator or criticality. Expired: no claim | Review date in the record; also after a change of the recovery path or an actual recovery. Expired: no claim | Review date in the record; also after a change of data scope or classification. Expired: no claim | Expiry date or review moment is mandatory; also on changed scope, threat or exposure. Expired: not accepted |
+| Relationship to service criticality and data classification | Criticality, declared by the system owner, determines whether an objective is required and how strict it is | Criticality determines the objective and the recovery order, including dependencies | Data classification (REQ-DAT-001) and criticality determine data scope and objective; recovered copies keep the classification of the source | Criticality, classification and public exposure weigh in the impact; they never justify omitting a mandatory control |
+| Relationship to the acceptance and risk policies | A missed or unmeasured objective is never PASS | Without an exercise the status is UNVERIFIED | Without an exercise the status is UNVERIFIED | Recorded in the [risk register](03-security-and-privacy.md#risk-register) within the [risk acceptance boundaries](../docs/governance/acceptance-policy.md#risk-acceptance-boundaries) |
+
+Rules:
+
+1. **Risk acceptance is not conformity (decision B-25).** An accepted residual risk never changes the status of a requirement. A failed mandatory requirement remains FAIL and blocks its gate, whatever risk is accepted. Mandatory security requirements cannot be bypassed through risk acceptance.
+2. Objectives are consistent along dependencies: a service cannot claim a stricter recovery objective than the dependencies it needs for recovery.
+3. An objective is a design statement until its evidence exists. Design documents, exercises on synthetic data and test environments never prove a production objective.
+4. Concrete values and records belong to the derived system. Work packages of the observability, data, recovery and lifecycle capabilities define them at their own gates (REQ-OBS-001, REQ-DAT-001, REQ-DAT-002, REQ-RES-001, REQ-LCM-001); this template stores no values.
+5. The risks accepted at G00 (R-01 to R-07) predate this framework and keep their status. Aspects that the risk register does not yet record for them, such as the review moment, are added at their next review; every new or renewed acceptance meets the framework in full.
 
 ## Template versioning and release
 

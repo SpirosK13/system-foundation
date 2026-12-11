@@ -136,13 +136,67 @@
         ],
         "additionalProperties": false
       }
+    },
+    "admission_examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^A[PN]\\d{2}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "$ref": "#/$defs/admission_target"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/profile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expect_errors": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "ADMISSION:MISSING-OS",
+                "ADMISSION:UNSUPPORTED-OS",
+                "ADMISSION:MISSING-ARCH",
+                "ADMISSION:UNSUPPORTED-ARCH",
+                "ADMISSION:MISSING-TOPOLOGY",
+                "ADMISSION:INVALID-TOPOLOGY",
+                "ADMISSION:DEFERRED-PLATFORM"
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "target",
+          "profile",
+          "expect_errors"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
     "schema_version",
     "status",
     "validation_fixtures",
-    "examples"
+    "examples",
+    "admission_examples"
   ],
   "additionalProperties": false,
   "$defs": {
@@ -293,6 +347,22 @@
         "release",
         "configuration"
       ],
+      "additionalProperties": false
+    },
+    "admission_target": {
+      "type": "object",
+      "description": "Target identity as supplied for admission. Fields may be absent: an incomplete identity is rejected by the admission rule, not by this fixture schema.",
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "arch": {
+          "type": "string"
+        },
+        "topology": {
+          "type": "string"
+        }
+      },
       "additionalProperties": false
     }
   }

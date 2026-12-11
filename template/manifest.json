@@ -511,5 +511,56 @@
       "multi_node": "Deferred"
     }
   ],
+  "target_admission": {
+    "decision": "B-06",
+    "identity_fields": [
+      "os",
+      "arch",
+      "topology"
+    ],
+    "scope_source": "supported_platforms",
+    "topologies": {
+      "single": "single_node",
+      "multi": "multi_node"
+    },
+    "admitted_status": "Required",
+    "identity_matching": "exact",
+    "evaluated_before": "mutation authorization",
+    "rejections": [
+      {
+        "error": "ADMISSION:MISSING-OS",
+        "when": "Operating system identity absent or empty"
+      },
+      {
+        "error": "ADMISSION:UNSUPPORTED-OS",
+        "when": "Operating system identity (distribution and release) not in the support matrix"
+      },
+      {
+        "error": "ADMISSION:MISSING-ARCH",
+        "when": "Architecture identity absent or empty"
+      },
+      {
+        "error": "ADMISSION:UNSUPPORTED-ARCH",
+        "when": "Architecture not in the support matrix for the operating system"
+      },
+      {
+        "error": "ADMISSION:MISSING-TOPOLOGY",
+        "when": "Topology absent or empty"
+      },
+      {
+        "error": "ADMISSION:INVALID-TOPOLOGY",
+        "when": "Topology is neither single nor multi"
+      },
+      {
+        "error": "ADMISSION:DEFERRED-PLATFORM",
+        "when": "Combination is in the support matrix but Deferred"
+      }
+    ],
+    "does_not_establish": [
+      "technical validation",
+      "eligibility for production or public exposure",
+      "mutation authorization"
+    ]
+  },
   "validation_matrix": []
 }

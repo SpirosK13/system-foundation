@@ -399,6 +399,7 @@ These conditions are part of the accepted architecture. They are resolved by the
 | AF02 | Secure initial runtime acquisition and offline installation; offline installation is distinct from read-only mode |
 | AF04, AF07 | Trusted identity provisioning (AV-01, AV-02), protected root-equivalent automation credentials and revocation |
 | AF05 | Durable unknown-execution state, process identity verification and safe locking after connection loss |
+| BF02 | Host-level enforcement of target admission before any mutating phase, based on facts read from the target (REQ-ARC-007); only the design-level rule exists now |
 | RG04 | Concurrent GitHub mutation protection, stale-plan handling, partial execution recovery and duplicate prevention |
 | EA05 | Applicable capability configuration validation and interoperability verification |
 | EA06 | Durable and integrity-verifiable acceptance evidence |

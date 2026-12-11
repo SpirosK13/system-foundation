@@ -386,6 +386,89 @@
         "additionalProperties": false
       }
     },
+    "target_admission": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "B-06"
+        },
+        "identity_fields": {
+          "const": [
+            "os",
+            "arch",
+            "topology"
+          ]
+        },
+        "scope_source": {
+          "const": "supported_platforms"
+        },
+        "topologies": {
+          "const": {
+            "single": "single_node",
+            "multi": "multi_node"
+          }
+        },
+        "admitted_status": {
+          "const": "Required"
+        },
+        "identity_matching": {
+          "const": "exact"
+        },
+        "evaluated_before": {
+          "const": "mutation authorization"
+        },
+        "rejections": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "enum": [
+                  "ADMISSION:MISSING-OS",
+                  "ADMISSION:UNSUPPORTED-OS",
+                  "ADMISSION:MISSING-ARCH",
+                  "ADMISSION:UNSUPPORTED-ARCH",
+                  "ADMISSION:MISSING-TOPOLOGY",
+                  "ADMISSION:INVALID-TOPOLOGY",
+                  "ADMISSION:DEFERRED-PLATFORM"
+                ]
+              },
+              "when": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "error",
+              "when"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "does_not_establish": {
+          "const": [
+            "technical validation",
+            "eligibility for production or public exposure",
+            "mutation authorization"
+          ]
+        }
+      },
+      "required": [
+        "decision",
+        "identity_fields",
+        "scope_source",
+        "topologies",
+        "admitted_status",
+        "identity_matching",
+        "evaluated_before",
+        "rejections",
+        "does_not_establish"
+      ],
+      "additionalProperties": false
+    },
     "validation_matrix": {
       "type": "array",
       "items": {
@@ -405,6 +488,7 @@
     "selection_rules",
     "eligibility",
     "supported_platforms",
+    "target_admission",
     "validation_matrix"
   ],
   "additionalProperties": false,
