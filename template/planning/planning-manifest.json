@@ -124,8 +124,19 @@
         }
       ],
       "default": "P2",
-      "applies_to": "Task"
-    }
+      "applies_to": "Task",
+      "initial_values": {
+        "status": "owner-approved",
+        "counts": {
+          "P0": 0,
+          "P1": 3,
+          "P2": 32,
+          "P3": 0
+        },
+        "rule": "Another initial P0, P1 or P3 needs a separate owner decision. Later changes by the operator are not overwritten. A priority authorizes nothing and overrides no dependency or gate"
+      }
+    },
+    "additional_custom_fields": []
   },
   "labels": {
     "new_planning_labels": [],
@@ -141,57 +152,97 @@
   "views": [
     {
       "name": "Backlog",
-      "layout": "table",
-      "filter": "is:issue is:open status:Backlog,Ready",
-      "sort_by": [
-        "Title"
-      ],
-      "purpose": "Open work that has not started",
-      "native_support": "filter, grouping and sorting are supported by the API"
+      "purpose": "Overview of the open work that has not started",
+      "purpose_status": "owner-approved",
+      "configuration": {
+        "status": "proposed",
+        "layout": "table",
+        "filter": "is:issue is:open status:Backlog,Ready",
+        "sort_by": [
+          "Title"
+        ]
+      },
+      "native_support": {
+        "status": "documented",
+        "note": "Not tried in an actual Project"
+      },
+      "check_in_actual_project": "Shows every open issue in Backlog or Ready and nothing else"
     },
     {
       "name": "Board",
-      "layout": "board",
-      "filter": "is:issue",
-      "group_by": "Status",
-      "sort_by": [
-        "Title"
-      ],
-      "purpose": "Progress by status",
-      "native_support": "filter, grouping and sorting are supported by the API"
+      "purpose": "Work by engineering status",
+      "purpose_status": "owner-approved",
+      "configuration": {
+        "status": "proposed",
+        "layout": "board",
+        "filter": "is:issue",
+        "group_by": "Status",
+        "sort_by": [
+          "Title"
+        ]
+      },
+      "native_support": {
+        "status": "documented",
+        "note": "Not tried in an actual Project"
+      },
+      "check_in_actual_project": "Six columns in the order of the Status field"
     },
     {
       "name": "Blocked",
-      "layout": "table",
-      "filter": "is:issue is:open is:blocked",
-      "group_by": "Milestone",
-      "sort_by": [
-        "Title"
-      ],
-      "purpose": "Open issues that wait for another issue",
-      "native_support": "filter announced for Projects; confirm the result in the actual Project"
+      "purpose": "Open work packages that are blocked by an open issue",
+      "purpose_status": "owner-approved",
+      "configuration": {
+        "status": "proposed",
+        "layout": "table",
+        "filter": "is:issue is:open is:blocked",
+        "group_by": "Milestone",
+        "sort_by": [
+          "Title"
+        ]
+      },
+      "native_support": {
+        "status": "unverified",
+        "note": "GitHub announced the filter for Projects; the documentation of Project filters does not list it"
+      },
+      "check_in_actual_project": "Equals the open issues with at least one open issue in blocked_by"
     },
     {
       "name": "Blocking",
-      "layout": "table",
-      "filter": "is:issue is:open is:blocking",
-      "group_by": "Milestone",
-      "sort_by": [
-        "Title"
-      ],
-      "purpose": "Open issues that other issues wait for",
-      "native_support": "filter announced for Projects; confirm the result in the actual Project"
+      "purpose": "Open work packages that block another open issue",
+      "purpose_status": "owner-approved",
+      "configuration": {
+        "status": "proposed",
+        "layout": "table",
+        "filter": "is:issue is:open is:blocking",
+        "group_by": "Milestone",
+        "sort_by": [
+          "Title"
+        ]
+      },
+      "native_support": {
+        "status": "unverified",
+        "note": "GitHub announced the filter for Projects; the documentation of Project filters does not list it"
+      },
+      "check_in_actual_project": "Equals the open issues that occur in blocked_by of an open issue"
     },
     {
       "name": "Sequence",
-      "layout": "table",
-      "filter": "is:issue -type:Epic",
-      "group_by": "Milestone",
-      "sort_by": [
-        "Title"
-      ],
-      "purpose": "Work packages by milestone and key; a valid prerequisite order, because no prerequisite comes later in this order",
-      "native_support": "static order; GitHub does not calculate a dependency order; confirm that milestone groups appear as M01 to M07"
+      "purpose": "Dependency-driven execution order, as far as GitHub supports it",
+      "purpose_status": "owner-approved",
+      "configuration": {
+        "status": "proposed",
+        "layout": "table",
+        "filter": "is:issue -type:Epic",
+        "group_by": "Milestone",
+        "sort_by": [
+          "Title"
+        ]
+      },
+      "native_support": {
+        "status": "unverified",
+        "note": "GitHub does not calculate a dependency order. The order of milestone and key is static; the order of milestone groups is not documented"
+      },
+      "check_in_actual_project": "35 work packages, groups M01 to M07 in order, no prerequisite after its dependent"
     }
   ],
   "workflows": {
@@ -313,8 +364,8 @@
       "title": "Repository Governance",
       "issue_type": "Epic",
       "milestone": "M02",
-      "purpose": "Make the repository governable before implementation starts",
-      "scope": "Repository structure, license and security policy, contribution process, planning manifest and settings baseline",
+      "purpose": "Make the repository governable before the core is implemented",
+      "scope": "Repository structure, license and security policy, review and contribution process, planning manifest, settings baseline, and the plan, apply and verify behavior for GitHub metadata",
       "non_scope": "CI workflows; changes to repository settings without separate authorization",
       "children": [
         "RG01",
@@ -335,7 +386,7 @@
       "issue_type": "Epic",
       "milestone": "M03",
       "purpose": "Verify every change automatically and make releases reproducible",
-      "scope": "CI foundation, quality and supply chain checks, VM test infrastructure, release design, required checks",
+      "scope": "CI foundation, quality and supply chain checks, VM test infrastructure, release design with a dry run, gates on the exact commit",
       "non_scope": "Publication of a release; capability-specific tests",
       "children": [
         "CR01",
@@ -358,7 +409,7 @@
       "issue_type": "Epic",
       "milestone": "M04",
       "purpose": "Provide the common automation base for bootstrap and deploy",
-      "scope": "Ansible layout, trusted runtime, configuration contract, privilege management, locking, status, secrets interface, recovery and idempotence",
+      "scope": "Ansible layout, trusted runtime, configuration contract, privilege management, locking, status, secrets and trust interface, recovery, idempotence and core integration tests",
       "non_scope": "Capability roles; own automation engine",
       "children": [
         "AF01",
@@ -384,7 +435,7 @@
       "title": "Bootstrap Foundation",
       "issue_type": "Epic",
       "milestone": "M05",
-      "purpose": "Bring a clean supported host to a verified ready state",
+      "purpose": "Bring a supported, provisioned host to a verified ready state",
       "scope": "Entrypoint, bootstrap phases, readiness and a synthetic example with VM evidence",
       "non_scope": "Application deployment; network, identity and hardening capabilities",
       "children": [
@@ -432,7 +483,7 @@
       "gate": "G02",
       "blocked_by": [],
       "purpose": "Fix what the template covers and how it is structured",
-      "scope": "Context, container and deployment views; layers; capability catalog",
+      "scope": "Context, container and deployment views; six layers; capability catalog with status model",
       "non_scope": "Selection or implementation of capabilities",
       "responsible_requirements": [
         "REQ-ARC-001",
@@ -466,7 +517,7 @@
         "EA01"
       ],
       "purpose": "State the design principles that every design decision is reviewed against",
-      "scope": "Principles P-01 to P-53 and portability criteria PC-01 to PC-05",
+      "scope": "Principles P-01 to P-53 with definition, applicability, requirement and evidence; portability criteria PC-01 to PC-05",
       "non_scope": "Consolidation or renumbering of principles",
       "responsible_requirements": [
         "REQ-ARC-002",
@@ -503,7 +554,7 @@
         "EA02"
       ],
       "purpose": "Identify threats and trust boundaries before design choices are made",
-      "scope": "Threat model, privacy, trust boundaries, template supply chain, risk register",
+      "scope": "Threat model per asset and trust boundary, including the template supply chain; privacy; risk register",
       "non_scope": "Implementation of security controls",
       "responsible_requirements": [
         "REQ-SEC-001"
@@ -540,7 +591,7 @@
         "EA03"
       ],
       "purpose": "Make requirements and decisions traceable",
-      "scope": "Requirements register, ADRs, owner decision register, support matrix, risk acceptance framework",
+      "scope": "Requirements register, ADRs, owner decision register, support matrix, framework for service objectives, recovery objectives and risk acceptance",
       "non_scope": "Decisions that the owner has left open",
       "responsible_requirements": [
         "REQ-GOV-010",
@@ -557,7 +608,7 @@
         "VT-GOV-009"
       ],
       "verification_approach": "Inspection: VT-GOV-010, VT-ARC-007; Review: VT-OPS-001; Test: VT-GOV-009",
-      "acceptance_criteria": "`requirements.yaml` schema-valid; each REQ with source, principle, VT-ID; ADRs with status and typed relations; ADR graph acyclic",
+      "acceptance_criteria": "`architecture/registers/requirements.json` schema-valid; each REQ with source, principle, VT-ID; ADRs with status and typed relations; ADR graph acyclic",
       "initial_priority": "P2",
       "evidence": {
         "key": "EVD-G02",
@@ -580,7 +631,7 @@
         "EA04"
       ],
       "purpose": "Define contracts before implementations exist",
-      "scope": "Contract schemas, ownership register, capability manifest, dependency and profile model",
+      "scope": "Contract schemas, ownership register, capability manifest, dependency and profile model, selection and eligibility rules, validation matrix schema",
       "non_scope": "Providers and runtime code",
       "responsible_requirements": [
         "REQ-ARC-010",
@@ -632,7 +683,7 @@
         "EA05"
       ],
       "purpose": "Define how work is verified and accepted",
-      "scope": "Test strategy, gate acceptance policy, Definition of Ready and Done, evidence model",
+      "scope": "Test strategy, gate acceptance policy, Definition of Ready and Done, evidence model with stable evidence keys",
       "non_scope": "Execution of technical tests",
       "responsible_requirements": [
         "REQ-GOV-011",
@@ -670,9 +721,9 @@
       "blocked_by": [
         "EA01"
       ],
-      "purpose": "Give the repository a clear structure and an honest entry page",
-      "scope": "Directory structure; README with pre-1.0 and uncertified status",
-      "non_scope": "Contribution process; new empty directories",
+      "purpose": "Give the repository a clear structure and an accurate entry page",
+      "scope": "Directory structure that separates source, templates and fixtures, instance configuration and evidence; README with status pre-1.0 and uncertified; check that reusable files contain no repository-specific identifiers or evidence",
+      "non_scope": "Contribution process; empty directories for later work",
       "responsible_requirements": [
         "REQ-GOV-012",
         "REQ-ARC-009"
@@ -739,8 +790,8 @@
         "EA06"
       ],
       "purpose": "Make review and contribution follow the acceptance policy",
-      "scope": "CONTRIBUTING, pull request template, issue templates, non-closing references (B-14)",
-      "non_scope": "CI enforcement of these rules",
+      "scope": "CONTRIBUTING; pull request template with Definition of Ready and Done, security, evidence and name agnosticism; issue templates; closure only on accepted evidence, with a check of pull request text for closing keywords and a readback of the Project workflows (B-14)",
+      "non_scope": "CI workflows that automate these checks (CR01, CR02)",
       "responsible_requirements": [
         "REQ-GOV-006",
         "REQ-GOV-008"
@@ -775,8 +826,8 @@
         "EA05",
         "RG01"
       ],
-      "purpose": "Make planning reproducible from Git",
-      "scope": "Planning manifest, settings baseline, specified plan, apply and verify behavior with its acceptance tests",
+      "purpose": "Make planning and repository settings reproducible from Git",
+      "scope": "Planning manifest without unapproved dates; settings baseline; plan, apply and verify behavior for GitHub metadata with its five acceptance tests; preservation of operator-owned fields",
       "non_scope": "Planning engine, scheduler or database; materialization without separate authorization",
       "responsible_requirements": [
         "REQ-GOV-001",
@@ -803,7 +854,7 @@
         "VT-TPL-002"
       ],
       "verification_approach": "Inspection: VT-GOV-001, VT-GOV-013, VT-GOV-015; Test: VT-GOV-009, VT-GOV-014, VT-GOV-016, VT-GOV-017, VT-ARC-012, VT-TPL-002",
-      "acceptance_criteria": "Planning contract GitHub automation contract (architecture/05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of GitHub automation contract (architecture/05-contracts-and-capabilities.md#github-automation-contract) specified as acceptance tests; normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to Work package baseline (architecture/06-verification-and-acceptance.md#work-package-baseline)/Core — native \"blocked by\" relations (leaf level) (architecture/06-verification-and-acceptance.md#core--native-blocked-by-relations-leaf-level); accepted via PR before materialization; `settings-baseline.yaml` equal to ADR-0004",
+      "acceptance_criteria": "Planning contract GitHub automation contract (architecture/05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of GitHub automation contract (architecture/05-contracts-and-capabilities.md#github-automation-contract) specified as acceptance tests; normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to Work package baseline (architecture/06-verification-and-acceptance.md#work-package-baseline)/Core — native \"blocked by\" relations (leaf level) (architecture/06-verification-and-acceptance.md#core--native-blocked-by-relations-leaf-level); accepted via PR before materialization; settings baseline in `template/` (required artifact; format not decided) equal to ADR-0004",
       "initial_priority": "P1",
       "priority_justification": "Required for G03, the gate now in preparation; subject of this manifest",
       "evidence": {
@@ -829,8 +880,8 @@
         "RG03"
       ],
       "purpose": "Create a CI base that is safe for a public repository",
-      "scope": "Workflow structure, minimal permissions, fork safety, SHA pins",
-      "non_scope": "Individual lint and scan jobs; deployment",
+      "scope": "Workflow structure, minimal permissions per job, safe handling of fork code, actions pinned to a full commit",
+      "non_scope": "Individual lint and scan jobs (CR02, CR03); deployment",
       "responsible_requirements": [
         "REQ-SEC-003",
         "REQ-SEC-004",
@@ -867,9 +918,9 @@
         "EA05",
         "RG04"
       ],
-      "purpose": "Reject invalid or non-generic content automatically",
-      "scope": "Lint, schema, graph, evidence separation and name-agnosticism jobs",
-      "non_scope": "Security scanning; VM tests",
+      "purpose": "Reject invalid, confidential or non-generic content automatically",
+      "scope": "Lint and shell test jobs; schema, manifest and graph checks; checks for evidence separation, name agnosticism and confidential or personal data",
+      "non_scope": "Secret and dependency scanning tools (CR03); VM tests",
       "responsible_requirements": [
         "REQ-GOV-007",
         "REQ-ARC-004",
@@ -910,7 +961,7 @@
       ],
       "purpose": "Detect secrets and vulnerable dependencies",
       "scope": "Secret scanning, dependency scanning, CodeQL where applicable, SBOM",
-      "non_scope": "Release attestation; paid scanning services",
+      "non_scope": "Release attestation (CR04); paid scanning services",
       "responsible_requirements": [
         "REQ-SUP-002",
         "REQ-SUP-004",
@@ -952,7 +1003,7 @@
         "RG02"
       ],
       "purpose": "Show that a release can be made before one is made",
-      "scope": "Versioning, changelog, checksums, attestation plan, release dry run, support and upgrade policy",
+      "scope": "Versioning and release tag policy, changelog, checksums, attestation plan, release dry run with LICENSE and SBOM; release, support and upgrade policy",
       "non_scope": "Publication of a release or tag",
       "responsible_requirements": [
         "REQ-GOV-003",
@@ -994,7 +1045,7 @@
         "CR01"
       ],
       "purpose": "Make tests on real Ubuntu virtual machines possible",
-      "scope": "At least two isolated, reproducible test machines for the supported releases",
+      "scope": "At least two isolated, reproducible test machines for the supported Ubuntu releases",
       "non_scope": "Production hosts; arm64",
       "responsible_requirements": [
         "REQ-CI-003"
@@ -1031,7 +1082,7 @@
         "CR05"
       ],
       "purpose": "Make proven checks binding",
-      "scope": "Gates on the exact commit, proposed required checks, criteria for Dependabot security updates",
+      "scope": "Gates on the exact commit, proposed required checks, reactivation of Dependabot security updates once its criteria are met",
       "non_scope": "Ruleset or settings changes without owner consent",
       "responsible_requirements": [
         "REQ-SUP-006",
@@ -1100,8 +1151,8 @@
         "CR02"
       ],
       "purpose": "Obtain and activate the automation runtime from verified sources only",
-      "scope": "Trust boundaries TB-0 to TB-4, integrity checks, activation, offline mode",
-      "non_scope": "Managed trust store (AF07); own package distribution",
+      "scope": "Trust boundaries TB-0 to TB-4, pinned runtime and dependencies, integrity checks, activation, offline mode",
+      "non_scope": "Managed trust store (AF07)",
       "responsible_requirements": [
         "REQ-SEC-006",
         "REQ-SEC-011",
@@ -1142,7 +1193,7 @@
         "EA05"
       ],
       "purpose": "Give all entrypoints one strict configuration contract",
-      "scope": "CLI contract, configuration schemas, precedence, allowlist",
+      "scope": "CLI contract, configuration schemas, documented precedence, allowlist",
       "non_scope": "Capability-specific settings",
       "responsible_requirements": [
         "REQ-SEC-009",
@@ -1176,8 +1227,8 @@
         "AF03"
       ],
       "purpose": "Run the same roles locally and remotely under controlled privileges",
-      "scope": "Profiles, host groups, automation identity, remote privilege management",
-      "non_scope": "Provisioning of identities, which is a precondition",
+      "scope": "Profiles, host groups, automation identity, remote privilege management, rejection of hosts and identities that were not provisioned",
+      "non_scope": "Provisioning of machines and identities, which is a precondition",
       "responsible_requirements": [
         "REQ-SEC-010",
         "REQ-AUT-005",
@@ -1212,7 +1263,7 @@
         "AF03"
       ],
       "purpose": "Prevent conflicting changes to hosts and shared resources",
-      "scope": "Host and shared-resource locks, lock record, recovery rules, resource ownership",
+      "scope": "Host and shared-resource locks with lock record, blocking of unknown execution state, authorized recovery, resource ownership conflict check",
       "non_scope": "Separate lock mechanisms in consumers",
       "responsible_requirements": [
         "REQ-ARC-005",
@@ -1250,7 +1301,7 @@
         "AF03"
       ],
       "purpose": "Report state in one reliable format",
-      "scope": "Logs, status per node and in total, health and readiness contract",
+      "scope": "Logs without personal data, status per node and in total, one health and readiness contract, separation of test and production status",
       "non_scope": "Central monitoring",
       "responsible_requirements": [
         "REQ-PRV-001",
@@ -1289,7 +1340,7 @@
         "AF03"
       ],
       "purpose": "Handle secrets, host identity and managed trust explicitly",
-      "scope": "Secrets interface, host key verification, managed trust store, time trust level",
+      "scope": "Secrets interface with redaction, strict host key verification, managed trust store with declared and authorized changes, time trust level",
       "non_scope": "Initial trust anchors (AF02); choice of a secrets provider",
       "responsible_requirements": [
         "REQ-SEC-007",
@@ -1332,7 +1383,7 @@
         "AF06"
       ],
       "purpose": "Offer only recovery paths that have been tested",
-      "scope": "Backup and rollback boundaries",
+      "scope": "Backup and rollback boundaries, restore test of every documented path",
       "non_scope": "Application data recovery",
       "responsible_requirements": [
         "REQ-AUT-010"
@@ -1364,7 +1415,7 @@
         "AF06"
       ],
       "purpose": "Show that a second run changes nothing",
-      "scope": "Idempotence, independent state comparison, drift detection, plan output",
+      "scope": "Idempotence, independent state comparison, validation, drift detection, explicit plan output",
       "non_scope": "Automatic drift correction",
       "responsible_requirements": [
         "REQ-AUT-008",
@@ -1401,8 +1452,8 @@
         "CR05"
       ],
       "purpose": "Prove the automation base on real systems",
-      "scope": "Contract tests and VM integration tests of the core",
-      "non_scope": "Capability tests; performance tests",
+      "scope": "Contract tests and VM integration tests of the core, with a negative test for every security control",
+      "non_scope": "Tests of capabilities outside the core",
       "responsible_requirements": [
         "REQ-TST-001"
       ],
@@ -1443,7 +1494,7 @@
         "AF07"
       ],
       "purpose": "Provide a small, reviewable starting point for bootstrap",
-      "scope": "Thin bootstrap entrypoint",
+      "scope": "Thin bootstrap entrypoint with lint and shell tests",
       "non_scope": "Configuration logic that belongs in Ansible",
       "responsible_requirements": [
         "REQ-AUT-002"
@@ -1477,8 +1528,8 @@
         "AF05"
       ],
       "purpose": "Run bootstrap in controlled, locked phases",
-      "scope": "Bootstrap profile, phases, time plausibility, target admission before mutation",
-      "non_scope": "Own locking; identity provisioning",
+      "scope": "Bootstrap profile, all bootstrap phases, time plausibility before trust use, target admission, a valid AF05 lock for every mutating phase",
+      "non_scope": "Own locking; provisioning of machines and identities",
       "responsible_requirements": [
         "REQ-BOOT-001",
         "REQ-BOOT-003"
@@ -1519,7 +1570,7 @@
         "AF08"
       ],
       "purpose": "Make readiness a verified state",
-      "scope": "Readiness, reboot detection, status invalidation",
+      "scope": "Readiness, reboot detection, invalidation of outdated or unknown status",
       "non_scope": "Monitoring after bootstrap",
       "responsible_requirements": [
         "REQ-SEC-002",
@@ -1585,7 +1636,7 @@
         "AF05"
       ],
       "purpose": "Provide a small, reviewable starting point for deploy",
-      "scope": "Thin deploy entrypoint",
+      "scope": "Thin deploy entrypoint that uses the AF05 run lock",
       "non_scope": "Deployment logic that belongs in Ansible",
       "responsible_requirements": [],
       "contributing_requirements": [
@@ -1616,7 +1667,7 @@
         "BF03"
       ],
       "purpose": "Refuse deployment onto systems that are not ready",
-      "scope": "Readiness gate for all nodes and services",
+      "scope": "Readiness gate for all relevant nodes and services",
       "non_scope": "Repair of hosts",
       "responsible_requirements": [
         "REQ-DEP-001"
@@ -1650,8 +1701,8 @@
         "AF08"
       ],
       "purpose": "Control the complete deployment lifecycle",
-      "scope": "Plan, confirmation, execution, health, recovery and relocation",
-      "non_scope": "Automatic scaling; high availability",
+      "scope": "Plan, confirmation, execution, health, recovery, and relocation through a placement-independent endpoint",
+      "non_scope": "Migration engine; high availability",
       "responsible_requirements": [
         "REQ-DEP-002"
       ],
@@ -1685,7 +1736,7 @@
       ],
       "purpose": "Demonstrate deployment and relocation from start to finish",
       "scope": "Synthetic service with relocation, recovery and VM evidence",
-      "non_scope": "Real applications or data",
+      "non_scope": "Real applications or data; high availability",
       "responsible_requirements": [],
       "contributing_requirements": [
         "REQ-AUT-005",
@@ -1721,7 +1772,7 @@
         "CR04"
       ],
       "purpose": "Decide on the core as a whole",
-      "scope": "Integrated verification of all applicable core requirements on one exact commit; G06 report",
+      "scope": "Integrated verification of all applicable core requirements on one exact commit; separate registration of residual risks; G06 report",
       "non_scope": "Capability or template certification; release",
       "responsible_requirements": [
         "REQ-TST-003"
@@ -1747,26 +1798,100 @@
     "source": "architecture/registers/principles.json, standard ES-02",
     "text": "Stable key, goal, scope/non-scope, requirement IDs, dependencies resolved or planned, acceptance criteria, test approach, risks, authorization present"
   },
-  "acceptance_mapping": [
-    {
-      "evidence_key": "EVD-G02",
-      "work_packages": [
-        "EA01",
-        "EA02",
-        "EA03",
-        "EA04",
-        "EA05",
-        "EA06"
-      ]
+  "initial_states": {
+    "status": "owner-approved, subject to the conditions",
+    "creation": {
+      "issue_state": "open",
+      "project_status": "Backlog",
+      "applies_to": "Every Epic and work package"
     },
-    {
-      "evidence_key": "EVD-RG02",
-      "work_packages": [
-        "RG02"
-      ]
-    }
-  ],
-  "acceptance_mapping_rule": "Applies only where the key resolves to accepted evidence of the repository concerned; never inherited. Such issues start in Backlog. Closing them and setting Done are separately authorized.",
+    "accepted_work": [
+      {
+        "evidence_key": "EVD-G02",
+        "work_packages": [
+          "EA01",
+          "EA02",
+          "EA03",
+          "EA04",
+          "EA05",
+          "EA06"
+        ],
+        "issue_state": "closed as completed",
+        "project_status": "Done"
+      },
+      {
+        "evidence_key": "EVD-RG02",
+        "work_packages": [
+          "RG02"
+        ],
+        "issue_state": "closed as completed",
+        "project_status": "Done"
+      }
+    ],
+    "accepted_work_conditions": [
+      "The evidence key resolves to accepted evidence of the repository concerned; acceptance is never inherited",
+      "Attaching the evidence, closing the issue and setting Done are separate steps, each explicitly authorized",
+      "The final state is verified by readback"
+    ],
+    "conditional_closure": [
+      {
+        "key": "EA",
+        "kind": "Epic",
+        "conditions": [
+          "All child work packages are accepted",
+          "The acceptance criteria of the Epic itself are independently assessed",
+          "The evidence is linked",
+          "Closure is explicitly authorized"
+        ]
+      },
+      {
+        "key": "M01",
+        "kind": "Milestone",
+        "conditions": [
+          "The exit criteria of the milestone are verified",
+          "The evidence is linked",
+          "Closure is explicitly authorized"
+        ]
+      }
+    ],
+    "remaining_work": "Stays open, initially in Backlog, until a separate owner decision"
+  },
+  "materialization": {
+    "declared_ready": false,
+    "rule": "This manifest never declares materialization ready or authorized. Accepting or merging it resolves none of the prerequisites",
+    "prerequisites": [
+      {
+        "subject": "Plan, apply and verify behavior, with protection against concurrent runs",
+        "requirements": [
+          "REQ-GOV-014",
+          "REQ-GOV-016"
+        ],
+        "work_package": "RG04"
+      },
+      {
+        "subject": "Settings baseline",
+        "requirements": [
+          "REQ-GOV-001"
+        ],
+        "work_package": "RG04"
+      },
+      {
+        "subject": "Accepted repository structure",
+        "requirements": [
+          "REQ-GOV-012",
+          "REQ-ARC-009"
+        ],
+        "work_package": "RG01"
+      },
+      {
+        "subject": "Native issue type Epic available for the repository",
+        "requirements": [
+          "REQ-GOV-009"
+        ],
+        "work_package": "RG04"
+      }
+    ]
+  },
   "reference_rules": {
     "reference": "Refs #<issue-number>",
     "closing_keywords": "prohibited",

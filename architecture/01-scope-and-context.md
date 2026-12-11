@@ -158,9 +158,9 @@ Only directories with actual content are created (P-28).
 ├── tests/
 ├── docs/governance/            # execution-contract, DoR/DoD, gate acceptance policy
 ├── template/
-│   ├── manifest.yaml           # EA05 — capability manifest, status designed
+│   ├── manifest.json           # EA05 — capability manifest, status designed
 │   ├── planning/               # RG04 — normative planning manifest, generic
-│   └── settings-baseline.yaml  # RG04
+│   └── (settings baseline)     # RG04 — required artifact; format not decided, does not exist yet
 ├── platform/                   # only when CAP-APP is selected
 └── .github/
 ```

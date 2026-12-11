@@ -284,7 +284,7 @@ Each ADR has its own file in [`adr/`](adr/). Every ADR separates its accepted sc
 | [0019](adr/0019-secrets-in-core.md) | Secrets in core | Proposed | — | 0012 | — | — | — |
 | [0020](adr/0020-contract-format.md) | Contract format | Proposed | — | 0010 | — | — | — |
 | [0021](adr/0021-threat-model-method.md) | Threat model method | Proposed | — | — | — | — | — |
-| [0022](adr/0022-project-and-issue-model.md) | Project and issue model | Proposed | — | 0003 | 0016 | — | 3 |
+| [0022](adr/0022-project-and-issue-model.md) | Project and issue model | Accepted | B-03, B-09, B-10, B-11, B-12, B-13, B-14, B-15, B-19 | 0003 | 0016 | — | 1 |
 | [0023](adr/0023-ownership-register.md) | Ownership register | Proposed | — | 0010 | — | — | — |
 | [0024](adr/0024-remote-execution-host-identity-and-privilege-management.md) | Remote execution, host identity and privilege management | Proposed | — | 0012 | 0013 | — | 1 |
 | [0025](adr/0025-documentation-and-engineering-language.md) | Documentation and engineering language | Accepted | B-21 | — | — | — | — |

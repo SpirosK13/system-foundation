@@ -289,13 +289,13 @@ General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance po
 | EA01 | C4 views; six layers; capability catalog with status `designed`; non-scope explicit |
 | EA02 | P-01–P-53 + PC-01–05 complete; consolidation proposals marked, not executed |
 | EA03 | STRIDE per asset/trust boundary incl. template supply chain, initial trust boundary and planning |
-| EA04 | `requirements.yaml` schema-valid; each REQ with source, principle, VT-ID; ADRs with status and typed relations; ADR graph acyclic |
+| EA04 | `architecture/registers/requirements.json` schema-valid; each REQ with source, principle, VT-ID; ADRs with status and typed relations; ADR graph acyclic |
 | EA05 | Contract schemas, ownership schema, `template/manifest.json` with dependency types, profile model, selection rules and validation matrix schema; all examples ([Positive and negative examples](05-contracts-and-capabilities.md#positive-and-negative-examples)) succeed with the expected outcome |
 | EA06 | Test strategy, gate acceptance policy ([Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)), DoR/DoD, evidence model with separation in accordance with [Public information handling and evidence separation](03-security-and-privacy.md#public-information-handling-and-evidence-separation) |
 | RG01 | Structure without empty directories; README with status pre-1.0, `uncertified` |
 | RG02 | `LICENSE` = unmodified Apache-2.0; `SECURITY.md` with private vulnerability reporting; both in one separate pull request (B-04); `GET /license` = apache-2.0 |
 | RG03 | PR template with DoR/DoD, security, evidence, name agnosticism; `Refs #` line |
-| RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) specified as acceptance tests; normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; `settings-baseline.yaml` equal to ADR-0004 |
+| RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) specified as acceptance tests; normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; settings baseline in `template/` (required artifact; format not decided) equal to ADR-0004 |
 | CR01 | SHA pins, minimal permissions, no `pull_request_target` with PR checkout; negative fixture fails |
 | CR02 | All lint jobs plus manifest, graph and evidence separation check; negative fixtures fail |
 | CR03 | Gitleaks detects synthetic secret fixture; SBOM; CodeQL where applicable |
@@ -346,21 +346,21 @@ The machine-readable definition is the planning manifest, [`planning-manifest.js
 | Priority | Single select | P0 Critical, P1 High, P2 Normal (default), P3 Low [B-11] |
 | *Native* | Issue type, Milestone, Parent, Sub-issues, Dependencies, Assignees, Linked PRs | Do not duplicate |
 
-There are no date or iteration fields [B-19]. Area and Work Type stay in the work package register; additional Project fields for them are not decided and not part of the initial materialization.
+There are no date or iteration fields [B-19]. There are no other custom fields: Area and Work Type exist only in the work package register (ADR-0022).
 
 Stable key in the title prefix and in the hidden marker `<!-- stable-key: EA01 -->`.
 
 ### Views
 
-| View | Layout | Filter | Grouped by | Sorted by | Purpose |
-|---|---|---|---|---|---|
-| Backlog | Table | `is:issue is:open status:Backlog,Ready` | — | Title | Open work that has not started |
-| Board | Board | `is:issue` | Status | Title | Progress by status |
-| Blocked | Table | `is:issue is:open is:blocked` | Milestone | Title | Open issues that wait for another issue |
-| Blocking | Table | `is:issue is:open is:blocking` | Milestone | Title | Open issues that other issues wait for |
-| Sequence | Table | `is:issue -type:Epic` | Milestone | Title | Work packages by milestone and key; a valid prerequisite order, because no prerequisite comes later in this order |
+| View | Approved purpose | Proposed layout | Filter | Grouped by | Sorted by | Support |
+|---|---|---|---|---|---|---|
+| Backlog | Overview of the open work that has not started | Table | `is:issue is:open status:Backlog,Ready` | — | Title | Documented |
+| Board | Work by engineering status | Board | `is:issue` | Status | Title | Documented |
+| Blocked | Open work packages that are blocked by an open issue | Table | `is:issue is:open is:blocked` | Milestone | Title | Unverified |
+| Blocking | Open work packages that block another open issue | Table | `is:issue is:open is:blocking` | Milestone | Title | Unverified |
+| Sequence | Dependency-driven execution order, as far as GitHub supports it | Table | `is:issue -type:Epic` | Milestone | Title | Unverified |
 
-Blocked and Blocking use the filters `is:blocked` and `is:blocking` [B-12]. The result is checked in the actual Project before the views are relied on. Sequence shows a static order; GitHub does not calculate a dependency order. A roadmap layout needs date or iteration fields and is not used [B-19] (REQ-GOV-015).
+The owner approved these five views and their purpose. The configuration is a proposal: it is checked in the actual Project before a view is relied on. *Documented* means that GitHub documents every part of it; *unverified* means that at least one part is not documented for Projects. If a filter does not work there, this is reported and not replaced by a label, status or other register. Sequence shows a static order; GitHub does not calculate a dependency order. A roadmap layout needs date or iteration fields and is not used [B-19] (REQ-GOV-015).
 
 ### Workflow
 
@@ -368,7 +368,7 @@ Status flow: Backlog → Ready (DoR) → In progress (work authorized) → In re
 
 Project automation [B-13]: only adding open issues and setting the initial status Backlog are enabled. Every other built-in workflow is disabled, in particular those that set Done, close or reopen issues, synchronize status or archive. This is established before items are added, because a new Project may have such workflows enabled.
 
-**Work packages accepted before materialization:** their issues are created like all others, in Backlog. If the evidence key mapped in the manifest resolves to accepted evidence of the repository concerned, they can be closed and set to Done in a separately authorized step, without repeating the work. A derived repository does not inherit this acceptance.
+**Work packages accepted before materialization:** all issues are created open and in Backlog. For EA01 to EA06 (`EVD-G02`) and RG02 (`EVD-RG02`) the approved final state is closed as completed, with status Done. It applies only where the evidence key resolves to accepted evidence of the repository concerned. Attaching the evidence, closing the issue and setting Done are separate, explicitly authorized steps. Epic EA and milestone M01 follow only after their own criteria have been assessed and their closure is authorized. All other work stays open. A derived repository does not inherit any acceptance.
 
 ### Labels
 

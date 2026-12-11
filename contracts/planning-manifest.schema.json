@@ -288,6 +288,52 @@
             },
             "applies_to": {
               "const": "Task"
+            },
+            "initial_values": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "const": "owner-approved"
+                },
+                "counts": {
+                  "type": "object",
+                  "properties": {
+                    "P0": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "P1": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "P2": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "P3": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "P0",
+                    "P1",
+                    "P2",
+                    "P3"
+                  ],
+                  "additionalProperties": false
+                },
+                "rule": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "status",
+                "counts",
+                "rule"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -295,14 +341,24 @@
             "type",
             "options",
             "default",
-            "applies_to"
+            "applies_to",
+            "initial_values"
           ],
           "additionalProperties": false
+        },
+        "additional_custom_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maxItems": 0
         }
       },
       "required": [
         "status",
-        "priority"
+        "priority",
+        "additional_custom_fields"
       ],
       "additionalProperties": false
     },
@@ -362,50 +418,94 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string",
-            "minLength": 1
-          },
-          "layout": {
             "enum": [
-              "table",
-              "board"
+              "Backlog",
+              "Board",
+              "Blocked",
+              "Blocking",
+              "Sequence"
             ]
-          },
-          "filter": {
-            "type": "string",
-            "minLength": 1
-          },
-          "group_by": {
-            "type": "string",
-            "minLength": 1
-          },
-          "sort_by": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
           },
           "purpose": {
             "type": "string",
             "minLength": 1
           },
+          "purpose_status": {
+            "const": "owner-approved"
+          },
+          "configuration": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": "proposed"
+              },
+              "layout": {
+                "enum": [
+                  "table",
+                  "board"
+                ]
+              },
+              "filter": {
+                "type": "string",
+                "minLength": 1
+              },
+              "group_by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sort_by": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "status",
+              "layout",
+              "filter",
+              "sort_by"
+            ],
+            "additionalProperties": false
+          },
           "native_support": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "documented",
+                  "unverified"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "status",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          "check_in_actual_project": {
             "type": "string",
             "minLength": 1
           }
         },
         "required": [
           "name",
-          "layout",
-          "filter",
-          "sort_by",
           "purpose",
-          "native_support"
+          "purpose_status",
+          "configuration",
+          "native_support",
+          "check_in_actual_project"
         ],
         "additionalProperties": false
       },
-      "minItems": 1
+      "minItems": 5,
+      "maxItems": 5
     },
     "workflows": {
       "type": "object",
@@ -838,35 +938,171 @@
       ],
       "additionalProperties": false
     },
-    "acceptance_mapping": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "evidence_key": {
-            "type": "string",
-            "pattern": "^EVD-(G\\d{2}|[A-Z]{2}\\d{2})$"
-          },
-          "work_packages": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^(EA|RG|CR|AF|BF|DF|FA)\\d{2}$"
+    "initial_states": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creation": {
+          "type": "object",
+          "properties": {
+            "issue_state": {
+              "const": "open"
             },
-            "minItems": 1,
-            "uniqueItems": true
+            "project_status": {
+              "const": "Backlog"
+            },
+            "applies_to": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "issue_state",
+            "project_status",
+            "applies_to"
+          ],
+          "additionalProperties": false
+        },
+        "accepted_work": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "evidence_key": {
+                "type": "string",
+                "pattern": "^EVD-(G\\d{2}|[A-Z]{2}\\d{2})$"
+              },
+              "work_packages": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(EA|RG|CR|AF|BF|DF|FA)\\d{2}$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "issue_state": {
+                "const": "closed as completed"
+              },
+              "project_status": {
+                "const": "Done"
+              }
+            },
+            "required": [
+              "evidence_key",
+              "work_packages",
+              "issue_state",
+              "project_status"
+            ],
+            "additionalProperties": false
           }
         },
-        "required": [
-          "evidence_key",
-          "work_packages"
-        ],
-        "additionalProperties": false
-      }
+        "accepted_work_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 3
+        },
+        "conditional_closure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "Epic",
+                  "Milestone"
+                ]
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 3
+              }
+            },
+            "required": [
+              "key",
+              "kind",
+              "conditions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "remaining_work": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "creation",
+        "accepted_work",
+        "accepted_work_conditions",
+        "conditional_closure",
+        "remaining_work"
+      ],
+      "additionalProperties": false
     },
-    "acceptance_mapping_rule": {
-      "type": "string",
-      "minLength": 1
+    "materialization": {
+      "type": "object",
+      "properties": {
+        "declared_ready": {
+          "const": false
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requirements": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^REQ-[A-Z]+-\\d{3}$"
+                },
+                "minItems": 1
+              },
+              "work_package": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "subject",
+              "requirements",
+              "work_package"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "declared_ready",
+        "rule",
+        "prerequisites"
+      ],
+      "additionalProperties": false
     },
     "reference_rules": {
       "type": "object",
@@ -1026,8 +1262,8 @@
     "epics",
     "work_packages",
     "definition_of_ready",
-    "acceptance_mapping",
-    "acceptance_mapping_rule",
+    "initial_states",
+    "materialization",
     "reference_rules",
     "ownership",
     "reconciliation",

@@ -23,7 +23,7 @@ Governance: [execution contract](../docs/governance/execution-contract.md) and [
 | Design principles | 53 |
 | Requirements | 113 |
 | Verification specifications | 113 |
-| ADRs | 30 (13 Accepted, 17 Proposed) |
+| ADRs | 30 (14 Accepted, 16 Proposed) |
 | Capability groups | 12 |
 | Core Epics | 6 |
 | Core work packages | 35 |

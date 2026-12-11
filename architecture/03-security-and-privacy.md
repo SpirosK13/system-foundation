@@ -87,7 +87,7 @@ On "Use this template", GitHub copies all files. A marking such as `template-sou
 
 | Kind | Where | Example |
 |---|---|---|
-| Generic policy definitions and architecture decisions | Git tree | `settings-baseline.yaml`, ADR-0004 as policy ("main ruleset with PR, linear history, no bypass") |
+| Generic policy definitions and architecture decisions | Git tree | ADR-0004 as policy ("main ruleset with PR, linear history, no bypass") |
 | Evidence keys | Git tree (the key only) | `EVD-G00` in ADR-0004 and in the requirements register |
 | Actual IDs (repository, ruleset, Project, milestone, issue IDs) | Exclusively in GitHub itself; discovered via API or stable-key marker | Ruleset IDs of this source |
 | Execution evidence (readbacks, reports, CI runs, SHAs) | Gate PR of the template source (description/comments) and, if necessary, release assets of the template source; these are not copied by GitHub Templates | G00 report of assignment 01 |
