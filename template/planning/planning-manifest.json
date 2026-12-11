@@ -1,0 +1,2014 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "description": "Desired state of the engineering planning in GitHub. It holds no observed state and no identifiers of an actual repository, Project, issue or milestone. The manifest grants no authorization.",
+  "derived_from": {
+    "work_packages_epics_milestones_dependencies": "architecture/registers/work-packages.json",
+    "requirements_and_verification": "architecture/registers/requirements.json",
+    "open_decisions": "architecture/registers/decisions.json",
+    "acceptance_criteria_and_milestone_exits": "architecture/06-verification-and-acceptance.md",
+    "risks": "architecture/03-security-and-privacy.md",
+    "rule": "The registers are authoritative. A difference between this manifest and a register makes the manifest invalid."
+  },
+  "decisions": [
+    "B-03",
+    "B-09",
+    "B-10",
+    "B-11",
+    "B-12",
+    "B-13",
+    "B-14",
+    "B-15",
+    "B-19"
+  ],
+  "gate_decisions": [
+    "GATE-1",
+    "GATE-2",
+    "GATE-3"
+  ],
+  "expected_counts": {
+    "projects": 1,
+    "epics": 6,
+    "work_packages": 35,
+    "parent_child_relations": 34,
+    "dependencies": 69,
+    "milestones": 7,
+    "issues": 41
+  },
+  "project": {
+    "key": "PROJECT",
+    "title": "Engineering Roadmap",
+    "description": "Engineering planning, work package dependencies, acceptance milestones and delivery progress.",
+    "visibility": "private",
+    "bound_to": "The repository that holds this manifest",
+    "identity": "Native Project ID from the execution context; a title alone never identifies a Project",
+    "adopt_by_title": false
+  },
+  "issue_types": [
+    {
+      "name": "Epic",
+      "use": "Groups related work packages",
+      "initial_count": 6,
+      "origin": "custom",
+      "creation": "Account-level change; separate authorization"
+    },
+    {
+      "name": "Task",
+      "use": "Individually executable work package",
+      "initial_count": 35,
+      "origin": "default"
+    },
+    {
+      "name": "Bug",
+      "use": "Demonstrated defect or regression",
+      "initial_count": 0,
+      "origin": "default"
+    },
+    {
+      "name": "Feature",
+      "use": "Functional extension",
+      "initial_count": 0,
+      "origin": "default"
+    }
+  ],
+  "fields": {
+    "status": {
+      "name": "Status",
+      "type": "single_select",
+      "options": [
+        {
+          "name": "Backlog",
+          "description": "Known work; initial value"
+        },
+        {
+          "name": "Ready",
+          "description": "Definition of Ready met"
+        },
+        {
+          "name": "In progress",
+          "description": "Work authorized and started"
+        },
+        {
+          "name": "In review",
+          "description": "Result under independent review"
+        },
+        {
+          "name": "Pending acceptance",
+          "description": "Reviewed; waiting for the owner's decision"
+        },
+        {
+          "name": "Done",
+          "description": "Evidence accepted by the owner"
+        }
+      ],
+      "initial": "Backlog"
+    },
+    "priority": {
+      "name": "Priority",
+      "type": "single_select",
+      "options": [
+        {
+          "key": "P0",
+          "name": "P0 — Critical",
+          "description": "Demonstrated critical urgency only"
+        },
+        {
+          "key": "P1",
+          "name": "P1 — High",
+          "description": "Explicit justification required"
+        },
+        {
+          "key": "P2",
+          "name": "P2 — Normal",
+          "description": "Default for ordinary engineering work"
+        },
+        {
+          "key": "P3",
+          "name": "P3 — Low",
+          "description": "May wait"
+        }
+      ],
+      "default": "P2",
+      "applies_to": "Task",
+      "initial_values": {
+        "status": "owner-approved",
+        "counts": {
+          "P0": 0,
+          "P1": 3,
+          "P2": 32,
+          "P3": 0
+        },
+        "rule": "Another initial P0, P1 or P3 needs a separate owner decision. Later changes by the operator are not overwritten. A priority authorizes nothing and overrides no dependency or gate"
+      }
+    },
+    "additional_custom_fields": []
+  },
+  "labels": {
+    "new_planning_labels": [],
+    "rule": "Type, priority and blocking are never expressed as labels"
+  },
+  "scheduling": {
+    "start_dates": false,
+    "end_dates": false,
+    "milestone_due_dates": false,
+    "iterations": false,
+    "calculated_deadlines": false
+  },
+  "views": [
+    {
+      "name": "Backlog",
+      "purpose": "Overview of the applicable engineering work",
+      "purpose_status": "owner-approved",
+      "configuration": {
+        "status": "proposed",
+        "layout": "table",
+        "filter": "is:issue",
+        "sort_by": [
+          "Title"
+        ]
+      },
+      "native_support": {
+        "status": "documented",
+        "note": "Not tried in an actual Project"
+      },
+      "check_in_actual_project": "Equals all issues in the Project, open and closed, in each of the six statuses; no pull requests"
+    },
+    {
+      "name": "Board",
+      "purpose": "Work by engineering status",
+      "purpose_status": "owner-approved",
+      "configuration": {
+        "status": "proposed",
+        "layout": "board",
+        "filter": "is:issue",
+        "group_by": "Status",
+        "sort_by": [
+          "Title"
+        ]
+      },
+      "native_support": {
+        "status": "documented",
+        "note": "Not tried in an actual Project"
+      },
+      "check_in_actual_project": "Six columns in the order of the Status field"
+    },
+    {
+      "name": "Blocked",
+      "purpose": "Open work packages that are blocked by an open issue",
+      "purpose_status": "owner-approved",
+      "configuration": {
+        "status": "proposed",
+        "layout": "table",
+        "filter": "is:issue is:open is:blocked",
+        "group_by": "Milestone",
+        "sort_by": [
+          "Title"
+        ]
+      },
+      "native_support": {
+        "status": "unverified",
+        "note": "GitHub announced the filter for Projects; the documentation of Project filters does not list it"
+      },
+      "check_in_actual_project": "Equals the open issues with at least one open issue in blocked_by"
+    },
+    {
+      "name": "Blocking",
+      "purpose": "Open work packages that block another open issue",
+      "purpose_status": "owner-approved",
+      "configuration": {
+        "status": "proposed",
+        "layout": "table",
+        "filter": "is:issue is:open is:blocking",
+        "group_by": "Milestone",
+        "sort_by": [
+          "Title"
+        ]
+      },
+      "native_support": {
+        "status": "unverified",
+        "note": "GitHub announced the filter for Projects; the documentation of Project filters does not list it"
+      },
+      "check_in_actual_project": "Equals the open issues that occur in blocked_by of an open issue"
+    },
+    {
+      "name": "Sequence",
+      "purpose": "Dependency-driven execution order, as far as GitHub supports it",
+      "purpose_status": "owner-approved",
+      "configuration": {
+        "status": "proposed",
+        "layout": "table",
+        "filter": "is:issue -type:Epic",
+        "group_by": "Milestone",
+        "sort_by": [
+          "Title"
+        ]
+      },
+      "native_support": {
+        "status": "unverified",
+        "note": "GitHub does not calculate a dependency order. The order of milestone and key is static; the order of milestone groups is not documented"
+      },
+      "check_in_actual_project": "35 work packages, groups M01 to M07 in order, no prerequisite after its dependent"
+    }
+  ],
+  "workflows": {
+    "default_rule": "Every built-in workflow that is not listed as enabled is disabled, including workflows that GitHub adds later",
+    "enabled": [
+      {
+        "name": "Auto-add to project",
+        "purpose": "Add open issues of the bound repository",
+        "filter": "is:issue is:open"
+      },
+      {
+        "name": "Item added to project",
+        "purpose": "Set the initial status",
+        "sets_status": "Backlog"
+      }
+    ],
+    "disabled": [
+      {
+        "name": "Item closed",
+        "reason": "Would set Done without acceptance"
+      },
+      {
+        "name": "Pull request merged",
+        "reason": "Would set Done without acceptance"
+      },
+      {
+        "name": "Item reopened",
+        "reason": "Would change engineering progress"
+      },
+      {
+        "name": "Pull request linked to issue",
+        "reason": "Would change engineering progress"
+      },
+      {
+        "name": "Auto-close issue",
+        "reason": "Would close an issue through a status change"
+      },
+      {
+        "name": "Auto-archive items",
+        "reason": "Archiving is not automated"
+      },
+      {
+        "name": "Sync with issue status",
+        "reason": "Native issue statuses change automatically and can close or reopen issues"
+      }
+    ],
+    "safe_order": "Disable and verify the unwanted workflows before the first item is added to the Project"
+  },
+  "milestones": [
+    {
+      "key": "M01",
+      "title": "Architecture",
+      "github_title": "M01 — Architecture",
+      "exit": "G02"
+    },
+    {
+      "key": "M02",
+      "title": "Governance",
+      "github_title": "M02 — Governance",
+      "exit": "G04 (G03 intermediate)"
+    },
+    {
+      "key": "M03",
+      "title": "Pipeline",
+      "github_title": "M03 — Pipeline",
+      "exit": "Milestone review"
+    },
+    {
+      "key": "M04",
+      "title": "Automation",
+      "github_title": "M04 — Automation",
+      "exit": "Milestone review"
+    },
+    {
+      "key": "M05",
+      "title": "Bootstrap",
+      "github_title": "M05 — Bootstrap",
+      "exit": "Milestone review"
+    },
+    {
+      "key": "M06",
+      "title": "Deploy",
+      "github_title": "M06 — Deploy",
+      "exit": "Milestone review"
+    },
+    {
+      "key": "M07",
+      "title": "Core acceptance",
+      "github_title": "M07 — Core acceptance",
+      "exit": "G06"
+    }
+  ],
+  "epics": [
+    {
+      "key": "EA",
+      "title": "Engineering Architecture",
+      "issue_type": "Epic",
+      "milestone": "M01",
+      "purpose": "Give every later work package one reviewed architecture to build on",
+      "scope": "Context, principles, threat model, requirements, ADRs, contracts and the verification and acceptance strategy",
+      "non_scope": "Implementation of any capability; technical validation",
+      "children": [
+        "EA01",
+        "EA02",
+        "EA03",
+        "EA04",
+        "EA05",
+        "EA06"
+      ],
+      "acceptance_criteria": [
+        "Every child work package is accepted with its required evidence: EA01, EA02, EA03, EA04, EA05, EA06",
+        "The exit of milestone M01 is accepted by the owner: G02"
+      ],
+      "required_evidence": "Accepted evidence of every child work package and the owner's decision on the milestone exit",
+      "closure_condition": "Explicit owner acceptance and authorized closure; never on child state alone"
+    },
+    {
+      "key": "RG",
+      "title": "Repository Governance",
+      "issue_type": "Epic",
+      "milestone": "M02",
+      "purpose": "Make the repository governable before the core is implemented",
+      "scope": "Repository structure, license and security policy, review and contribution process, planning manifest, settings baseline, and the external planning tool for GitHub metadata",
+      "non_scope": "CI workflows; changes to repository settings without separate authorization",
+      "children": [
+        "RG01",
+        "RG02",
+        "RG03",
+        "RG04"
+      ],
+      "acceptance_criteria": [
+        "Every child work package is accepted with its required evidence: RG01, RG02, RG03, RG04",
+        "The exit of milestone M02 is accepted by the owner: G04 (G03 intermediate)"
+      ],
+      "required_evidence": "Accepted evidence of every child work package and the owner's decision on the milestone exit",
+      "closure_condition": "Explicit owner acceptance and authorized closure; never on child state alone"
+    },
+    {
+      "key": "CR",
+      "title": "CI & Release",
+      "issue_type": "Epic",
+      "milestone": "M03",
+      "purpose": "Verify every change automatically and make releases reproducible",
+      "scope": "CI foundation, quality and supply chain checks, VM test infrastructure, release design with a dry run, gates on the exact commit",
+      "non_scope": "Publication of a release; capability-specific tests",
+      "children": [
+        "CR01",
+        "CR02",
+        "CR03",
+        "CR04",
+        "CR05",
+        "CR06"
+      ],
+      "acceptance_criteria": [
+        "Every child work package is accepted with its required evidence: CR01, CR02, CR03, CR04, CR05, CR06",
+        "The exit of milestone M03 is accepted by the owner: Milestone review"
+      ],
+      "required_evidence": "Accepted evidence of every child work package and the owner's decision on the milestone exit",
+      "closure_condition": "Explicit owner acceptance and authorized closure; never on child state alone"
+    },
+    {
+      "key": "AF",
+      "title": "Automation Foundation",
+      "issue_type": "Epic",
+      "milestone": "M04",
+      "purpose": "Provide the common automation base for bootstrap and deploy",
+      "scope": "Ansible layout, trusted runtime, configuration contract, privilege management, locking, status, secrets and trust interface, recovery, idempotence and core integration tests",
+      "non_scope": "Capability roles; own automation engine",
+      "children": [
+        "AF01",
+        "AF02",
+        "AF03",
+        "AF04",
+        "AF05",
+        "AF06",
+        "AF07",
+        "AF08",
+        "AF09",
+        "AF10"
+      ],
+      "acceptance_criteria": [
+        "Every child work package is accepted with its required evidence: AF01, AF02, AF03, AF04, AF05, AF06, AF07, AF08, AF09, AF10",
+        "The exit of milestone M04 is accepted by the owner: Milestone review"
+      ],
+      "required_evidence": "Accepted evidence of every child work package and the owner's decision on the milestone exit",
+      "closure_condition": "Explicit owner acceptance and authorized closure; never on child state alone"
+    },
+    {
+      "key": "BF",
+      "title": "Bootstrap Foundation",
+      "issue_type": "Epic",
+      "milestone": "M05",
+      "purpose": "Bring a supported, provisioned host to a verified ready state",
+      "scope": "Entrypoint, bootstrap phases, readiness and a synthetic example with VM evidence",
+      "non_scope": "Application deployment; network, identity and hardening capabilities",
+      "children": [
+        "BF01",
+        "BF02",
+        "BF03",
+        "BF04"
+      ],
+      "acceptance_criteria": [
+        "Every child work package is accepted with its required evidence: BF01, BF02, BF03, BF04",
+        "The exit of milestone M05 is accepted by the owner: Milestone review"
+      ],
+      "required_evidence": "Accepted evidence of every child work package and the owner's decision on the milestone exit",
+      "closure_condition": "Explicit owner acceptance and authorized closure; never on child state alone"
+    },
+    {
+      "key": "DF",
+      "title": "Deploy Foundation",
+      "issue_type": "Epic",
+      "milestone": "M06",
+      "purpose": "Deploy a service only onto hosts that are demonstrably ready",
+      "scope": "Entrypoint, readiness gate, deployment lifecycle and a synthetic example with relocation",
+      "non_scope": "Real applications; high availability",
+      "children": [
+        "DF01",
+        "DF02",
+        "DF03",
+        "DF04"
+      ],
+      "acceptance_criteria": [
+        "Every child work package is accepted with its required evidence: DF01, DF02, DF03, DF04",
+        "The exit of milestone M06 is accepted by the owner: Milestone review"
+      ],
+      "required_evidence": "Accepted evidence of every child work package and the owner's decision on the milestone exit",
+      "closure_condition": "Explicit owner acceptance and authorized closure; never on child state alone"
+    }
+  ],
+  "work_packages": [
+    {
+      "key": "EA01",
+      "title": "Scope, context, capability catalogue and C4 views",
+      "issue_type": "Task",
+      "parent": "EA",
+      "milestone": "M01",
+      "gate": "G02",
+      "blocked_by": [],
+      "purpose": "Fix what the template covers and how it is structured",
+      "scope": "Context, container and deployment views; six layers; capability catalog with status model",
+      "non_scope": "Selection or implementation of capabilities",
+      "responsible_requirements": [
+        "REQ-ARC-001",
+        "REQ-ARC-003"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-ARC-001",
+        "VT-ARC-003"
+      ],
+      "verification_approach": "Review: VT-ARC-001; Test: VT-ARC-003",
+      "acceptance_criteria": "C4 views; six layers; capability catalog with status `designed`; non-scope explicit",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-G02",
+        "state": "existing"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-12"
+      ]
+    },
+    {
+      "key": "EA02",
+      "title": "Principles register (P-01–P-53, PC-01–05)",
+      "issue_type": "Task",
+      "parent": "EA",
+      "milestone": "M01",
+      "gate": "G02",
+      "blocked_by": [
+        "EA01"
+      ],
+      "purpose": "State the design principles that every design decision is reviewed against",
+      "scope": "Principles P-01 to P-53 with definition, applicability, requirement and evidence; portability criteria PC-01 to PC-05",
+      "non_scope": "Consolidation or renumbering of principles",
+      "responsible_requirements": [
+        "REQ-ARC-002",
+        "REQ-ARC-006"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-ARC-002",
+        "VT-ARC-006"
+      ],
+      "verification_approach": "Review: VT-ARC-002, VT-ARC-006",
+      "acceptance_criteria": "P-01–P-53 + PC-01–05 complete; consolidation proposals marked, not executed",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-G02",
+        "state": "existing"
+      },
+      "open_decisions": [
+        "B-05"
+      ],
+      "risks": [
+        "R-12"
+      ]
+    },
+    {
+      "key": "EA03",
+      "title": "Security and privacy architecture, threat model incl. template supply chain",
+      "issue_type": "Task",
+      "parent": "EA",
+      "milestone": "M01",
+      "gate": "G02",
+      "blocked_by": [
+        "EA01",
+        "EA02"
+      ],
+      "purpose": "Identify threats and trust boundaries before design choices are made",
+      "scope": "Threat model per asset and trust boundary, including the template supply chain; privacy; risk register",
+      "non_scope": "Implementation of security controls",
+      "responsible_requirements": [
+        "REQ-SEC-001"
+      ],
+      "contributing_requirements": [
+        "REQ-PRV-001"
+      ],
+      "verification_ids": [
+        "VT-SEC-001",
+        "VT-PRV-001"
+      ],
+      "verification_approach": "Review: VT-SEC-001; Test: VT-PRV-001",
+      "acceptance_criteria": "STRIDE per asset/trust boundary incl. template supply chain, initial trust boundary and planning",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-G02",
+        "state": "existing"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-11",
+        "R-25"
+      ]
+    },
+    {
+      "key": "EA04",
+      "title": "Requirements register and ADRs",
+      "issue_type": "Task",
+      "parent": "EA",
+      "milestone": "M01",
+      "gate": "G02",
+      "blocked_by": [
+        "EA02",
+        "EA03"
+      ],
+      "purpose": "Make requirements and decisions traceable",
+      "scope": "Requirements register, ADRs, owner decision register, support matrix, framework for service objectives, recovery objectives and risk acceptance",
+      "non_scope": "Decisions that the owner has left open",
+      "responsible_requirements": [
+        "REQ-GOV-010",
+        "REQ-ARC-007",
+        "REQ-OPS-001"
+      ],
+      "contributing_requirements": [
+        "REQ-GOV-009"
+      ],
+      "verification_ids": [
+        "VT-GOV-010",
+        "VT-ARC-007",
+        "VT-OPS-001",
+        "VT-GOV-009"
+      ],
+      "verification_approach": "Inspection: VT-GOV-010, VT-ARC-007; Review: VT-OPS-001; Test: VT-GOV-009",
+      "acceptance_criteria": "`architecture/registers/requirements.json` schema-valid; each REQ with source, principle, VT-ID; ADRs with status and typed relations; ADR graph acyclic",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-G02",
+        "state": "existing"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-14",
+        "R-25"
+      ]
+    },
+    {
+      "key": "EA05",
+      "title": "Contracts, schemas, ownership register, early capability manifest, dependency model",
+      "issue_type": "Task",
+      "parent": "EA",
+      "milestone": "M01",
+      "gate": "G02",
+      "blocked_by": [
+        "EA04"
+      ],
+      "purpose": "Define contracts before implementations exist",
+      "scope": "Provider-neutral contract schemas, ownership register, capability manifest, dependency and profile model, selection and eligibility rules, validation matrix schema",
+      "non_scope": "Providers and runtime code",
+      "responsible_requirements": [
+        "REQ-ARC-010",
+        "REQ-ARC-011",
+        "REQ-ARC-013",
+        "REQ-ARC-014",
+        "REQ-CTR-001",
+        "REQ-CTR-002"
+      ],
+      "contributing_requirements": [
+        "REQ-ARC-003",
+        "REQ-ARC-004",
+        "REQ-ARC-005",
+        "REQ-ARC-012"
+      ],
+      "verification_ids": [
+        "VT-ARC-010",
+        "VT-ARC-011",
+        "VT-ARC-013",
+        "VT-ARC-014",
+        "VT-CTR-001",
+        "VT-CTR-002",
+        "VT-ARC-003",
+        "VT-ARC-004",
+        "VT-ARC-005",
+        "VT-ARC-012"
+      ],
+      "verification_approach": "Review: VT-CTR-002; Test: VT-ARC-010, VT-ARC-011, VT-ARC-013, VT-ARC-014, VT-CTR-001, VT-ARC-003, VT-ARC-004, VT-ARC-005, VT-ARC-012",
+      "acceptance_criteria": "Contract schemas, ownership schema, `template/manifest.json` with dependency types, profile model, selection rules and validation matrix schema; all examples (Positive and negative examples (architecture/05-contracts-and-capabilities.md#positive-and-negative-examples)) succeed with the expected outcome",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-G02",
+        "state": "existing"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-28"
+      ]
+    },
+    {
+      "key": "EA06",
+      "title": "Test and acceptance strategy, gate acceptance policy, DoR/DoD, evidence model",
+      "issue_type": "Task",
+      "parent": "EA",
+      "milestone": "M01",
+      "gate": "G02",
+      "blocked_by": [
+        "EA04",
+        "EA05"
+      ],
+      "purpose": "Define how work is verified and accepted",
+      "scope": "Test strategy, gate acceptance policy, Definition of Ready and Done, evidence model with stable evidence keys",
+      "non_scope": "Execution of technical tests",
+      "responsible_requirements": [
+        "REQ-GOV-011",
+        "REQ-GOV-018"
+      ],
+      "contributing_requirements": [
+        "REQ-GOV-012",
+        "REQ-TST-001"
+      ],
+      "verification_ids": [
+        "VT-GOV-011",
+        "VT-GOV-018",
+        "VT-GOV-012",
+        "VT-TST-001"
+      ],
+      "verification_approach": "Inspection: VT-GOV-011, VT-GOV-018; Test: VT-GOV-012, VT-TST-001",
+      "acceptance_criteria": "Test strategy, gate acceptance policy (Gate acceptance policy (docs/governance/acceptance-policy.md#gate-acceptance-policy)), DoR/DoD, evidence model with separation in accordance with Public information handling and evidence separation (architecture/03-security-and-privacy.md#public-information-handling-and-evidence-separation)",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-G02",
+        "state": "existing"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-25"
+      ]
+    },
+    {
+      "key": "RG01",
+      "title": "Repository structure and README",
+      "issue_type": "Task",
+      "parent": "RG",
+      "milestone": "M02",
+      "gate": "G03",
+      "blocked_by": [
+        "EA01"
+      ],
+      "purpose": "Give the repository a clear structure and an accurate entry page",
+      "scope": "Directory structure that separates source, templates and fixtures, instance configuration and evidence; README with status pre-1.0 and uncertified; check that reusable files contain no repository-specific identifiers or evidence",
+      "non_scope": "Contribution process; empty directories for later work",
+      "responsible_requirements": [
+        "REQ-GOV-012",
+        "REQ-ARC-009"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-GOV-012",
+        "VT-ARC-009"
+      ],
+      "verification_approach": "Review: VT-ARC-009; Test: VT-GOV-012",
+      "acceptance_criteria": "Structure without empty directories; README with status pre-1.0, `uncertified`",
+      "initial_priority": "P1",
+      "priority_justification": "Required for G03, the gate now in preparation, and not yet accepted",
+      "evidence": {
+        "key": "EVD-RG01",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-21"
+      ]
+    },
+    {
+      "key": "RG02",
+      "title": "LICENSE (Apache-2.0) and SECURITY.md",
+      "issue_type": "Task",
+      "parent": "RG",
+      "milestone": "M02",
+      "gate": "G04",
+      "blocked_by": [],
+      "purpose": "Settle license and vulnerability disclosure",
+      "scope": "LICENSE and SECURITY.md",
+      "non_scope": "Contribution process; release policy",
+      "responsible_requirements": [
+        "REQ-GOV-004",
+        "REQ-GOV-005"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-GOV-004",
+        "VT-GOV-005"
+      ],
+      "verification_approach": "Inspection: VT-GOV-004, VT-GOV-005",
+      "acceptance_criteria": "`LICENSE` = unmodified Apache-2.0; `SECURITY.md` with private vulnerability reporting; both in one separate pull request (B-04); `GET /license` = apache-2.0",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-RG02",
+        "state": "existing"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-08"
+      ]
+    },
+    {
+      "key": "RG03",
+      "title": "Review and contribution process: CONTRIBUTING, PR/issue templates, DoR/DoD",
+      "issue_type": "Task",
+      "parent": "RG",
+      "milestone": "M02",
+      "gate": "G04",
+      "blocked_by": [
+        "RG01",
+        "EA06"
+      ],
+      "purpose": "Make review and contribution follow the acceptance policy",
+      "scope": "CONTRIBUTING; pull request template with Definition of Ready and Done, security, evidence, name agnosticism and plain references to issues; issue templates; closure only on accepted evidence, with a check of pull request text for closing keywords and a readback of the Project workflows (B-14)",
+      "non_scope": "CI workflows (CR01, CR02)",
+      "responsible_requirements": [
+        "REQ-GOV-006",
+        "REQ-GOV-008"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-GOV-006",
+        "VT-GOV-008"
+      ],
+      "verification_approach": "Inspection: VT-GOV-006; Test: VT-GOV-008",
+      "acceptance_criteria": "PR template with DoR/DoD, security, evidence, name agnosticism; `Refs #` line",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-RG03",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-08",
+        "R-13"
+      ]
+    },
+    {
+      "key": "RG04",
+      "title": "Normative planning manifest and settings baseline in template/",
+      "issue_type": "Task",
+      "parent": "RG",
+      "milestone": "M02",
+      "gate": "G03",
+      "blocked_by": [
+        "EA04",
+        "EA05",
+        "RG01"
+      ],
+      "purpose": "Make planning and repository settings reproducible from Git",
+      "scope": "Planning manifest without unapproved dates; settings baseline; external tool for plan, apply and verify of GitHub metadata, verified in two phases with its five acceptance tests; materialization of the approved manifest after separate authorization; preservation of operator-owned fields",
+      "non_scope": "Reusable planning automation for derived repositories (TC04); planning engine, scheduler or database",
+      "responsible_requirements": [
+        "REQ-GOV-001",
+        "REQ-GOV-009",
+        "REQ-GOV-013",
+        "REQ-GOV-014",
+        "REQ-GOV-015",
+        "REQ-GOV-016",
+        "REQ-GOV-017",
+        "REQ-ARC-012"
+      ],
+      "contributing_requirements": [
+        "REQ-TPL-002"
+      ],
+      "verification_ids": [
+        "VT-GOV-001",
+        "VT-GOV-009",
+        "VT-GOV-013",
+        "VT-GOV-014",
+        "VT-GOV-015",
+        "VT-GOV-016",
+        "VT-GOV-017",
+        "VT-ARC-012",
+        "VT-TPL-002"
+      ],
+      "verification_approach": "Inspection: VT-GOV-001, VT-GOV-013, VT-GOV-015; Test: VT-GOV-009, VT-GOV-014, VT-GOV-016, VT-GOV-017, VT-ARC-012, VT-TPL-002",
+      "acceptance_criteria": "Planning contract GitHub automation contract (architecture/05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of GitHub automation contract (architecture/05-contracts-and-capabilities.md#github-automation-contract) specified and executed (GATE-2, GATE-3); normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to Work package baseline (architecture/06-verification-and-acceptance.md#work-package-baseline)/Core — native \"blocked by\" relations (leaf level) (architecture/06-verification-and-acceptance.md#core--native-blocked-by-relations-leaf-level); accepted via PR before materialization; settings baseline in `template/` (required artifact; format not decided) equal to ADR-0004",
+      "initial_priority": "P1",
+      "priority_justification": "Required for G03, the gate now in preparation; subject of this manifest",
+      "evidence": {
+        "key": "EVD-RG04",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-15",
+        "R-19",
+        "R-20"
+      ]
+    },
+    {
+      "key": "CR01",
+      "title": "CI foundation: workflow structure, permissions, fork safety",
+      "issue_type": "Task",
+      "parent": "CR",
+      "milestone": "M03",
+      "gate": "G06",
+      "blocked_by": [
+        "RG01",
+        "RG03"
+      ],
+      "purpose": "Create a CI base that is safe for a public repository",
+      "scope": "Workflow structure, minimal permissions per job, safe handling of fork code, actions pinned to a full commit",
+      "non_scope": "Individual lint and scan jobs (CR02, CR03); deployment",
+      "responsible_requirements": [
+        "REQ-SEC-003",
+        "REQ-SEC-004",
+        "REQ-SEC-005"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-SEC-003",
+        "VT-SEC-004",
+        "VT-SEC-005"
+      ],
+      "verification_approach": "Test: VT-SEC-003, VT-SEC-004, VT-SEC-005",
+      "acceptance_criteria": "SHA pins, minimal permissions, no `pull_request_target` with PR checkout; negative fixture fails",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-CR01",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-04",
+        "R-10"
+      ]
+    },
+    {
+      "key": "CR02",
+      "title": "Lint, schema, graph and name-agnosticism jobs",
+      "issue_type": "Task",
+      "parent": "CR",
+      "milestone": "M03",
+      "gate": "G06",
+      "blocked_by": [
+        "CR01",
+        "EA05",
+        "RG04"
+      ],
+      "purpose": "Reject invalid, confidential or non-generic content automatically",
+      "scope": "Lint and shell test jobs; schema, manifest and graph checks; checks for evidence separation, name agnosticism, forbidden patterns and confidential or personal data",
+      "non_scope": "Secret and dependency scanning tools (CR03); VM tests",
+      "responsible_requirements": [
+        "REQ-GOV-007",
+        "REQ-ARC-004",
+        "REQ-ARC-008",
+        "REQ-CI-001"
+      ],
+      "contributing_requirements": [
+        "REQ-SEC-006"
+      ],
+      "verification_ids": [
+        "VT-GOV-007",
+        "VT-ARC-004",
+        "VT-ARC-008",
+        "VT-CI-001",
+        "VT-SEC-006"
+      ],
+      "verification_approach": "Test: VT-GOV-007, VT-ARC-004, VT-ARC-008, VT-CI-001, VT-SEC-006",
+      "acceptance_criteria": "All lint jobs plus manifest, graph and evidence separation check; negative fixtures fail",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-CR02",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-08"
+      ]
+    },
+    {
+      "key": "CR03",
+      "title": "Supply chain: Gitleaks, dependency scanning, CodeQL where applicable, SBOM",
+      "issue_type": "Task",
+      "parent": "CR",
+      "milestone": "M03",
+      "gate": "G06",
+      "blocked_by": [
+        "CR01"
+      ],
+      "purpose": "Detect secrets and vulnerable dependencies",
+      "scope": "Secret scanning, dependency scanning, CodeQL where applicable, SBOM",
+      "non_scope": "Release attestation (CR04); paid scanning services",
+      "responsible_requirements": [
+        "REQ-SUP-002",
+        "REQ-SUP-004",
+        "REQ-SUP-005"
+      ],
+      "contributing_requirements": [
+        "REQ-GOV-007"
+      ],
+      "verification_ids": [
+        "VT-SUP-002",
+        "VT-SUP-004",
+        "VT-SUP-005",
+        "VT-GOV-007"
+      ],
+      "verification_approach": "Inspection: VT-SUP-002; Test: VT-SUP-004, VT-SUP-005, VT-GOV-007",
+      "acceptance_criteria": "Gitleaks detects synthetic secret fixture; SBOM; CodeQL where applicable",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-CR03",
+        "state": "planned"
+      },
+      "open_decisions": [
+        "B-18"
+      ],
+      "risks": [
+        "R-10",
+        "R-17"
+      ]
+    },
+    {
+      "key": "CR04",
+      "title": "Release design and dry run (SemVer, changelog, license, attestation)",
+      "issue_type": "Task",
+      "parent": "CR",
+      "milestone": "M03",
+      "gate": "G06",
+      "blocked_by": [
+        "CR03",
+        "RG02"
+      ],
+      "purpose": "Show that a release can be made before one is made",
+      "scope": "Versioning and release tag policy, changelog, checksums, attestation plan, release dry run with LICENSE and SBOM; release, support and upgrade policy",
+      "non_scope": "Publication of a release or tag",
+      "responsible_requirements": [
+        "REQ-GOV-003",
+        "REQ-SUP-003",
+        "REQ-REL-001",
+        "REQ-REL-003"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-GOV-003",
+        "VT-SUP-003",
+        "VT-REL-001",
+        "VT-REL-003"
+      ],
+      "verification_approach": "Inspection: VT-GOV-003, VT-SUP-003, VT-REL-003; Test: VT-REL-001",
+      "acceptance_criteria": "Release dry run with changelog, LICENSE presence, SBOM, checksums, attestation plan; no publication; release/support/upgrade policy (Template versioning and release (architecture/04-requirements-and-decisions.md#template-versioning-and-release)) published",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-CR04",
+        "state": "planned"
+      },
+      "open_decisions": [
+        "B-18",
+        "B-23"
+      ],
+      "risks": [
+        "R-01",
+        "R-10"
+      ]
+    },
+    {
+      "key": "CR05",
+      "title": "VM test infrastructure",
+      "issue_type": "Task",
+      "parent": "CR",
+      "milestone": "M03",
+      "gate": "G06",
+      "blocked_by": [
+        "CR01"
+      ],
+      "purpose": "Make tests on real Ubuntu virtual machines possible",
+      "scope": "At least two isolated, reproducible test machines for the supported Ubuntu releases",
+      "non_scope": "Production hosts; arm64",
+      "responsible_requirements": [
+        "REQ-CI-003"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-CI-003"
+      ],
+      "verification_approach": "Demonstration: VT-CI-003",
+      "acceptance_criteria": "≥2 isolated Ubuntu VMs reproducible; otherwise BLOCKED",
+      "initial_priority": "P1",
+      "priority_justification": "Risk R-09 (impact high) names early work on CR05 as its measure: without VM capacity, OS behavior cannot be verified at all",
+      "evidence": {
+        "key": "EVD-CR05",
+        "state": "planned"
+      },
+      "open_decisions": [
+        "B-07"
+      ],
+      "risks": [
+        "R-09"
+      ]
+    },
+    {
+      "key": "CR06",
+      "title": "Gates on exact SHA, proposed required checks, re-enabling Dependabot security updates",
+      "issue_type": "Task",
+      "parent": "CR",
+      "milestone": "M03",
+      "gate": "G06",
+      "blocked_by": [
+        "CR02",
+        "CR03",
+        "CR05"
+      ],
+      "purpose": "Make proven checks binding",
+      "scope": "Gates on the exact commit, proposed required checks, reactivation of Dependabot security updates once its criteria are met",
+      "non_scope": "Ruleset or settings changes without owner consent",
+      "responsible_requirements": [
+        "REQ-SUP-006",
+        "REQ-CI-002"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-SUP-006",
+        "VT-CI-002"
+      ],
+      "verification_approach": "Inspection: VT-SUP-006, VT-CI-002",
+      "acceptance_criteria": "Gates at exact SHA; check names for ruleset; criteria for reactivation of Dependabot security updates demonstrably met (Reactivation of Dependabot security updates (architecture/04-requirements-and-decisions.md#reactivation-of-dependabot-security-updates)); changes only after owner consent",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-CR06",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-03",
+        "R-06"
+      ]
+    },
+    {
+      "key": "AF01",
+      "title": "Initialization: Ansible project layout and inventory model",
+      "issue_type": "Task",
+      "parent": "AF",
+      "milestone": "M04",
+      "gate": "G06",
+      "blocked_by": [
+        "RG01",
+        "EA05"
+      ],
+      "purpose": "Provide the Ansible project layout that all roles use",
+      "scope": "Project layout and inventory model",
+      "non_scope": "Real inventories; roles of capabilities",
+      "responsible_requirements": [
+        "REQ-AUT-001"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-AUT-001"
+      ],
+      "verification_approach": "Review: VT-AUT-001",
+      "acceptance_criteria": "Layout with inventory model; ansible-lint clean",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-AF01",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-14"
+      ]
+    },
+    {
+      "key": "AF02",
+      "title": "Initial trust boundary: runtime acquisition, integrity and activation",
+      "issue_type": "Task",
+      "parent": "AF",
+      "milestone": "M04",
+      "gate": "G06",
+      "blocked_by": [
+        "AF01",
+        "CR02"
+      ],
+      "purpose": "Obtain and activate the automation runtime from verified sources only",
+      "scope": "Trust boundaries TB-0 to TB-4, pinned runtime and dependencies, integrity and clock checks that fail closed, activation, offline mode",
+      "non_scope": "Managed trust store (AF07)",
+      "responsible_requirements": [
+        "REQ-SEC-006",
+        "REQ-SEC-011",
+        "REQ-SUP-001",
+        "REQ-AUT-003"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-SEC-006",
+        "VT-SEC-011",
+        "VT-SUP-001",
+        "VT-AUT-003"
+      ],
+      "verification_approach": "Test: VT-SEC-006, VT-SEC-011, VT-SUP-001, VT-AUT-003",
+      "acceptance_criteria": "TB-0–TB-4 demonstrable on clean VM; hash mismatch, missing anchor and clock out of bounds fail closed; offline mode installs nothing",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-AF02",
+        "state": "planned"
+      },
+      "open_decisions": [
+        "B-17"
+      ],
+      "risks": [
+        "R-11",
+        "R-14"
+      ]
+    },
+    {
+      "key": "AF03",
+      "title": "CLI contract and config schemas (precedence, allowlist)",
+      "issue_type": "Task",
+      "parent": "AF",
+      "milestone": "M04",
+      "gate": "G06",
+      "blocked_by": [
+        "AF02",
+        "EA05"
+      ],
+      "purpose": "Give all entrypoints one strict configuration contract",
+      "scope": "CLI contract, configuration schemas, documented precedence, allowlist",
+      "non_scope": "Capability-specific settings",
+      "responsible_requirements": [
+        "REQ-SEC-009",
+        "REQ-AUT-004"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-SEC-009",
+        "VT-AUT-004"
+      ],
+      "verification_approach": "Test: VT-SEC-009, VT-AUT-004",
+      "acceptance_criteria": "Schemas reject unknown/duplicate keys; allowlist",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-AF03",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-17"
+      ]
+    },
+    {
+      "key": "AF04",
+      "title": "Profiles, host groups and remote privilege management",
+      "issue_type": "Task",
+      "parent": "AF",
+      "milestone": "M04",
+      "gate": "G06",
+      "blocked_by": [
+        "AF03"
+      ],
+      "purpose": "Run the same roles locally and remotely under controlled privileges",
+      "scope": "Profiles, host groups, automation identity, remote privilege management, rejection of hosts and identities that were not provisioned",
+      "non_scope": "Provisioning of machines and identities, which is a precondition",
+      "responsible_requirements": [
+        "REQ-SEC-010",
+        "REQ-AUT-005",
+        "REQ-SEC-013"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-SEC-010",
+        "VT-AUT-005",
+        "VT-SEC-013"
+      ],
+      "verification_approach": "Test: VT-SEC-010, VT-SEC-013; Demonstration: VT-AUT-005",
+      "acceptance_criteria": "Same role local and via SSH; measures Remote privilege management (architecture/03-security-and-privacy.md#remote-privilege-management) demonstrable; host or identity not provisioned via AV-01/AV-02 is rejected",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-AF04",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-23"
+      ]
+    },
+    {
+      "key": "AF05",
+      "title": "Host and shared-resource locking, resource ownership",
+      "issue_type": "Task",
+      "parent": "AF",
+      "milestone": "M04",
+      "gate": "G06",
+      "blocked_by": [
+        "AF03"
+      ],
+      "purpose": "Prevent conflicting changes to hosts and shared resources",
+      "scope": "Host and shared-resource locks with lock record, blocking of unknown execution state, independent check of lock and process, authorized recovery, resource ownership conflict check",
+      "non_scope": "Separate lock mechanisms in consumers",
+      "responsible_requirements": [
+        "REQ-ARC-005",
+        "REQ-AUT-006",
+        "REQ-AUT-012",
+        "REQ-AUT-013"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-ARC-005",
+        "VT-AUT-006",
+        "VT-AUT-012",
+        "VT-AUT-013"
+      ],
+      "verification_approach": "Test: VT-ARC-005, VT-AUT-006, VT-AUT-012, VT-AUT-013",
+      "acceptance_criteria": "Host and shared resource lock with lock record (Locking and connection loss (architecture/05-contracts-and-capabilities.md#locking-and-connection-loss)); `execution_unknown` blocks; independent lock/process check; forced recovery only with authorization; negative tests Locking and connection loss (architecture/05-contracts-and-capabilities.md#locking-and-connection-loss)",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-AF05",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-27"
+      ]
+    },
+    {
+      "key": "AF06",
+      "title": "Logs, status and health/readiness contract",
+      "issue_type": "Task",
+      "parent": "AF",
+      "milestone": "M04",
+      "gate": "G06",
+      "blocked_by": [
+        "AF03"
+      ],
+      "purpose": "Report state in one reliable format",
+      "scope": "Logs without personal data, atomic status per node and in total with invalidation, one health and readiness contract, separation of test and production status",
+      "non_scope": "Central monitoring",
+      "responsible_requirements": [
+        "REQ-PRV-001",
+        "REQ-AUT-007",
+        "REQ-CTR-003",
+        "REQ-TST-002"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-PRV-001",
+        "VT-AUT-007",
+        "VT-CTR-003",
+        "VT-TST-002"
+      ],
+      "verification_approach": "Review: VT-CTR-003; Test: VT-PRV-001, VT-AUT-007, VT-TST-002",
+      "acceptance_criteria": "Atomic status per node and overall, invalidated on error, reboot or drift (interruption test); no personal data in logs, status or tests, synthetic fixtures only (redaction test and review); one health/readiness contract, reviewed and schema-checked with positive and negative fixtures; test status and fixtures cannot issue production status (fixture attempt fails)",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-AF06",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-17"
+      ]
+    },
+    {
+      "key": "AF07",
+      "title": "Secrets interface, host identity and managed trust extension",
+      "issue_type": "Task",
+      "parent": "AF",
+      "milestone": "M04",
+      "gate": "G06",
+      "blocked_by": [
+        "AF02",
+        "AF03"
+      ],
+      "purpose": "Handle secrets, host identity and managed trust explicitly",
+      "scope": "Secrets interface with redaction, strict host key verification, managed trust store with declared and authorized changes, time trust level",
+      "non_scope": "Initial trust anchors (AF02); choice of a secrets provider",
+      "responsible_requirements": [
+        "REQ-SEC-007",
+        "REQ-SEC-008",
+        "REQ-SEC-012"
+      ],
+      "contributing_requirements": [
+        "REQ-SEC-010",
+        "REQ-BOOT-003"
+      ],
+      "verification_ids": [
+        "VT-SEC-007",
+        "VT-SEC-008",
+        "VT-SEC-012",
+        "VT-SEC-010",
+        "VT-BOOT-003"
+      ],
+      "verification_approach": "Test: VT-SEC-007, VT-SEC-008, VT-SEC-012, VT-SEC-010, VT-BOOT-003",
+      "acceptance_criteria": "Redaction; host key mismatch fails; undeclared trust extension rejected; time trust level in status",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-AF07",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-17",
+        "R-24"
+      ]
+    },
+    {
+      "key": "AF08",
+      "title": "Recovery: backup/rollback boundaries",
+      "issue_type": "Task",
+      "parent": "AF",
+      "milestone": "M04",
+      "gate": "G06",
+      "blocked_by": [
+        "AF05",
+        "AF06"
+      ],
+      "purpose": "Offer only recovery paths that have been tested",
+      "scope": "Backup and rollback boundaries, restore test of every documented path",
+      "non_scope": "Application data recovery",
+      "responsible_requirements": [
+        "REQ-AUT-010"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-AUT-010"
+      ],
+      "verification_approach": "Test: VT-AUT-010",
+      "acceptance_criteria": "Only tested backup/rollback paths",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-AF08",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": []
+    },
+    {
+      "key": "AF09",
+      "title": "Idempotence (incl. independent verification), validation, drift, plan output",
+      "issue_type": "Task",
+      "parent": "AF",
+      "milestone": "M04",
+      "gate": "G06",
+      "blocked_by": [
+        "AF04",
+        "AF05",
+        "AF06"
+      ],
+      "purpose": "Show that a second run changes nothing",
+      "scope": "Idempotence, independent state comparison, validation, drift detection, explicit plan output",
+      "non_scope": "Automatic drift correction",
+      "responsible_requirements": [
+        "REQ-AUT-008",
+        "REQ-AUT-009",
+        "REQ-AUT-011"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-AUT-008",
+        "VT-AUT-009",
+        "VT-AUT-011"
+      ],
+      "verification_approach": "Review: VT-AUT-009; Demonstration: VT-AUT-008, VT-AUT-011",
+      "acceptance_criteria": "`changed=0` and independent snapshot comparison (Independent verification of idempotence (architecture/05-contracts-and-capabilities.md#independent-verification-of-idempotence))",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-AF09",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": []
+    },
+    {
+      "key": "AF10",
+      "title": "Contract tests and core VM integration tests",
+      "issue_type": "Task",
+      "parent": "AF",
+      "milestone": "M04",
+      "gate": "G06",
+      "blocked_by": [
+        "AF07",
+        "AF08",
+        "AF09",
+        "CR05"
+      ],
+      "purpose": "Prove the automation base on real systems",
+      "scope": "Contract tests and VM integration tests of the core, with a negative test for every security control",
+      "non_scope": "Tests of capabilities outside the core",
+      "responsible_requirements": [
+        "REQ-TST-001"
+      ],
+      "contributing_requirements": [
+        "REQ-SEC-007",
+        "REQ-AUT-011",
+        "REQ-AUT-013",
+        "REQ-TST-002"
+      ],
+      "verification_ids": [
+        "VT-TST-001",
+        "VT-SEC-007",
+        "VT-AUT-011",
+        "VT-AUT-013",
+        "VT-TST-002"
+      ],
+      "verification_approach": "Test: VT-TST-001, VT-SEC-007, VT-AUT-013, VT-TST-002; Demonstration: VT-AUT-011",
+      "acceptance_criteria": "Contract and VM tests green at exact SHA",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-AF10",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-09"
+      ]
+    },
+    {
+      "key": "BF01",
+      "title": "bootstrap.sh entrypoint (thin)",
+      "issue_type": "Task",
+      "parent": "BF",
+      "milestone": "M05",
+      "gate": "G06",
+      "blocked_by": [
+        "AF03",
+        "AF07"
+      ],
+      "purpose": "Provide a small, reviewable starting point for bootstrap",
+      "scope": "Thin bootstrap entrypoint with lint and shell tests",
+      "non_scope": "Configuration logic that belongs in Ansible",
+      "responsible_requirements": [
+        "REQ-AUT-002"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-AUT-002"
+      ],
+      "verification_approach": "Test: VT-AUT-002",
+      "acceptance_criteria": "Thin entrypoint; ShellCheck/shfmt/Bats",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-BF01",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-11"
+      ]
+    },
+    {
+      "key": "BF02",
+      "title": "Bootstrap profile, phases and time plausibility",
+      "issue_type": "Task",
+      "parent": "BF",
+      "milestone": "M05",
+      "gate": "G06",
+      "blocked_by": [
+        "BF01",
+        "AF04",
+        "AF05"
+      ],
+      "purpose": "Run bootstrap in controlled, locked phases",
+      "scope": "Bootstrap profile, all bootstrap phases, time plausibility before trust use, target admission, a valid AF05 lock for every mutating phase",
+      "non_scope": "Own locking; provisioning of machines and identities",
+      "responsible_requirements": [
+        "REQ-BOOT-001",
+        "REQ-BOOT-003"
+      ],
+      "contributing_requirements": [
+        "REQ-AUT-006",
+        "REQ-SEC-013"
+      ],
+      "verification_ids": [
+        "VT-BOOT-001",
+        "VT-BOOT-003",
+        "VT-AUT-006",
+        "VT-SEC-013"
+      ],
+      "verification_approach": "Test: VT-BOOT-003, VT-AUT-006, VT-SEC-013; Demonstration: VT-BOOT-001",
+      "acceptance_criteria": "Phases demonstrable; time plausibility before trust use; AV-01/AV-02 checked in preflight; mutating phases refused without a valid AF05 lock (B-30)",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-BF02",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-24",
+        "R-27"
+      ]
+    },
+    {
+      "key": "BF03",
+      "title": "Readiness, reboot detection, status invalidation",
+      "issue_type": "Task",
+      "parent": "BF",
+      "milestone": "M05",
+      "gate": "G06",
+      "blocked_by": [
+        "BF02",
+        "AF06",
+        "AF08"
+      ],
+      "purpose": "Make readiness a verified state",
+      "scope": "Readiness that blocks on unknown, stale, failed, unreachable or reboot-required state; reboot detection; status invalidation",
+      "non_scope": "Monitoring after bootstrap",
+      "responsible_requirements": [
+        "REQ-SEC-002",
+        "REQ-BOOT-002"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-SEC-002",
+        "VT-BOOT-002"
+      ],
+      "verification_approach": "Test: VT-SEC-002; Demonstration: VT-BOOT-002",
+      "acceptance_criteria": "`unknown`, `stale`, `failed`, `reboot_required` and `unreachable` each block mutation (negative readiness tests); required reboot detected (VM demonstration); status invalidated",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-BF03",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": []
+    },
+    {
+      "key": "BF04",
+      "title": "Synthetic bootstrap example and VM evidence",
+      "issue_type": "Task",
+      "parent": "BF",
+      "milestone": "M05",
+      "gate": "G06",
+      "blocked_by": [
+        "BF03",
+        "AF10"
+      ],
+      "purpose": "Demonstrate bootstrap from start to finish",
+      "scope": "Synthetic example with VM evidence, single-node and multi-node",
+      "non_scope": "Real systems or data",
+      "responsible_requirements": [],
+      "contributing_requirements": [
+        "REQ-AUT-005"
+      ],
+      "verification_ids": [
+        "VT-AUT-005"
+      ],
+      "verification_approach": "Demonstration: VT-AUT-005",
+      "acceptance_criteria": "Single node and ≥2 VMs",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-BF04",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-09"
+      ]
+    },
+    {
+      "key": "DF01",
+      "title": "deploy.sh entrypoint (thin)",
+      "issue_type": "Task",
+      "parent": "DF",
+      "milestone": "M06",
+      "gate": "G06",
+      "blocked_by": [
+        "AF03",
+        "AF05"
+      ],
+      "purpose": "Provide a small, reviewable starting point for deploy",
+      "scope": "Thin deploy entrypoint that uses the AF05 run lock",
+      "non_scope": "Deployment logic that belongs in Ansible",
+      "responsible_requirements": [],
+      "contributing_requirements": [
+        "REQ-AUT-002"
+      ],
+      "verification_ids": [
+        "VT-AUT-002"
+      ],
+      "verification_approach": "Test: VT-AUT-002",
+      "acceptance_criteria": "Thin entrypoint",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-DF01",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": []
+    },
+    {
+      "key": "DF02",
+      "title": "Readiness gate for all nodes and services",
+      "issue_type": "Task",
+      "parent": "DF",
+      "milestone": "M06",
+      "gate": "G06",
+      "blocked_by": [
+        "DF01",
+        "BF03"
+      ],
+      "purpose": "Refuse deployment onto systems that are not ready",
+      "scope": "Readiness gate for all relevant nodes and services",
+      "non_scope": "Repair of hosts",
+      "responsible_requirements": [
+        "REQ-DEP-001"
+      ],
+      "contributing_requirements": [
+        "REQ-SEC-002"
+      ],
+      "verification_ids": [
+        "VT-DEP-001",
+        "VT-SEC-002"
+      ],
+      "verification_approach": "Test: VT-SEC-002; Demonstration: VT-DEP-001",
+      "acceptance_criteria": "Deploy refuses if one node/service is not ready",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-DF02",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": []
+    },
+    {
+      "key": "DF03",
+      "title": "Lifecycle: plan, confirmation, execution, health, recovery, relocation",
+      "issue_type": "Task",
+      "parent": "DF",
+      "milestone": "M06",
+      "gate": "G06",
+      "blocked_by": [
+        "DF02",
+        "AF08"
+      ],
+      "purpose": "Control the complete deployment lifecycle",
+      "scope": "Plan, confirmation, execution, health, recovery, and relocation through a placement-independent endpoint",
+      "non_scope": "Migration engine; high availability",
+      "responsible_requirements": [
+        "REQ-DEP-002"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-DEP-002"
+      ],
+      "verification_approach": "Demonstration: VT-DEP-002",
+      "acceptance_criteria": "Plan → confirmation → execution → health → recovery",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-DF03",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-27"
+      ]
+    },
+    {
+      "key": "DF04",
+      "title": "Synthetic deploy example incl. A→B relocation and VM evidence",
+      "issue_type": "Task",
+      "parent": "DF",
+      "milestone": "M06",
+      "gate": "G06",
+      "blocked_by": [
+        "DF03",
+        "BF04",
+        "AF10"
+      ],
+      "purpose": "Demonstrate deployment and relocation from start to finish",
+      "scope": "Synthetic service with relocation, recovery and VM evidence",
+      "non_scope": "Real applications or data; high availability",
+      "responsible_requirements": [],
+      "contributing_requirements": [
+        "REQ-AUT-005",
+        "REQ-DEP-002"
+      ],
+      "verification_ids": [
+        "VT-AUT-005",
+        "VT-DEP-002"
+      ],
+      "verification_approach": "Demonstration: VT-AUT-005, VT-DEP-002",
+      "acceptance_criteria": "A→B relocation and recovery; no HA claim",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-DF04",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-09"
+      ]
+    },
+    {
+      "key": "FA01",
+      "title": "Integrated core acceptance (G06)",
+      "issue_type": "Task",
+      "parent": null,
+      "milestone": "M07",
+      "gate": "G06",
+      "blocked_by": [
+        "BF04",
+        "DF04",
+        "CR06",
+        "CR04"
+      ],
+      "purpose": "Decide on the core as a whole",
+      "scope": "Integrated verification of all applicable core requirements on one exact commit; separate registration of residual risks; G06 report",
+      "non_scope": "Capability or template certification; release",
+      "responsible_requirements": [
+        "REQ-TST-003"
+      ],
+      "contributing_requirements": [],
+      "verification_ids": [
+        "VT-TST-003"
+      ],
+      "verification_approach": "Inspection: VT-TST-003",
+      "acceptance_criteria": "All applicable mandatory core requirements PASS (Gate acceptance policy (docs/governance/acceptance-policy.md#gate-acceptance-policy)); N.A. substantiated; DEFERRED only with formal decision outside scope; no FAIL/BLOCKED/UNVERIFIED; residual risks registered separately; G06 report",
+      "initial_priority": "P2",
+      "evidence": {
+        "key": "EVD-FA01",
+        "state": "planned"
+      },
+      "open_decisions": [],
+      "risks": [
+        "R-25"
+      ]
+    }
+  ],
+  "acceptance_semantics": {
+    "source": "docs/governance/acceptance-policy.md",
+    "rules": [
+      "Work package criteria are cumulative with the applicable requirements and never replace, narrow or waive them.",
+      "Every applicable mandatory verification specification stays binding, also where a criterion does not repeat it.",
+      "A criterion is a short summary. Where it seems to say less than a requirement, the requirement applies.",
+      "A successful schema or validator run does not by itself prove that a result meets a requirement in substance."
+    ]
+  },
+  "definition_of_ready": {
+    "source": "architecture/registers/principles.json, standard ES-02",
+    "text": "Stable key, goal, scope/non-scope, requirement IDs, dependencies resolved or planned, acceptance criteria, test approach, risks, authorization present"
+  },
+  "initial_states": {
+    "status": "owner-approved, subject to the conditions",
+    "creation": {
+      "issue_state": "open",
+      "project_status": "Backlog",
+      "applies_to": "Every Epic and work package"
+    },
+    "accepted_work": [
+      {
+        "evidence_key": "EVD-G02",
+        "work_packages": [
+          "EA01",
+          "EA02",
+          "EA03",
+          "EA04",
+          "EA05",
+          "EA06"
+        ],
+        "issue_state": "closed as completed",
+        "project_status": "Done"
+      },
+      {
+        "evidence_key": "EVD-RG02",
+        "work_packages": [
+          "RG02"
+        ],
+        "issue_state": "closed as completed",
+        "project_status": "Done"
+      }
+    ],
+    "accepted_work_conditions": [
+      "The evidence key resolves to accepted evidence of the repository concerned; acceptance is never inherited",
+      "Attaching the evidence, closing the issue and setting Done are separate steps, each explicitly authorized",
+      "The final state is verified by readback"
+    ],
+    "conditional_closure": [
+      {
+        "key": "EA",
+        "kind": "Epic",
+        "conditions": [
+          "All child work packages are accepted",
+          "The acceptance criteria of the Epic itself are independently assessed",
+          "The evidence is linked",
+          "Closure is explicitly authorized"
+        ]
+      },
+      {
+        "key": "M01",
+        "kind": "Milestone",
+        "conditions": [
+          "The exit criteria of the milestone are verified",
+          "The evidence is linked",
+          "Closure is explicitly authorized"
+        ]
+      }
+    ],
+    "remaining_work": "Stays open, initially in Backlog, until a separate owner decision"
+  },
+  "materialization": {
+    "declared_ready": false,
+    "rule": "This manifest never declares materialization ready or authorized. Accepting or merging it resolves none of the prerequisites",
+    "verification_phases": [
+      {
+        "phase": 1,
+        "name": "Pre-execution verification",
+        "environment": [
+          "local with simulated GitHub API",
+          "isolated GitHub test environment"
+        ],
+        "purpose": "Show that the planning tool is safe enough for operational use",
+        "establishes": "Eligibility to request authorization for one exact plan",
+        "does_not_establish": [
+          "Acceptance of any requirement",
+          "Acceptance of RG04",
+          "Acceptance of G03",
+          "Authorization of apply"
+        ]
+      },
+      {
+        "phase": 2,
+        "name": "Operational verification",
+        "environment": [
+          "development repository"
+        ],
+        "purpose": "Verify the actual materialization",
+        "establishes": "Evidence for the acceptance of RG04 and G03, after independent review",
+        "does_not_establish": [
+          "Acceptance of TC04",
+          "Certification of the template"
+        ]
+      }
+    ],
+    "requires_separate_authorization": [
+      "Create the test repository",
+      "Create the test Project",
+      "Create or change issue types at account level",
+      "Create test objects",
+      "Run tests that change GitHub",
+      "Delete test objects",
+      "Delete the test Project",
+      "Delete the test repository",
+      "Apply a materialization plan",
+      "Attach evidence, close issues and set Done"
+    ],
+    "fault_injection_in_development_repository": false,
+    "prerequisites": [
+      {
+        "subject": "Plan, apply and verify behavior, with protection against concurrent runs",
+        "requirements": [
+          "REQ-GOV-014",
+          "REQ-GOV-016"
+        ],
+        "work_package": "RG04"
+      },
+      {
+        "subject": "Settings baseline",
+        "requirements": [
+          "REQ-GOV-001"
+        ],
+        "work_package": "RG04"
+      },
+      {
+        "subject": "Accepted repository structure",
+        "requirements": [
+          "REQ-GOV-012",
+          "REQ-ARC-009"
+        ],
+        "work_package": "RG01"
+      },
+      {
+        "subject": "Native issue type Epic available for the repository",
+        "requirements": [
+          "REQ-GOV-009"
+        ],
+        "work_package": "RG04"
+      }
+    ]
+  },
+  "reference_rules": {
+    "reference": "Refs #<issue-number>",
+    "closing_keywords": "prohibited",
+    "closing_links": "prohibited"
+  },
+  "ownership": {
+    "manifest": [
+      "title",
+      "managed block in the body",
+      "issue type",
+      "parent",
+      "dependencies",
+      "milestone"
+    ],
+    "operator": [
+      "Status",
+      "Priority",
+      "assignees",
+      "open or closed",
+      "comments",
+      "text outside the managed block",
+      "dates, if approved later"
+    ],
+    "rule": "Operator-owned values are set once at creation and never overwritten without explicit authorization per action"
+  },
+  "reconciliation": {
+    "issue_marker": "<!-- stable-key: {key} -->",
+    "milestone_marker": "stable-key: {key}",
+    "issue_title": "{key} — {title}",
+    "lookup": "Marker in the bound repository, over all states and all result pages; the title is never sufficient",
+    "duplicates": "More than one object with the same key is a conflict and stops the run",
+    "limitation": "A marker lookup alone does not prove safe concurrent creation (REQ-GOV-016)",
+    "deletion": false
+  },
+  "execution_requirements": {
+    "preflight": [
+      "Repository identity equals the authorized identity",
+      "Project identity is resolved or its creation is authorized",
+      "Issue types Task and Epic are available",
+      "Permission for every planned mutation is established",
+      "Unwanted Project workflows are verifiably disabled",
+      "All result pages were read; an incomplete response never proves absence"
+    ],
+    "plan": [
+      "Read-only",
+      "Records manifest commit and SHA-256, repository and Project identity, a fingerprint of the current state and the plan hash",
+      "Uses only the actions CREATE, REUSE, UPDATE, NOOP, CONFLICT, BLOCKED and MANUAL ACTION REQUIRED"
+    ],
+    "apply": [
+      "Separately authorized for exactly one plan",
+      "Refuses a changed plan, a stale plan, a different manifest or identity, and a concurrent run",
+      "Never deletes; stops at the first error; resumes only through a new plan",
+      "Closing issues and setting Done are separate authorized actions",
+      "After an uncertain outcome, the actual state is read back first; a create is never repeated blindly"
+    ],
+    "verify": [
+      "Compares the complete state with the manifest",
+      "Any missing, additional, duplicate, reversed or deviating object fails",
+      "A new plan contains only NOOP actions"
+    ]
+  }
+}

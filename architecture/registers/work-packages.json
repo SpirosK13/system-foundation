@@ -714,5 +714,461 @@
       "RG03",
       "RG04"
     ]
-  }
+  },
+  "implementation_authorization": {
+    "gate": "G05",
+    "applies_to_acceptance_gates": [
+      "G06"
+    ],
+    "decision": "GATE-1",
+    "rule": "Mandatory per work package before its implementation starts. Every other work package needs its own explicit authorization, without G05"
+  },
+  "execution_sequence": [
+    {
+      "id": "S01",
+      "assignment": "02-A",
+      "activity": "Architecture review and owner decisions",
+      "kind": "acceptance",
+      "work_packages": [],
+      "requires": [],
+      "gate": "G01"
+    },
+    {
+      "id": "S02",
+      "assignment": "02-B",
+      "activity": "Publish LICENSE and SECURITY.md",
+      "kind": "implementation",
+      "work_packages": [
+        "RG02"
+      ],
+      "requires": [
+        "S01"
+      ],
+      "authorization": "RG02"
+    },
+    {
+      "id": "S03",
+      "assignment": "02-B",
+      "activity": "Publish architecture, registers and contracts",
+      "kind": "implementation",
+      "work_packages": [
+        "EA01",
+        "EA02",
+        "EA03",
+        "EA04",
+        "EA05",
+        "EA06"
+      ],
+      "requires": [
+        "S01"
+      ],
+      "authorization": "EA01 to EA06"
+    },
+    {
+      "id": "S04",
+      "assignment": "02-B",
+      "activity": "Accept the architecture in Git",
+      "kind": "acceptance",
+      "work_packages": [
+        "EA01",
+        "EA02",
+        "EA03",
+        "EA04",
+        "EA05",
+        "EA06"
+      ],
+      "requires": [
+        "S03"
+      ],
+      "gate": "G02"
+    },
+    {
+      "id": "S05",
+      "assignment": "02-B",
+      "activity": "Review the planning manifest independently",
+      "kind": "review",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S04"
+      ]
+    },
+    {
+      "id": "S06",
+      "assignment": "02-B",
+      "activity": "Merge the planning manifest",
+      "kind": "publication",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S05"
+      ],
+      "authorization": "Publication of the reviewed manifest"
+    },
+    {
+      "id": "S07",
+      "assignment": "02-B",
+      "activity": "Verify GitHub limits and the Ansible `uri` claim, read-only",
+      "kind": "verification",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [],
+      "authorization": "Read-only verification"
+    },
+    {
+      "id": "S08",
+      "assignment": "02-B",
+      "activity": "Complete repository structure and README",
+      "kind": "implementation",
+      "work_packages": [
+        "RG01"
+      ],
+      "requires": [
+        "S04"
+      ],
+      "authorization": "RG01"
+    },
+    {
+      "id": "S09",
+      "assignment": "02-B",
+      "activity": "Accept RG01 as work package",
+      "kind": "acceptance",
+      "work_packages": [
+        "RG01"
+      ],
+      "requires": [
+        "S08"
+      ]
+    },
+    {
+      "id": "S10",
+      "assignment": "02-B",
+      "activity": "Complete the settings baseline",
+      "kind": "implementation",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S09"
+      ],
+      "authorization": "Settings baseline of RG04"
+    },
+    {
+      "id": "S11",
+      "assignment": "02-B",
+      "activity": "Build the external planning tool",
+      "kind": "implementation",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S07",
+        "S09"
+      ],
+      "authorization": "Planning tool of RG04",
+      "condition": "Plan file format decided (ADR-0016)"
+    },
+    {
+      "id": "S12",
+      "assignment": "02-B",
+      "activity": "Verify the tool locally, with a simulated GitHub API",
+      "kind": "verification",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S11"
+      ],
+      "verification_phase": 1
+    },
+    {
+      "id": "S13",
+      "assignment": "02-B",
+      "activity": "Verify the tool on GitHub in the isolated test environment",
+      "kind": "verification",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S12"
+      ],
+      "authorization": "Test environment, test objects, changes and deletions, each listed",
+      "verification_phase": 1
+    },
+    {
+      "id": "S14",
+      "assignment": "02-B",
+      "activity": "Review the tool independently; result: eligible for operational use or not",
+      "kind": "review",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S13"
+      ],
+      "verification_phase": 1
+    },
+    {
+      "id": "S15",
+      "assignment": "02-B",
+      "activity": "Establish missing GitHub prerequisites, such as issue type Epic",
+      "kind": "execution",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [],
+      "authorization": "Each change at account level"
+    },
+    {
+      "id": "S16",
+      "assignment": "02-B",
+      "activity": "Generate a fresh plan from the merged manifest, read-only",
+      "kind": "plan",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S06",
+        "S10",
+        "S14",
+        "S15"
+      ],
+      "verification_phase": 2
+    },
+    {
+      "id": "S17",
+      "assignment": "02-B",
+      "activity": "Apply the plan",
+      "kind": "execution",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S16"
+      ],
+      "authorization": "Exactly this plan",
+      "verification_phase": 2
+    },
+    {
+      "id": "S18",
+      "assignment": "02-B",
+      "activity": "Read back objects, relations, Project configuration and workflows",
+      "kind": "verification",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S17"
+      ],
+      "verification_phase": 2
+    },
+    {
+      "id": "S19",
+      "assignment": "02-B",
+      "activity": "Attach evidence to earlier accepted work and close it",
+      "kind": "execution",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S18"
+      ],
+      "authorization": "Each closure",
+      "verification_phase": 2
+    },
+    {
+      "id": "S20",
+      "assignment": "02-B",
+      "activity": "Plan again: no remaining actions, operator values unchanged",
+      "kind": "verification",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S18",
+        "S19"
+      ],
+      "verification_phase": 2
+    },
+    {
+      "id": "S21",
+      "assignment": "02-B",
+      "activity": "Review the materialization and its evidence independently",
+      "kind": "review",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S20"
+      ],
+      "verification_phase": 2
+    },
+    {
+      "id": "S22",
+      "assignment": "02-B",
+      "activity": "Accept RG04 as work package",
+      "kind": "acceptance",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S10",
+        "S21"
+      ]
+    },
+    {
+      "id": "S23",
+      "assignment": "02-B",
+      "activity": "Accept the materialized planning",
+      "kind": "acceptance",
+      "work_packages": [],
+      "requires": [
+        "S09",
+        "S22"
+      ],
+      "gate": "G03"
+    },
+    {
+      "id": "S24",
+      "assignment": "02-C",
+      "activity": "Complete review and contribution process",
+      "kind": "implementation",
+      "work_packages": [
+        "RG03"
+      ],
+      "requires": [
+        "S09"
+      ],
+      "authorization": "RG03"
+    },
+    {
+      "id": "S25",
+      "assignment": "02-D",
+      "activity": "Report on assignment 02 and accept the governance publication",
+      "kind": "acceptance",
+      "work_packages": [
+        "RG02",
+        "RG03"
+      ],
+      "requires": [
+        "S02",
+        "S23",
+        "S24"
+      ],
+      "gate": "G04"
+    },
+    {
+      "id": "S26",
+      "assignment": "03",
+      "activity": "Authorize implementation, per work package",
+      "kind": "authorization",
+      "work_packages": [],
+      "requires": [
+        "S25"
+      ],
+      "gate": "G05"
+    },
+    {
+      "id": "S27",
+      "assignment": "03",
+      "activity": "Implement the work packages accepted at G06, in dependency order",
+      "kind": "implementation",
+      "work_packages": [
+        "*G06"
+      ],
+      "requires": [
+        "S26"
+      ],
+      "authorization": "G05, per work package"
+    },
+    {
+      "id": "S28",
+      "assignment": "03",
+      "activity": "Accept the core (FA01)",
+      "kind": "acceptance",
+      "work_packages": [
+        "FA01"
+      ],
+      "requires": [
+        "S27"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "S29",
+      "assignment": "04–12",
+      "activity": "Build selected capabilities, in parallel where dependencies permit",
+      "kind": "implementation",
+      "work_packages": [],
+      "requires": [
+        "S28"
+      ],
+      "authorization": "Each capability after its selection decision",
+      "gate": "G-<CAP>"
+    },
+    {
+      "id": "S30",
+      "assignment": "13",
+      "activity": "Build certification and reusable planning automation",
+      "kind": "implementation",
+      "work_packages": [
+        "TC01",
+        "TC02",
+        "TC03",
+        "TC04"
+      ],
+      "requires": [
+        "S28"
+      ],
+      "authorization": "TC01 to TC04"
+    },
+    {
+      "id": "S31",
+      "assignment": "13",
+      "activity": "Test the candidate template",
+      "kind": "verification",
+      "work_packages": [
+        "TC05"
+      ],
+      "requires": [
+        "S30"
+      ],
+      "authorization": "Candidate repository (B-26)",
+      "gate": "G-TC05"
+    },
+    {
+      "id": "S32",
+      "assignment": "13",
+      "activity": "Certify and enable the template",
+      "kind": "acceptance",
+      "work_packages": [
+        "TC06"
+      ],
+      "requires": [
+        "S31"
+      ],
+      "authorization": "Template Repository setting",
+      "gate": "G-TC06"
+    },
+    {
+      "id": "S33",
+      "assignment": "14",
+      "activity": "Create a new system from the certified template",
+      "kind": "implementation",
+      "work_packages": [
+        "INIT-A",
+        "INIT-B",
+        "INIT-C",
+        "INIT-D"
+      ],
+      "requires": [
+        "S32"
+      ],
+      "authorization": "Each system",
+      "gate": "G-INIT"
+    }
+  ]
 }

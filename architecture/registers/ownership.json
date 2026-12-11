@@ -223,7 +223,7 @@
       "resource": "Tool-managed GitHub planning fields",
       "owner": "RG04",
       "lifecycle_boundary": "Changed only by apply of an accepted plan",
-      "rule": "Title, managed body block, milestone, parent, dependencies, Area and Work Type; changed only through plan, apply and verify",
+      "rule": "Title, managed body block, issue type, milestone, parent and dependencies; changed only through plan, apply and verify",
       "decision": "B-27",
       "consumers": [
         {

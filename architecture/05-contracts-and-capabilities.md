@@ -25,6 +25,7 @@ Three things are deliberately kept apart:
 | [`selection-fixtures.schema.json`](../contracts/selection-fixtures.schema.json) | [`tests/fixtures/selection-examples.json`](../tests/fixtures/selection-examples.json) |
 | [`profile.schema.json`](../contracts/profile.schema.json) | A system profile |
 | [`validation-record.schema.json`](../contracts/validation-record.schema.json) | One validation matrix record |
+| [`planning-manifest.schema.json`](../contracts/planning-manifest.schema.json) | Planning manifest for GitHub ([Planning model](06-verification-and-acceptance.md#planning-model-materialized-at-g03)) |
 | [`requirements-register.schema.json`](../contracts/requirements-register.schema.json) | [`registers/requirements.json`](registers/requirements.json) |
 | [`adr-register.schema.json`](../contracts/adr-register.schema.json) | [`registers/adrs.json`](registers/adrs.json) |
 | [`decision-register.schema.json`](../contracts/decision-register.schema.json) | [`registers/decisions.json`](registers/decisions.json) |
@@ -74,7 +75,7 @@ Build and acceptance relations never create a cycle with the work package graph 
 | Capability manifest | EA05 | Changed only through reviewed pull requests | CR02 (runtime, build, read); TC01 (runtime, build, read) | Single source of capabilities, dependencies, profiles, selection rules and validation matrix | B-24 |
 | Requirements, ADR and decision registers | EA04 | Changed only through reviewed pull requests | EA06 (runtime, build, read); RG04 (runtime, build, read); CR02 (runtime, build, read) | Stable identifiers; consumers read only | ADR-0026 |
 | Evidence key catalogue and acceptance policy | EA06 | Changed only through reviewed pull requests | RG03 (runtime, build, read); CR06 (runtime, build, read); FA01 (runtime, build, read) | Evidence keys only in Git; evidence in GitHub-native records | B-28 |
-| Tool-managed GitHub planning fields | RG04 | Changed only by apply of an accepted plan | TC04 (runtime, build, use) | Title, managed body block, milestone, parent, dependencies, Area and Work Type; changed only through plan, apply and verify | B-27 |
+| Tool-managed GitHub planning fields | RG04 | Changed only by apply of an accepted plan | TC04 (runtime, build, use) | Title, managed body block, issue type, milestone, parent and dependencies; changed only through plan, apply and verify | B-27 |
 | Operator-owned GitHub fields | OPERATOR | Initialized at creation only; afterwards owned by the operator | RG04 (runtime, lifecycle, read) | Status, open/closed, assignees, Priority and comments are never modified by automation without explicit per-action authorization | B-27 |
 
 **Bootstrap locking (decision B-30):** AF05 is an explicit build dependency of BF02. BF02 does not execute mutating bootstrap phases unless the AF05 locking mechanism is available and a valid applicable lock has been acquired; there is no separate bootstrap lock. AF05 remains the sole owner of host and shared-resource locking.
@@ -353,14 +354,26 @@ In addition to `changed=0` on the second Ansible run, a state snapshot is taken 
 | Stale plan | Fingerprint deviation, different manifest SHA or plan older than the configured maximum age → fail closed; a new `plan` is required |
 | Conflict | More than one object with the same stable key, or an object with a stable key outside the manifest → stop; manual decision |
 | Safe resumption | Each action is idempotent per stable key. After an interrupted `apply`, a new `plan` yields only the remaining actions; objects already created are found via their marker and not created again |
-| No duplicates | Before each create, the stable-key marker is searched for; found → no create |
-| Field ownership | **Tool-managed:** title, managed block in body (marker, description, requirements), milestone, parent, dependencies, Area, Work Type. **Operator-managed:** Status, open/closed, assignees, Priority, comments. Operator-managed fields are only initialized at creation (Status = Backlog or Review in accordance with [Workflow](06-verification-and-acceptance.md#workflow)) and are thereafter never overwritten without explicit authorization confirmed per action |
+| No duplicates | Before each create, the stable-key marker is searched for; found → no create. This alone does not protect concurrent runs |
+| Concurrency | Conflicting concurrent `apply` runs against the same repository or Project are refused (decision B-27) |
+| Uncertain outcome | After a connection loss or unclear response, the actual state is read back before any further change; a create is never repeated blindly (GATE-2) |
+| Field ownership | **Tool-managed:** title, managed block in body (marker, description, requirements), issue type, milestone, parent, dependencies. **Operator-managed:** Status, open/closed, assignees, Priority, comments. Operator-managed fields are only initialized at creation (Status = Backlog, Priority = the approved initial value, in accordance with [Workflow](06-verification-and-acceptance.md#workflow)) and are thereafter never overwritten without explicit authorization confirmed per action |
 | No engine | No database, no state file outside the plan file, no scheduler, no status automation |
 
 **Implementation language:** gh CLI driven by a small script. Options: (a) Python, standard library only; (b) Bash with `jq`. Preference (a): testable, native JSON, no extra dependencies, falls within "Python only where necessary" [B-27].
 
-**Bootstrap exception for this Template source:** in assignment 02 the script does not yet exist in the repo (implementation is TC04 in assignment 13). The first materialization is therefore performed with the same plan/apply/verify design via a one-off script outside the repository, as an authorized GitHub metadata action (as in assignment 01). The script and the evidence are recorded in the G03 report.
-| Concurrency | Conflicting concurrent `apply` runs against the same repository or Project are refused (decision B-27) |
+**Two stages (decision GATE-2).** Both stages meet this complete contract. They differ in scope and reusability, not in safety.
+
+| | RG04 | TC04 |
+|---|---|---|
+| Purpose | Materialize the backlog of the development repository | Reusable planning automation for derived repositories |
+| Location | Outside the reusable tree, with its operational artifacts | In the template |
+| Binding | One authorized repository and Project | Any repository and Project, explicitly bound by identity |
+| Identification | Version and checksum, recorded in the evidence | Template release |
+| Verification | Two phases ([Staged verification](06-verification-and-acceptance.md#staged-verification-of-the-planning-automation)) | Candidate template test, end to end (REQ-TPL-002) |
+| Acceptance | As work package, before G03 is accepted | At G-TC05, on its own evidence |
+
+G03 does not need TC04. TC04 may reuse parts of the RG04 tool, but acceptance of RG04 is not acceptance of TC04.
 
 **Required acceptance tests for RG04 and TC04 (REQ-GOV-016, REQ-TPL-002).** A read-before-create check or a stable-key lookup alone is not proof of safe concurrent execution.
 
@@ -371,5 +384,24 @@ In addition to `changed=0` on the second Ansible run, a state snapshot is taken 
 | Partial execution recovery | `apply` interrupted after some actions | A new `plan` contains only the remaining actions; `verify` passes after completion |
 | Duplicate prevention | Concurrent `apply` and repeated `apply` with existing stable-key markers | Zero duplicates; second `apply` reports 0 mutations |
 | Operator-owned fields | Status, assignees and open/closed changed manually after creation | Values unchanged after `apply` and `verify` |
+
+RG04 executes these tests in phase 1, locally and in the isolated test environment; TC04 repeats them in the candidate template test. Faults are never injected into the development repository.
+
+**Points that the design must define.** The RG04 and TC04 designs each state how they meet these minimum conditions:
+
+| Point | Minimum condition |
+|---|---|
+| Protected boundary | All `apply` runs against the same repository or Project, whatever process or host starts them |
+| Lock owner and identity | The lock names its run, plan, repository and Project |
+| Concurrent process and concurrent host | The second run is refused before any change. A local process lock does not protect against another host |
+| Duplicate prevention | The marker search is necessary but does not exclude a race between two creates |
+| Stale plan | Current state is compared with the fingerprint immediately before each change |
+| Changes by the operator or another tool | Reported as conflict; operator-owned values stay unchanged |
+| Loss of the lock | The run stops before its next change |
+| Crash and recovery | The lock is released only after it is established that the run has stopped |
+| Uncertain outcome | The actual state is read back first; a create is never repeated blindly |
+| Resumption | Only through a new plan and its authorization |
+
+A design that relies on a single executor states how this is enforced, against which runs it does and does not protect, and how it still meets REQ-GOV-016. Permitting only one host or process by agreement is a narrower rule than REQ-GOV-016 and needs an owner decision.
 
 The GitHub automation itself, and any locking it needs, is implemented by RG04 and TC04, not in this publication; no distributed locking service is introduced.

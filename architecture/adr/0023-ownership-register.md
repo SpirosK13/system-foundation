@@ -10,7 +10,7 @@
 
 ## Decision
 
-architecture/ownership.yaml + schema; CI conflict check
+architecture/registers/ownership.json with schema contracts/resource-ownership.schema.json; CI conflict check
 
 ## Status note
 

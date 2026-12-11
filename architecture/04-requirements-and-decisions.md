@@ -284,7 +284,7 @@ Each ADR has its own file in [`adr/`](adr/). Every ADR separates its accepted sc
 | [0019](adr/0019-secrets-in-core.md) | Secrets in core | Proposed | — | 0012 | — | — | — |
 | [0020](adr/0020-contract-format.md) | Contract format | Proposed | — | 0010 | — | — | — |
 | [0021](adr/0021-threat-model-method.md) | Threat model method | Proposed | — | — | — | — | — |
-| [0022](adr/0022-project-and-issue-model.md) | Project and issue model | Proposed | — | 0003 | 0016 | — | 1 |
+| [0022](adr/0022-project-and-issue-model.md) | Project and issue model | Accepted | B-03, B-09, B-10, B-11, B-12, B-13, B-14, B-15, B-19 | 0003 | 0016 | — | 1 |
 | [0023](adr/0023-ownership-register.md) | Ownership register | Proposed | — | 0010 | — | — | — |
 | [0024](adr/0024-remote-execution-host-identity-and-privilege-management.md) | Remote execution, host identity and privilege management | Proposed | — | 0012 | 0013 | — | 1 |
 | [0025](adr/0025-documentation-and-engineering-language.md) | Documentation and engineering language | Accepted | B-21 | — | — | — | — |
@@ -333,23 +333,23 @@ The machine-readable source is [`registers/decisions.json`](registers/decisions.
 |---|---|---|---|---|---|
 | B-01 | Single canonical execution contract in the repository | Accepted | G02 | 0026 | EA04 |
 | B-02 | Add principles P-51 to P-53 | Accepted | G02 | — | EA02 |
-| B-03 | FA01 as a standalone leaf without parent Epic | Open | G03 | — | RG04 |
+| B-03 | Standalone foundation acceptance work package | Accepted | G03 | 0022 | RG04 |
 | B-04 | Separate repository governance publication | Accepted | G04 | 0002, 0004 | RG02 |
 | B-05 | Consolidation of principles | Open | non-blocking | — | EA02 |
 | B-06 | Dual Ubuntu LTS support scope | Accepted | G02 | 0008 | EA04, CR05 |
 | B-07 | VM test infrastructure | Open | CR05 | 0015 | CR05 |
 | B-08 | Planning-as-code mechanism | Superseded (by B-27) | — | — | — |
-| B-09 | Native issue types | Open | G03 | 0022 | RG04 |
-| B-10 | Project title | Open | G03 | 0022 | RG04 |
-| B-11 | Priority scale | Open | G03 | 0022 | RG04 |
-| B-12 | Blocked view | Open | G03 | 0022 | RG04 |
-| B-13 | Project automations | Open | G03 | 0022 | RG04 |
-| B-14 | `Refs #` instead of `Closes #` | Open | G04 | — | RG03 |
-| B-15 | Capability milestone codes `M-<CAP>` | Open | first capability selection | — | — |
+| B-09 | GitHub-native issue classification | Accepted | G03 | 0022 | RG04 |
+| B-10 | Engineering roadmap | Accepted | G03 | 0022 | RG04 |
+| B-11 | Four-level priority model | Accepted | G03 | 0022 | RG04 |
+| B-12 | Native dependency-driven blocking | Accepted | G03 | 0022 | RG04 |
+| B-13 | Controlled native Project automation | Accepted | G03 | 0022 | RG04 |
+| B-14 | Evidence-gated issue closure | Accepted | G04 | 0022 | RG03 |
+| B-15 | On-demand capability milestones | Accepted | first capability selection | 0022 | — |
 | B-16 | Central trust ownership | Accepted | G01 | 0012 | AF07 |
 | B-17 | Ansible runtime distribution and version | Open | AF02 | 0009 | AF02 |
 | B-18 | SBOM format and SLSA target | Open | CR03/CR04 | 0018 | CR03, CR04 |
-| B-19 | Roadmap dates | Open | non-blocking | — | — |
+| B-19 | Dependency-driven scheduling | Accepted | non-blocking | 0022 | — |
 | B-20 | Pages and Discussions disabled | Open | non-blocking | — | — |
 | B-21 | English as the canonical engineering language | Accepted | G02 | 0025 | EA01 |
 | B-22 | Commit signing / DCO | Open | non-blocking | — | — |
@@ -361,6 +361,16 @@ The machine-readable source is [`registers/decisions.json`](registers/decisions.
 | B-28 | GitHub-native evidence management | Accepted | G01 | 0004, 0014 | EA06, RG01, RG04 |
 | B-29 | Exposure-driven security (SEL-07) | Accepted | G02 | 0027 | EA05 |
 | B-30 | Explicit AF05 dependency of BF02 | Accepted | G02 | — | AF05, BF02 |
+
+### Gate decisions
+
+Three owner decisions clarify how existing gates are used. They add no gate, work package or requirement and are separate from the 30 B-decisions. None of them authorizes any execution. Conditions, limits and rationale are in `gate_decisions` of the same register.
+
+| ID | Decision | Status | Meaning | ADRs | Work packages |
+|---|---|---|---|---|---|
+| GATE-1 | Implementation authorization scope | Accepted | G05 applies only to work packages whose acceptance gate is G06. Governance and preparation work packages with an earlier acceptance gate can be separately authorized and executed before G05. | 0028 | RG01, RG03, RG04 |
+| GATE-2 | Staged planning automation | Accepted | RG04 provides an external planning tool that materializes the backlog of the development repository. TC04 later provides the reusable planning automation for derived repositories. | 0016, 0030 | RG04, TC04 |
+| GATE-3 | Staged technical verification | Accepted | The RG04 tool is verified in two phases within the existing gates. Phase 1 verifies it before operational use. Phase 2 verifies the actual materialization in the development repository. | 0016, 0028, 0029 | RG04, TC04 |
 
 Earlier owner decisions that remain valid:
 

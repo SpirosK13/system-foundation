@@ -26,12 +26,14 @@
     },
     {
       "id": "B-03",
-      "title": "FA01 as a standalone leaf without parent Epic",
-      "status": "Open",
+      "title": "Standalone foundation acceptance work package",
+      "status": "Accepted",
       "needed_before": "G03",
-      "adrs": [],
+      "adrs": [
+        "0022"
+      ],
       "responsible_work_packages": "RG04",
-      "content": "Recommendation: yes.",
+      "content": "FA01 is one native Task issue without a parent Epic, in the private Project and in the core acceptance milestone M07. No seventh Epic. All 69 direct dependencies and the 34 transitive predecessors of FA01 stay as they are; no redundant transitive dependencies. Closing predecessors never closes FA01; integrated verification and explicit G06 acceptance remain mandatory.",
       "superseded_by": null
     },
     {
@@ -93,82 +95,86 @@
     },
     {
       "id": "B-09",
-      "title": "Native issue types",
-      "status": "Open",
+      "title": "GitHub-native issue classification",
+      "status": "Accepted",
       "needed_before": "G03",
       "adrs": [
         "0022"
       ],
       "responsible_work_packages": "RG04",
-      "content": "Recommendation: not for now.",
+      "content": "Native issue types: Epic (groups work packages), Task (executable work package), Bug (demonstrated defect) and Feature (functional extension). The core backlog has 6 Epics, 35 Tasks, no Bugs and no Features. Compatible existing types are reused; only Epic may need a custom type, and creating it at account level requires separate authorization. Existing types are not deleted, renamed or redefined. No type labels. Hierarchy uses sub-issues; prerequisites use issue dependencies. If native types are unavailable, the limitation is reported and nothing is substituted.",
       "superseded_by": null
     },
     {
       "id": "B-10",
-      "title": "Project title",
-      "status": "Open",
+      "title": "Engineering roadmap",
+      "status": "Accepted",
       "needed_before": "G03",
       "adrs": [
         "0022"
       ],
       "responsible_work_packages": "RG04",
-      "content": "Recommendation: `Engineering Roadmap`.",
+      "content": "Exactly one private Project per engineering project context, titled `Engineering Roadmap` and bound to its repository. Its native ID is the technical identity; a title alone never identifies an existing Project. Unrelated Projects are not adopted. Actual IDs and numbers stay out of reusable files. Creating the Project requires separate authorization.",
       "superseded_by": null
     },
     {
       "id": "B-11",
-      "title": "Priority scale",
-      "status": "Open",
+      "title": "Four-level priority model",
+      "status": "Accepted",
       "needed_before": "G03",
       "adrs": [
         "0022"
       ],
       "responsible_work_packages": "RG04",
-      "content": "Recommendation: P0–P3.",
+      "content": "One Project single-select field `Priority`: P0 Critical, P1 High, P2 Normal (default), P3 Low. P0 only for demonstrated critical urgency; every initial value other than P2 is justified. No priority labels. Priority is independent of dependency order, gates and authorization, is never changed automatically and is operator-owned after initialization.",
       "superseded_by": null
     },
     {
       "id": "B-12",
-      "title": "Blocked view",
-      "status": "Open",
+      "title": "Native dependency-driven blocking",
+      "status": "Accepted",
       "needed_before": "G03",
       "adrs": [
         "0022"
       ],
       "responsible_work_packages": "RG04",
-      "content": "Recommendation: accept UNVERIFIED; no duplicate label.",
+      "content": "The 69 direct dependencies become native issue dependencies. Views Blocked and Blocking use native filters whose behavior is verified in the actual Project. No Blocked status, no blocked label, no redundant transitive dependencies. Dependencies remain after a predecessor is closed; an unblocked issue is neither accepted nor authorized. External blockers are documented in the issue.",
       "superseded_by": null
     },
     {
       "id": "B-13",
-      "title": "Project automations",
-      "status": "Open",
+      "title": "Controlled native Project automation",
+      "status": "Accepted",
       "needed_before": "G03",
       "adrs": [
         "0022"
       ],
       "responsible_work_packages": "RG04",
-      "content": "Recommendation: auto-add and added→Backlog on; PR merged→Done off.",
+      "content": "Enabled: add open issues of the bound repository; set new items to Backlog. Disabled: every other built-in workflow, in particular those that set Done, change progress, close or reopen issues, synchronize status or archive. Status values: Backlog, Ready, In progress, In review, Pending acceptance, Done. Done requires applicable evidence and explicit acceptance. A status never grants authorization. Operator fields are not overwritten; no GitHub Actions workflow replaces native Project features.",
       "superseded_by": null
     },
     {
       "id": "B-14",
-      "title": "`Refs #` instead of `Closes #`",
-      "status": "Open",
+      "title": "Evidence-gated issue closure",
+      "status": "Accepted",
       "needed_before": "G04",
-      "adrs": [],
+      "adrs": [
+        "0022"
+      ],
       "responsible_work_packages": "RG03",
-      "content": "Recommendation: yes.",
+      "content": "References use `Refs #<issue-number>`. Closing keywords (all forms of close, fix and resolve) are prohibited in pull request descriptions, commit messages and squash-merge messages; linking that closes an issue on merge is prohibited as well. Closing requires completed work, independent verification, accepted publication where applicable, PASS for the mandatory applicable requirements, evidence references, explicit owner acceptance and an explicitly authorized transition to Done. Epics and milestones never close on child state alone. Mandatory work packages are not closed as not planned or duplicate without an approved scope decision.",
       "superseded_by": null
     },
     {
       "id": "B-15",
-      "title": "Capability milestone codes `M-<CAP>`",
-      "status": "Open",
+      "title": "On-demand capability milestones",
+      "status": "Accepted",
       "needed_before": "first capability selection",
-      "adrs": [],
+      "adrs": [
+        "0022"
+      ],
       "responsible_work_packages": "—",
-      "content": "Recommendation: yes.",
+      "content": "The seven core milestones stay unchanged. Capability milestones are named `M-<CAPABILITY-ID>` and are native milestones, created only after authorized capability planning; selecting a capability is not enough. None is created during the initial materialization, nor any capability issue. No fixed milestone numbers, no duplicates, no replacement of dependencies by milestones, no automatic closing; operator-owned fields are preserved.",
       "superseded_by": null
     },
     {
@@ -209,12 +215,14 @@
     },
     {
       "id": "B-19",
-      "title": "Roadmap dates",
-      "status": "Open",
+      "title": "Dependency-driven scheduling",
+      "status": "Accepted",
       "needed_before": "non-blocking",
-      "adrs": [],
+      "adrs": [
+        "0022"
+      ],
       "responsible_work_packages": "—",
-      "content": "Recommendation: no dates; sequence view.",
+      "content": "No initial start dates, end dates, milestone deadlines, iterations or sprints. Native dependencies determine the prerequisite order; priority is independent of it. A Sequence view is used as far as native functionality supports it. No scheduler, no calculated deadlines, no paid planning service. Dates require a later explicit owner decision.",
       "superseded_by": null
     },
     {
@@ -366,6 +374,134 @@
     {
       "decision": "Repository security and governance baseline of assignment 01 (G00), including accepted residual risks",
       "reference": "ADR-0004, evidence key EVD-G00"
+    }
+  ],
+  "gate_decisions": [
+    {
+      "id": "GATE-1",
+      "title": "Implementation authorization scope",
+      "status": "Accepted",
+      "option": "A",
+      "content": "G05 applies only to work packages whose acceptance gate is G06. Governance and preparation work packages with an earlier acceptance gate can be separately authorized and executed before G05.",
+      "rationale": "RG01 and RG04 are required for G03, and RG03 for G04. Both gates precede G05. If G05 also applied to these work packages, G03 could never be accepted.",
+      "conditions": [
+        "Gates, work packages, acceptance gates and dependencies stay unchanged",
+        "G05 stays mandatory for every work package accepted at G06",
+        "Every execution still needs its own explicit authorization",
+        "Technical acceptance requirements stay unchanged"
+      ],
+      "limits": [
+        "Does not authorize RG01, RG03, RG04 or any other work package"
+      ],
+      "related_decisions": [
+        "B-25"
+      ],
+      "adrs": [
+        "0028"
+      ],
+      "work_packages": [
+        "RG01",
+        "RG03",
+        "RG04"
+      ],
+      "gates": [
+        "G03",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "requirements": [
+        "REQ-GOV-011"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "GATE-2",
+      "title": "Staged planning automation",
+      "status": "Accepted",
+      "option": "A",
+      "content": "RG04 provides an external planning tool that materializes the backlog of the development repository. TC04 later provides the reusable planning automation for derived repositories.",
+      "rationale": "G03 needs a tested tool, but TC04 is accepted only after G06. Two stages remove that conflict without lowering a safety requirement.",
+      "conditions": [
+        "Both stages meet the complete GitHub automation contract; no safety requirement of RG04 moves to TC04",
+        "The RG04 tool and its operational artifacts stay outside the reusable tree; the planning manifest stays inside it",
+        "The RG04 tool is reproducible, independently reviewable, identified by version and bound to the authorized repository",
+        "TC04 may reuse RG04 components, but is accepted only on its own evidence",
+        "One planning manifest, native GitHub functions and official APIs; no object deletion, paid service, own issue tracker, scheduler or permanent planning platform"
+      ],
+      "limits": [
+        "Does not authorize building or running either tool",
+        "Does not decide the plan file format or the configuration language"
+      ],
+      "related_decisions": [
+        "B-27",
+        "B-28"
+      ],
+      "adrs": [
+        "0016",
+        "0030"
+      ],
+      "work_packages": [
+        "RG04",
+        "TC04"
+      ],
+      "gates": [
+        "G03",
+        "G-TC05"
+      ],
+      "requirements": [
+        "REQ-GOV-013",
+        "REQ-GOV-014",
+        "REQ-GOV-016",
+        "REQ-GOV-017",
+        "REQ-TPL-002"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "GATE-3",
+      "title": "Staged technical verification",
+      "status": "Accepted",
+      "option": "A",
+      "content": "The RG04 tool is verified in two phases within the existing gates. Phase 1 verifies it before operational use. Phase 2 verifies the actual materialization in the development repository.",
+      "rationale": "The tool must be proven before it changes the development repository, while part of the evidence for G03 exists only after it has done so.",
+      "conditions": [
+        "Phase 1 gives eligibility to request authorization for one exact plan; it accepts no requirement, work package or gate",
+        "Phase 1 includes tests on actual GitHub objects in an isolated environment; simulated API responses alone are not sufficient",
+        "Final acceptance of RG04 and G03 needs the evidence of phase 2",
+        "The test environment is a temporary private repository and a separate temporary private Project with synthetic data only",
+        "Test evidence is kept independently of the test environment",
+        "The RG04 test environment does not replace the certification environment of B-26"
+      ],
+      "limits": [
+        "Does not authorize creating, changing or deleting a test repository, test Project, test object or issue type",
+        "Does not authorize the materialization"
+      ],
+      "related_decisions": [
+        "B-25",
+        "B-26",
+        "B-27"
+      ],
+      "adrs": [
+        "0016",
+        "0028",
+        "0029"
+      ],
+      "work_packages": [
+        "RG04",
+        "TC04"
+      ],
+      "gates": [
+        "G03"
+      ],
+      "requirements": [
+        "REQ-GOV-013",
+        "REQ-GOV-014",
+        "REQ-GOV-015",
+        "REQ-GOV-016",
+        "REQ-GOV-017"
+      ],
+      "grants_execution_authorization": false
     }
   ]
 }

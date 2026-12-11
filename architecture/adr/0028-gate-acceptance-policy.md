@@ -14,4 +14,4 @@ Only evidence-supported PASS satisfies an applicable mandatory requirement; FAIL
 
 ## Accepted scope
 
-Strict evidence-based acceptance with statuses, requirement-gate binding and the CI transition policy (B-25).
+Strict evidence-based acceptance with statuses, requirement-gate binding and the CI transition policy (B-25). Accepted clarification GATE-1: G05 applies exclusively to work packages whose acceptance gate is G06 and stays mandatory for each of them; governance and preparation work packages with an earlier acceptance gate remain subject to separate explicit authorization; no gate decision grants execution authorization, and the acceptance rules of B-25 stay unchanged.

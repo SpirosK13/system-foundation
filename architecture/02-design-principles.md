@@ -45,7 +45,7 @@ Status: principles marked Accepted were decided by the owner; P-51 to P-53 were 
 | P-14 | Single Responsibility | Proposed | One reason to change per unit | Core/Cap | Role = one capability aspect | ansible-lint + review |
 | P-15 | Single Source of Truth | Proposed | Each data item has one authoritative source | All | No duplicated config/metadata (incl. Project fields vs native) | Ownership register |
 | P-16 | Modularity | Proposed | Independently selectable modules | Core/Cap | Capability on/off without core change | Selection test TC05 |
-| P-17 | Ownership | Proposed | One owner per resource | All | `architecture/ownership.yaml` covers every managed resource | Schema + conflict test |
+| P-17 | Ownership | Proposed | One owner per resource | All | `architecture/registers/ownership.json` covers every managed resource | Schema + conflict test |
 | P-18 | Contract-driven | Proposed | Interaction via explicit, versioned contracts | All | JSON Schema per contract; unknown keys rejected | Contract tests |
 | P-19 | Loose Coupling | Proposed | Minimal knowledge between modules | All | Modules communicate only via contract | Dependency review |
 | P-20 | High Cohesion | Proposed | Related responsibilities kept together | All | ditto | ditto |
@@ -139,6 +139,6 @@ Testable criteria; no universal implementation is claimed.
 | ES-13 | Evidence | Evidence = exact SHA + CI run URL + artifact checksum; PASS only with evidence; FAIL/BLOCKED/DEFERRED/UNVERIFIED explicit. Until CI is accepted: exact content SHA, reproducible local validation output and independent review record instead of a CI run URL (CI transition policy). |
 | ES-14 | Policy as code | Policy rules (name agnosticism, forbidden patterns, workflow permissions) as machine-checkable rules in `policy/` |
 | ES-15 | GitOps principles | Git is the desired state; change via PR; no permanent reconciler required; drift is detected and corrected via an approved run |
-| ES-16 | GitHub metadata | GitHub metadata exclusively via `scripts/github/` (gh CLI) with plan/apply/verify ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)). |
+| ES-16 | GitHub metadata | GitHub metadata exclusively via the gh CLI with separate plan, apply and verify ([GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract)). Reusable automation in the repository tree: only in `scripts/github/` (TC04). The external RG04 tool for the development repository stays outside the tree and meets the same contract (GATE-2). |
 
 ES-03 refers to the [gate acceptance policy](../docs/governance/acceptance-policy.md) for acceptance.

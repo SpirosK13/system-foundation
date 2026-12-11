@@ -41,12 +41,26 @@ Architecture verification (graph, schema, selection and binding checks on these 
 | G02 | Architecture, requirements and ADRs accepted in Git (M01) | 02 phase B |
 | G03 | Planning manifest accepted **and** materialized from it, verified | 02 phase B |
 | G04 | Publication acceptance assignment 02 (M01 + M02) | 02 phase D |
-| G05 | Work package authorization core (per WP) | 03 |
+| G05 | Implementation authorization, per work package, only for work packages accepted at G06 (GATE-1) | 03 |
 | G06 | Core acceptance (FA01) | 03 |
 | G-<CAP> | Capability acceptance; AG-01 for DAT+RES | 04–12 |
 | G-TC05 | Candidate template test | 13 |
 | G-TC06 | Certification and template flag official source | 13 |
 | G-INIT-A…D | Per instance | 14 |
+
+**Scope of G05 (GATE-1).** G05 is mandatory before implementation of every work package whose acceptance gate is G06. A work package with an earlier acceptance gate, such as RG01, RG03 or RG04, can be authorized before G05. It always needs its own explicit authorization.
+
+**Five kinds of prerequisite.** They are not interchangeable:
+
+| Kind | Meaning |
+|---|---|
+| Dependency | This work builds on another work package. The relation ends when that work package is accepted |
+| Authorization | The owner has explicitly permitted this exact step |
+| Execution | Something must exist or be configured before the step can run |
+| Verification | Evidence must exist before the next step |
+| Acceptance | The owner has accepted a work package or gate on evidence |
+
+A work package can be accepted as soon as its own criteria are met with evidence. A gate is accepted only when all its requirements are PASS. RG01 is therefore accepted before implementation of RG04 starts, and G03 only after both. Acceptance, a status, a priority or a gate decision never authorizes execution.
 
 ## Gate requirements (machine-checked for closure)
 
@@ -106,7 +120,7 @@ Capability milestones (`M-NET` … `M-OPS`) and `M-TC` are only created upon sel
 
 ## Work package baseline
 
-The machine-readable source is [`registers/work-packages.json`](registers/work-packages.json). The normative planning manifest and its materialization in GitHub belong to RG04 (G03).
+The machine-readable source is [`registers/work-packages.json`](registers/work-packages.json). The normative planning manifest ([`planning-manifest.json`](../template/planning/planning-manifest.json)) and its materialization in GitHub belong to RG04 (G03).
 
 Six Epic parents and FA01 without parent [B-03]. The Requirements column is derived from the register ([Requirements register](04-requirements-and-decisions.md#requirements-register)): a WP shows every requirement that refers to it.
 
@@ -282,20 +296,27 @@ Epic dependencies are **not** created as separate native relations (no duplicati
 
 ## Acceptance criteria per work package
 
-General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)). Specific (changes):
+General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)). The following rules apply to every criterion below:
+
+- Work package criteria are cumulative with the applicable requirements and never replace, narrow or waive them.
+- Every applicable mandatory verification specification stays binding, also where a criterion does not repeat it.
+- A criterion is a short summary. Where it seems to say less than a requirement, the requirement applies.
+- A successful schema or validator run does not by itself prove that a result meets a requirement in substance.
+
+Specific (changes):
 
 | Key | Specific acceptance criteria |
 |---|---|
 | EA01 | C4 views; six layers; capability catalog with status `designed`; non-scope explicit |
 | EA02 | P-01–P-53 + PC-01–05 complete; consolidation proposals marked, not executed |
 | EA03 | STRIDE per asset/trust boundary incl. template supply chain, initial trust boundary and planning |
-| EA04 | `requirements.yaml` schema-valid; each REQ with source, principle, VT-ID; ADRs with status and typed relations; ADR graph acyclic |
+| EA04 | `architecture/registers/requirements.json` schema-valid; each REQ with source, principle, VT-ID; ADRs with status and typed relations; ADR graph acyclic |
 | EA05 | Contract schemas, ownership schema, `template/manifest.json` with dependency types, profile model, selection rules and validation matrix schema; all examples ([Positive and negative examples](05-contracts-and-capabilities.md#positive-and-negative-examples)) succeed with the expected outcome |
 | EA06 | Test strategy, gate acceptance policy ([Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)), DoR/DoD, evidence model with separation in accordance with [Public information handling and evidence separation](03-security-and-privacy.md#public-information-handling-and-evidence-separation) |
 | RG01 | Structure without empty directories; README with status pre-1.0, `uncertified` |
 | RG02 | `LICENSE` = unmodified Apache-2.0; `SECURITY.md` with private vulnerability reporting; both in one separate pull request (B-04); `GET /license` = apache-2.0 |
 | RG03 | PR template with DoR/DoD, security, evidence, name agnosticism; `Refs #` line |
-| RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) specified as acceptance tests; normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; `settings-baseline.yaml` equal to ADR-0004 |
+| RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) specified and executed (GATE-2, GATE-3); normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; settings baseline in `template/` (required artifact; format not decided) equal to ADR-0004 |
 | CR01 | SHA pins, minimal permissions, no `pull_request_target` with PR checkout; negative fixture fails |
 | CR02 | All lint jobs plus manifest, graph and evidence separation check; negative fixtures fail |
 | CR03 | Gitleaks detects synthetic secret fixture; SBOM; CodeQL where applicable |
@@ -307,14 +328,14 @@ General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance po
 | AF03 | Schemas reject unknown/duplicate keys; allowlist |
 | AF04 | Same role local and via SSH; measures [Remote privilege management](03-security-and-privacy.md#remote-privilege-management) demonstrable; host or identity not provisioned via AV-01/AV-02 is rejected |
 | AF05 | Host and shared resource lock with lock record ([Locking and connection loss](05-contracts-and-capabilities.md#locking-and-connection-loss)); `execution_unknown` blocks; independent lock/process check; forced recovery only with authorization; negative tests [Locking and connection loss](05-contracts-and-capabilities.md#locking-and-connection-loss) |
-| AF06 | Atomic status; per node + total; invalidation |
+| AF06 | Atomic status per node and overall, invalidated on error, reboot or drift (interruption test); no personal data in logs, status or tests, synthetic fixtures only (redaction test and review); one health/readiness contract, reviewed and schema-checked with positive and negative fixtures; test status and fixtures cannot issue production status (fixture attempt fails) |
 | AF07 | Redaction; host key mismatch fails; undeclared trust extension rejected; time trust level in status |
 | AF08 | Only tested backup/rollback paths |
 | AF09 | `changed=0` and independent snapshot comparison ([Independent verification of idempotence](05-contracts-and-capabilities.md#independent-verification-of-idempotence)) |
 | AF10 | Contract and VM tests green at exact SHA |
 | BF01 | Thin entrypoint; ShellCheck/shfmt/Bats |
 | BF02 | Phases demonstrable; time plausibility before trust use; AV-01/AV-02 checked in preflight; mutating phases refused without a valid AF05 lock (B-30) |
-| BF03 | `reboot_required`, `stale`, `unknown` block |
+| BF03 | `unknown`, `stale`, `failed`, `reboot_required` and `unreachable` each block mutation (negative readiness tests); required reboot detected (VM demonstration); status invalidated |
 | BF04 | Single node and ≥2 VMs |
 | DF01 | Thin entrypoint |
 | DF02 | Deploy refuses if one node/service is not ready |
@@ -322,73 +343,147 @@ General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance po
 | DF04 | A→B relocation and recovery; no HA claim |
 | FA01 | All applicable mandatory core requirements **PASS** ([Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)); N.A. substantiated; DEFERRED only with formal decision outside scope; no FAIL/BLOCKED/UNVERIFIED; residual risks registered separately; G06 report |
 
-## Planning model (Proposed; materialized at G03)
+## Planning model (materialized at G03)
 
-The items below describe one proposed private GitHub Project. Nothing is created before G03 authorization. Decisions B-03 and B-09 to B-13 are open.
+The machine-readable definition is the planning manifest, [`planning-manifest.json`](../template/planning/planning-manifest.json), checked against [`planning-manifest.schema.json`](../contracts/planning-manifest.schema.json). It derives work packages, dependencies, milestones and requirement links from the registers and adds only planning definitions. It implements decisions B-03, B-09 to B-15 and B-19. Nothing is created in GitHub before the manifest is accepted and merged and the materialization is separately authorized.
 
 ### Project
 
-| Attribute | Proposal |
+| Attribute | Definition |
 |---|---|
 | Owner | The repository owner (user account) |
 | Title | `Engineering Roadmap` [B-10] |
 | Visibility | **Private [A]** |
-| Link | Only the template source repository |
-| Content | Only issues/PRs from this repo; no draft items with confidential content |
+| Identity | Native Project ID, kept in the execution context; never the title alone [B-10] |
+| Link | Only the repository that holds the manifest |
+| Content | Only issues from this repository; pull requests are not added automatically; no draft items with confidential content |
+| Issue types | Epic, Task, Bug, Feature [B-09]; initially 6 Epics and 35 Tasks |
 
 ### Fields
 
 | Field | Type | Values |
 |---|---|---|
-| Status | Single select | Backlog, Ready, In Progress, Review, Done |
-| Priority | Single select | P0–P3 [B-11] |
-| Area | Single select | Governance, Architecture, CI/Release, Automation, Bootstrap, Deploy, Acceptance |
-| Work Type | Single select | Architecture, ADR, Governance, Implementation, Test, Documentation, Acceptance |
-| *Native* | Milestone, Parent, Sub-issues, Assignees, Linked PRs | Do not duplicate |
+| Status | Single select | Backlog, Ready, In progress, In review, Pending acceptance, Done [B-13] |
+| Priority | Single select | P0 Critical, P1 High, P2 Normal (default), P3 Low [B-11] |
+| *Native* | Issue type, Milestone, Parent, Sub-issues, Dependencies, Assignees, Linked PRs | Do not duplicate |
+
+There are no date or iteration fields [B-19]. There are no other custom fields: Area and Work Type exist only in the work package register (ADR-0022).
 
 Stable key in the title prefix and in the hidden marker `<!-- stable-key: EA01 -->`.
 
 ### Views
 
-| View | Layout | Content |
-|---|---|---|
-| Backlog | Table | Status Backlog/Ready |
-| Execution board | Board | Columns = Status |
-| **Sequence** (replaces Roadmap) | Table/Board | Grouped per milestone M01→M07, sorted by stable key; shows order and progress (sub-issues progress) **without dates** |
-| ADR | Table | Work Type = ADR |
-| Blocked | Table | Native blocked-by filter if available — UNVERIFIED [B-12] |
-| Acceptance | Table | Status Review or Work Type Acceptance |
+| View | Approved purpose | Proposed layout | Filter | Grouped by | Sorted by | Support |
+|---|---|---|---|---|---|---|
+| Backlog | Overview of the applicable engineering work | Table | `is:issue` | — | Title | Documented |
+| Board | Work by engineering status | Board | `is:issue` | Status | Title | Documented |
+| Blocked | Open work packages that are blocked by an open issue | Table | `is:issue is:open is:blocked` | Milestone | Title | Unverified |
+| Blocking | Open work packages that block another open issue | Table | `is:issue is:open is:blocking` | Milestone | Title | Unverified |
+| Sequence | Dependency-driven execution order, as far as GitHub supports it | Table | `is:issue -type:Epic` | Milestone | Title | Unverified |
 
-A Roadmap layout requires date or iteration fields. These are only added once the owner decides on real target dates [B-19]; until then no roadmap with fictitious deadlines exists (REQ-GOV-015).
+The owner approved these five views and their purpose. The configuration is a proposal: it is checked in the actual Project before a view is relied on. *Documented* means that GitHub documents every part of it; *unverified* means that at least one part is not documented for Projects. If a filter does not work there, this is reported and not replaced by a label, status or other register. Sequence shows a static order; GitHub does not calculate a dependency order. A roadmap layout needs date or iteration fields and is not used [B-19] (REQ-GOV-015).
 
 ### Workflow
 
-Status flow: Backlog → Ready (DoR) → In Progress (WP authorization) → Review (PR ready, CI green) → Done (only after owner acceptance in accordance with [Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)). Issues are closed manually. Project automation [B-13]: auto-add and "added → Backlog" on; "PR merged → Done" off.
+Status flow: Backlog → Ready (DoR) → In progress (work authorized) → In review (result under review) → Pending acceptance (waiting for the owner) → Done (only after owner acceptance in accordance with [Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)). A status never grants authorization. Issues are closed only on accepted evidence and with explicit authorization; references use `Refs #`, never closing keywords [B-14].
 
-**Work packages already executed at materialization:** WPs that were executed via PR before materialization (e.g. EA01–EA06, RG02, RG04) are created with status Review and an evidence link to the merged PR. They are only closed after owner acceptance.
+Project automation [B-13]: only adding open issues and setting the initial status Backlog are enabled. Every other built-in workflow is disabled, in particular those that set Done, close or reopen issues, synchronize status or archive. This is established before items are added, because a new Project may have such workflows enabled.
+
+**Work packages accepted before materialization:** all issues are created open and in Backlog. For EA01 to EA06 (`EVD-G02`) and RG02 (`EVD-RG02`) the approved final state is closed as completed, with status Done. It applies only where the evidence key resolves to accepted evidence of the repository concerned. Attaching the evidence, closing the issue and setting Done are separate, explicitly authorized steps. Epic EA and milestone M01 follow only after their own criteria have been assessed and their closure is authorized. All other work stays open. A derived repository does not inherit any acceptance.
 
 ### Labels
 
-No new planning labels; existing default labels remain.
+No new planning labels; existing default labels remain. Type, priority and blocking are never expressed as labels [B-09, B-11, B-12].
 
 ## Phased execution strategy
 
-| Step | Phase | Action | Authorization | Stop |
-|---|---|---|---|---|
-| 1 | 02-A | Architecture review; owner decisions [Owner decisions](04-requirements-and-decisions.md#owner-decisions) | — | **G01** (accepted) |
-| 2 | 02-B | PR: `LICENSE` + `SECURITY.md` (RG02) | Separate | Merge approval |
-| 3 | 02-B | PR: `architecture/`, ADRs, requirements, execution contract, `template/manifest.json` (EA01–EA06) | Separate | **G02** |
-| 4 | 02-B | PR: README/structure (RG01) + normative planning manifest and settings baseline (RG04), validated locally | Separate | Manifest accepted |
-| 5 | 02-B | Read-only verification of GitHub limits and Ansible `uri` claim | Separate | Report |
-| 6 | 02-B | `plan` from merged manifest SHA → owner reviews plan → `apply` → `verify` → second `apply` (0 mutations) | Separate (GitHub metadata) | **G03** |
-| 7 | 02-C | PR: RG03 (CONTRIBUTING, templates) | Per WP | Review |
-| 8 | 02-D | Final report | — | **G04** |
-| 9 | 03 | Core WPs per G05 according to DAG | Per WP | G06 |
-| 10 | 04–12 | Capabilities after selection decision | Per capability | G-<CAP> |
-| 11 | 13 | TC01–TC04; candidate template **only after separate authorization**; TC06 | Separate | G-TC06 |
-| 12 | 14 | Per new system | Separate | G-INIT |
+| Step | Assignment | Activity | Kind | Requires | Separate authorization | Gate |
+|---|---|---|---|---|---|---|
+| S01 | 02-A | Architecture review and owner decisions | Acceptance | — | — | **G01** |
+| S02 | 02-B | Publish LICENSE and SECURITY.md | Implementation | S01 | RG02 | — |
+| S03 | 02-B | Publish architecture, registers and contracts | Implementation | S01 | EA01 to EA06 | — |
+| S04 | 02-B | Accept the architecture in Git | Acceptance | S03 | — | **G02** |
+| S05 | 02-B | Review the planning manifest independently | Review | S04 | — | — |
+| S06 | 02-B | Merge the planning manifest | Publication | S05 | Publication of the reviewed manifest | — |
+| S07 | 02-B | Verify GitHub limits and the Ansible `uri` claim, read-only | Verification | — | Read-only verification | — |
+| S08 | 02-B | Complete repository structure and README | Implementation | S04 | RG01 | — |
+| S09 | 02-B | Accept RG01 as work package | Acceptance | S08 | — | — |
+| S10 | 02-B | Complete the settings baseline | Implementation | S09 | Settings baseline of RG04 | — |
+| S11 | 02-B | Build the external planning tool. Condition: Plan file format decided (ADR-0016) | Implementation | S07, S09 | Planning tool of RG04 | — |
+| S12 | 02-B | Verify the tool locally, with a simulated GitHub API | Verification, phase 1 | S11 | — | — |
+| S13 | 02-B | Verify the tool on GitHub in the isolated test environment | Verification, phase 1 | S12 | Test environment, test objects, changes and deletions, each listed | — |
+| S14 | 02-B | Review the tool independently; result: eligible for operational use or not | Review, phase 1 | S13 | — | — |
+| S15 | 02-B | Establish missing GitHub prerequisites, such as issue type Epic | Execution | — | Each change at account level | — |
+| S16 | 02-B | Generate a fresh plan from the merged manifest, read-only | Plan, phase 2 | S06, S10, S14, S15 | — | — |
+| S17 | 02-B | Apply the plan | Execution, phase 2 | S16 | Exactly this plan | — |
+| S18 | 02-B | Read back objects, relations, Project configuration and workflows | Verification, phase 2 | S17 | — | — |
+| S19 | 02-B | Attach evidence to earlier accepted work and close it | Execution, phase 2 | S18 | Each closure | — |
+| S20 | 02-B | Plan again: no remaining actions, operator values unchanged | Verification, phase 2 | S18, S19 | — | — |
+| S21 | 02-B | Review the materialization and its evidence independently | Review, phase 2 | S20 | — | — |
+| S22 | 02-B | Accept RG04 as work package | Acceptance | S10, S21 | — | — |
+| S23 | 02-B | Accept the materialized planning | Acceptance | S09, S22 | — | **G03** |
+| S24 | 02-C | Complete review and contribution process | Implementation | S09 | RG03 | — |
+| S25 | 02-D | Report on assignment 02 and accept the governance publication | Acceptance | S02, S23, S24 | — | **G04** |
+| S26 | 03 | Authorize implementation, per work package | Authorization | S25 | — | **G05** |
+| S27 | 03 | Implement the work packages accepted at G06, in dependency order | Implementation | S26 | G05, per work package | — |
+| S28 | 03 | Accept the core (FA01) | Acceptance | S27 | — | **G06** |
+| S29 | 04–12 | Build selected capabilities, in parallel where dependencies permit | Implementation | S28 | Each capability after its selection decision | **G-<CAP>** |
+| S30 | 13 | Build certification and reusable planning automation | Implementation | S28 | TC01 to TC04 | — |
+| S31 | 13 | Test the candidate template | Verification | S30 | Candidate repository (B-26) | **G-TC05** |
+| S32 | 13 | Certify and enable the template | Acceptance | S31 | Template Repository setting | **G-TC06** |
+| S33 | 14 | Create a new system from the certified template | Implementation | S32 | Each system | **G-INIT** |
 
 No direct pushes to `main`; every PR as Draft until review.
+
+The order of the steps is the intended order; only *Requires* is binding, together with the [work package dependencies](#core--native-blocked-by-relations-leaf-level). The steps are not gates. A dash under *Separate authorization* means that the step needs nothing beyond the authorization of its assignment. The machine-readable source is `execution_sequence` in [`registers/work-packages.json`](registers/work-packages.json). Drafting, reviewing and merging the planning manifest is separately authorized preparation; it does not start or accept the rest of RG04.
+
+## Staged verification of the planning automation
+
+Decision GATE-3 sets two phases for the RG04 tool within the existing gates:
+
+| Phase | Where | Purpose | Result | Not established |
+|---|---|---|---|---|
+| 1 Pre-execution verification | Local with simulated GitHub API; isolated GitHub test environment | Show that the planning tool is safe enough for operational use | Eligibility to request authorization for one exact plan | Acceptance of any requirement; Acceptance of RG04; Acceptance of G03; Authorization of apply |
+| 2 Operational verification | Development repository | Verify the actual materialization | Evidence for the acceptance of RG04 and G03, after independent review | Acceptance of TC04; Certification of the template |
+
+Phase 2 uses a fresh plan from the merged manifest and needs authorization for exactly that plan. Final acceptance of RG04 and G03 follows only after readback, repeated planning and independent review.
+
+| Activity | Local (phase 1) | Isolated GitHub (phase 1) | Operational (phase 2) | Basis |
+|---|---|---|---|---|
+| Manifest syntax, schema and consistency | Yes | — | — | REQ-GOV-009, REQ-ARC-012 |
+| Exact approved manifest and exact authorized plan | — | — | Yes | REQ-GOV-013, REQ-GOV-014 |
+| Repository and Project identity; a mismatch is refused | Yes | Yes | Yes | REQ-GOV-013 |
+| Plan hash; a changed plan is refused | Yes | Yes | — | REQ-GOV-014 |
+| Stale plan is refused | Yes | Yes | — | REQ-GOV-016 |
+| Duplicate stable keys are detected and prevented | Yes | Yes | Yes | REQ-GOV-009, REQ-GOV-016 |
+| Reconciliation logic | Yes | Yes | — | REQ-GOV-014 |
+| Simulated permission failure, rate limit and connection loss | Yes | — | — | REQ-GOV-016 |
+| Simulated uncertain outcome of a change | Yes | — | — | REQ-GOV-016, GATE-2 |
+| Partial execution and safe resumption | Yes | Yes | — | REQ-GOV-016 |
+| Concurrent apply is refused | Yes | Yes | — | REQ-GOV-016 |
+| Operator-owned values are preserved | Yes | Yes | Yes | REQ-GOV-017 |
+| Issue creation and issue types, where supported and authorized | — | Yes | Yes | B-09 |
+| Parent relations and dependencies | — | Yes | Yes | B-09, B-12 |
+| Milestone creation and assignment | — | Yes | Yes | B-15 |
+| Private Project, membership, Status and Priority | — | Yes | Yes | B-10, B-11, B-13, REQ-GOV-015 |
+| Views and Project workflows | — | Yes | Yes | B-12, B-13 |
+| Complete backlog: number of objects, parents, dependencies and milestones | — | — | Yes | REQ-ARC-012 |
+| Evidence attachment and authorized closure of earlier accepted work | — | — | Yes | B-14 |
+| Complete readback | — | Yes | Yes | REQ-GOV-014 |
+| Repeated planning gives no actions | Yes | Yes | Yes | REQ-GOV-014 |
+| Evidence per requirement for acceptance | — | — | Yes | REQ-GOV-011 |
+
+"Yes" is required. A simulated GitHub API never proves the behavior of GitHub. Faults are never injected into the development repository.
+
+**Isolated test environment.**
+
+- A temporary private repository and a separate temporary private Project, both bound by their native identity.
+- Synthetic issues, milestones, relations and operator values only; no production, personal or confidential data, no credentials in fixtures, no paid features.
+- Never the development repository, and never the candidate repository of B-26.
+- Creation, test changes and deletion each need separate authorization; one authorization may list several exact objects and operations.
+- Evidence is stored outside the test environment before anything is deleted.
+
+**Separate authorization** is needed to: create the test repository; create the test Project; create or change issue types at account level; create test objects; run tests that change GitHub; delete test objects; delete the test Project; delete the test repository; apply a materialization plan; attach evidence, close issues and set Done.
 
 ## Remaining technical implementation conditions
 

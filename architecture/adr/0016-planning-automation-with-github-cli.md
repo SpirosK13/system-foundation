@@ -14,13 +14,13 @@ gh CLI with separate plan, apply and verify; manifest SHA and repository/Project
 
 ## Accepted scope
 
-Behavioral contract of GitHub automation: plan/apply/verify, identity and manifest binding, fingerprints, stale-plan and conflict detection, concurrency protection, resumption, no deletes, operator-owned fields (B-27).
+Behavioral contract of GitHub automation: plan/apply/verify, identity and manifest binding, fingerprints, stale-plan and conflict detection, concurrency protection, resumption, no deletes, operator-owned fields (B-27). The contract applies in full to both stages: the external RG04 tool for the development repository and the reusable TC04 automation for derived repositories (GATE-2). RG04 is verified in two phases: before operational use and on the actual materialization (GATE-3).
 
 ## Unresolved prerequisites (not accepted)
 
 | Item | Depends on | Blocks | Why the accepted scope does not depend on it |
 |---|---|---|---|
-| Serialization format of planning manifests and plan files | ADR-0010 | RG04 implementation | The accepted behavior holds for any serialization format; the format must be decided before RG04 writes the manifest |
+| Serialization format of plan files | ADR-0010 | RG04 implementation | The accepted behavior holds for any serialization format. The planning manifest uses JSON and JSON Schema like the existing registers, by owner decision limited to planning registers; this does not decide ADR-0010. The plan file format must be decided before RG04 implements plan and apply |
 
 ## Design constraints
 

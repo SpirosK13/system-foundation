@@ -159,6 +159,113 @@
         },
         "uniqueItems": true
       }
+    },
+    "implementation_authorization": {
+      "type": "object",
+      "properties": {
+        "gate": {
+          "type": "string",
+          "pattern": "^G(\\d{2}|-[A-Z0-9]+|-<CAP>)$"
+        },
+        "applies_to_acceptance_gates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^G(\\d{2}|-[A-Z0-9]+|-<CAP>)$"
+          },
+          "minItems": 1
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^GATE-\\d+$"
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "gate",
+        "applies_to_acceptance_gates",
+        "decision",
+        "rule"
+      ],
+      "additionalProperties": false
+    },
+    "execution_sequence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S\\d{2}$"
+          },
+          "assignment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "activity": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "review",
+              "publication",
+              "implementation",
+              "verification",
+              "plan",
+              "execution",
+              "acceptance",
+              "authorization"
+            ]
+          },
+          "work_packages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^S\\d{2}$"
+            },
+            "uniqueItems": true
+          },
+          "authorization": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gate": {
+            "type": "string",
+            "pattern": "^G(\\d{2}|-[A-Z0-9]+|-<CAP>)$"
+          },
+          "verification_phase": {
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "assignment",
+          "activity",
+          "kind",
+          "work_packages",
+          "requires"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
     }
   },
   "required": [
@@ -169,7 +276,9 @@
     "work_packages",
     "gate_order",
     "work_package_gates",
-    "gate_requirements"
+    "gate_requirements",
+    "implementation_authorization",
+    "execution_sequence"
   ],
   "additionalProperties": false
 }
