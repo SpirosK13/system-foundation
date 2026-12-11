@@ -29,6 +29,7 @@ Operating derived systems, production data, provider accounts and paid services 
 | [`architecture/`](architecture/README.md) | Architecture documents, decision records and machine-readable registers. Start here |
 | [`contracts/`](contracts/) | JSON Schemas for machine-readable files and interfaces |
 | [`docs/governance/`](docs/governance/) | Execution contract and acceptance policy |
+| [`.github/`](.github/) | Templates for issues and pull requests |
 | [`template/`](template/) | Generic machine-readable definitions, such as the capability manifest and the planning manifest |
 | [`tests/fixtures/`](tests/fixtures/) | Synthetic examples for checking the contracts and selection rules |
 
@@ -38,7 +39,7 @@ Configuration, secrets, identifiers and evidence of an actual system or reposito
 
 ## Contributing
 
-There is no contribution guide yet. Every change goes through a pull request and review. The rules are in the [execution contract](docs/governance/execution-contract.md) and the [acceptance policy](docs/governance/acceptance-policy.md).
+Read the [contribution guide](CONTRIBUTING.md) before you open an issue or a pull request. Every change goes through a pull request and review. The rules are in the [execution contract](docs/governance/execution-contract.md) and the [acceptance policy](docs/governance/acceptance-policy.md).
 
 ## Security
 
