@@ -157,12 +157,12 @@
   "views": [
     {
       "name": "Backlog",
-      "purpose": "Overview of the open work that has not started",
+      "purpose": "Overview of the applicable engineering work",
       "purpose_status": "owner-approved",
       "configuration": {
         "status": "proposed",
         "layout": "table",
-        "filter": "is:issue is:open status:Backlog,Ready",
+        "filter": "is:issue",
         "sort_by": [
           "Title"
         ]
@@ -171,7 +171,7 @@
         "status": "documented",
         "note": "Not tried in an actual Project"
       },
-      "check_in_actual_project": "Shows every open issue in Backlog or Ready and nothing else"
+      "check_in_actual_project": "Equals all issues in the Project, open and closed, in each of the six statuses; no pull requests"
     },
     {
       "name": "Board",
@@ -1322,7 +1322,7 @@
         "VT-TST-002"
       ],
       "verification_approach": "Review: VT-CTR-003; Test: VT-PRV-001, VT-AUT-007, VT-TST-002",
-      "acceptance_criteria": "Atomic status; per node + total; invalidation",
+      "acceptance_criteria": "Atomic status per node and overall, invalidated on error, reboot or drift (interruption test); no personal data in logs, status or tests, synthetic fixtures only (redaction test and review); one health/readiness contract, reviewed and schema-checked with positive and negative fixtures; test status and fixtures cannot issue production status (fixture attempt fails)",
       "initial_priority": "P2",
       "evidence": {
         "key": "EVD-AF06",
@@ -1575,7 +1575,7 @@
         "AF08"
       ],
       "purpose": "Make readiness a verified state",
-      "scope": "Readiness that blocks on unknown, outdated, failed, unreachable or reboot-required state; reboot detection; status invalidation",
+      "scope": "Readiness that blocks on unknown, stale, failed, unreachable or reboot-required state; reboot detection; status invalidation",
       "non_scope": "Monitoring after bootstrap",
       "responsible_requirements": [
         "REQ-SEC-002",
@@ -1587,7 +1587,7 @@
         "VT-BOOT-002"
       ],
       "verification_approach": "Test: VT-SEC-002; Demonstration: VT-BOOT-002",
-      "acceptance_criteria": "`reboot_required`, `stale`, `unknown` block",
+      "acceptance_criteria": "`unknown`, `stale`, `failed`, `reboot_required` and `unreachable` each block mutation (negative readiness tests); required reboot detected (VM demonstration); status invalidated",
       "initial_priority": "P2",
       "evidence": {
         "key": "EVD-BF03",
@@ -1799,6 +1799,15 @@
       ]
     }
   ],
+  "acceptance_semantics": {
+    "source": "docs/governance/acceptance-policy.md",
+    "rules": [
+      "Work package criteria are cumulative with the applicable requirements and never replace, narrow or waive them.",
+      "Every applicable mandatory verification specification stays binding, also where a criterion does not repeat it.",
+      "A criterion is a short summary. Where it seems to say less than a requirement, the requirement applies.",
+      "A successful schema or validator run does not by itself prove that a result meets a requirement in substance."
+    ]
+  },
   "definition_of_ready": {
     "source": "architecture/registers/principles.json, standard ES-02",
     "text": "Stable key, goal, scope/non-scope, requirement IDs, dependencies resolved or planned, acceptance criteria, test approach, risks, authorization present"

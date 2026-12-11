@@ -296,7 +296,14 @@ Epic dependencies are **not** created as separate native relations (no duplicati
 
 ## Acceptance criteria per work package
 
-General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)). Specific (changes):
+General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance policy](../docs/governance/acceptance-policy.md#gate-acceptance-policy)). The following rules apply to every criterion below:
+
+- Work package criteria are cumulative with the applicable requirements and never replace, narrow or waive them.
+- Every applicable mandatory verification specification stays binding, also where a criterion does not repeat it.
+- A criterion is a short summary. Where it seems to say less than a requirement, the requirement applies.
+- A successful schema or validator run does not by itself prove that a result meets a requirement in substance.
+
+Specific (changes):
 
 | Key | Specific acceptance criteria |
 |---|---|
@@ -321,14 +328,14 @@ General for each WP: DoD (ES-03) and gate acceptance policy ([Gate acceptance po
 | AF03 | Schemas reject unknown/duplicate keys; allowlist |
 | AF04 | Same role local and via SSH; measures [Remote privilege management](03-security-and-privacy.md#remote-privilege-management) demonstrable; host or identity not provisioned via AV-01/AV-02 is rejected |
 | AF05 | Host and shared resource lock with lock record ([Locking and connection loss](05-contracts-and-capabilities.md#locking-and-connection-loss)); `execution_unknown` blocks; independent lock/process check; forced recovery only with authorization; negative tests [Locking and connection loss](05-contracts-and-capabilities.md#locking-and-connection-loss) |
-| AF06 | Atomic status; per node + total; invalidation |
+| AF06 | Atomic status per node and overall, invalidated on error, reboot or drift (interruption test); no personal data in logs, status or tests, synthetic fixtures only (redaction test and review); one health/readiness contract, reviewed and schema-checked with positive and negative fixtures; test status and fixtures cannot issue production status (fixture attempt fails) |
 | AF07 | Redaction; host key mismatch fails; undeclared trust extension rejected; time trust level in status |
 | AF08 | Only tested backup/rollback paths |
 | AF09 | `changed=0` and independent snapshot comparison ([Independent verification of idempotence](05-contracts-and-capabilities.md#independent-verification-of-idempotence)) |
 | AF10 | Contract and VM tests green at exact SHA |
 | BF01 | Thin entrypoint; ShellCheck/shfmt/Bats |
 | BF02 | Phases demonstrable; time plausibility before trust use; AV-01/AV-02 checked in preflight; mutating phases refused without a valid AF05 lock (B-30) |
-| BF03 | `reboot_required`, `stale`, `unknown` block |
+| BF03 | `unknown`, `stale`, `failed`, `reboot_required` and `unreachable` each block mutation (negative readiness tests); required reboot detected (VM demonstration); status invalidated |
 | BF04 | Single node and ≥2 VMs |
 | DF01 | Thin entrypoint |
 | DF02 | Deploy refuses if one node/service is not ready |
@@ -368,7 +375,7 @@ Stable key in the title prefix and in the hidden marker `<!-- stable-key: EA01 -
 
 | View | Approved purpose | Proposed layout | Filter | Grouped by | Sorted by | Support |
 |---|---|---|---|---|---|---|
-| Backlog | Overview of the open work that has not started | Table | `is:issue is:open status:Backlog,Ready` | — | Title | Documented |
+| Backlog | Overview of the applicable engineering work | Table | `is:issue` | — | Title | Documented |
 | Board | Work by engineering status | Board | `is:issue` | Status | Title | Documented |
 | Blocked | Open work packages that are blocked by an open issue | Table | `is:issue is:open is:blocked` | Milestone | Title | Unverified |
 | Blocking | Open work packages that block another open issue | Table | `is:issue is:open is:blocking` | Milestone | Title | Unverified |

@@ -928,6 +928,27 @@
       "minItems": 35,
       "maxItems": 35
     },
+    "acceptance_semantics": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "const": "docs/governance/acceptance-policy.md"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 4
+        }
+      },
+      "required": [
+        "source",
+        "rules"
+      ],
+      "additionalProperties": false
+    },
     "definition_of_ready": {
       "type": "object",
       "properties": {
@@ -1337,6 +1358,7 @@
     "milestones",
     "epics",
     "work_packages",
+    "acceptance_semantics",
     "definition_of_ready",
     "initial_states",
     "materialization",
