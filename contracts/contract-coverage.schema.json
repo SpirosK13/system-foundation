@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/contract-coverage.schema.json",
+  "title": "Contract coverage register",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "Proposed",
+        "Accepted"
+      ]
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "concept": {
+            "type": "string",
+            "minLength": 1
+          },
+          "schemas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z-]+\\.schema\\.json$"
+            },
+            "minItems": 1
+          },
+          "json_pointers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z-]+\\.schema\\.json#/.*$"
+            },
+            "minItems": 1
+          },
+          "responsible_work_package": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{2}\\d{2}$"
+          },
+          "implementing_work_packages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^REQ-[A-Z]+-\\d{3}$"
+            },
+            "minItems": 1
+          },
+          "verification_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^VT-[A-Z]+-\\d{3}$"
+            },
+            "minItems": 1
+          },
+          "positive_fixtures": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "negative_fixtures": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "concept",
+          "schemas",
+          "json_pointers",
+          "responsible_work_package",
+          "implementing_work_packages",
+          "requirements",
+          "verification_ids",
+          "positive_fixtures",
+          "negative_fixtures"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "concepts"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,718 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "epics": [
+    {
+      "id": "EA",
+      "title": "Engineering Architecture",
+      "milestone": "M01"
+    },
+    {
+      "id": "RG",
+      "title": "Repository Governance",
+      "milestone": "M02"
+    },
+    {
+      "id": "CR",
+      "title": "CI & Release",
+      "milestone": "M03"
+    },
+    {
+      "id": "AF",
+      "title": "Automation Foundation",
+      "milestone": "M04"
+    },
+    {
+      "id": "BF",
+      "title": "Bootstrap Foundation",
+      "milestone": "M05"
+    },
+    {
+      "id": "DF",
+      "title": "Deploy Foundation",
+      "milestone": "M06"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M01",
+      "title": "Architecture"
+    },
+    {
+      "id": "M02",
+      "title": "Governance"
+    },
+    {
+      "id": "M03",
+      "title": "Pipeline"
+    },
+    {
+      "id": "M04",
+      "title": "Automation"
+    },
+    {
+      "id": "M05",
+      "title": "Bootstrap"
+    },
+    {
+      "id": "M06",
+      "title": "Deploy"
+    },
+    {
+      "id": "M07",
+      "title": "Core acceptance"
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "EA01",
+      "title": "Scope, context, capability catalogue and C4 views",
+      "epic": "EA",
+      "milestone": "M01",
+      "area": "Architecture",
+      "work_type": "Architecture",
+      "depends_on": [],
+      "gate": "G02"
+    },
+    {
+      "id": "EA02",
+      "title": "Principles register (P-01–P-53, PC-01–05)",
+      "epic": "EA",
+      "milestone": "M01",
+      "area": "Architecture",
+      "work_type": "Architecture",
+      "depends_on": [
+        "EA01"
+      ],
+      "gate": "G02"
+    },
+    {
+      "id": "EA03",
+      "title": "Security and privacy architecture, threat model incl. template supply chain",
+      "epic": "EA",
+      "milestone": "M01",
+      "area": "Architecture",
+      "work_type": "Architecture",
+      "depends_on": [
+        "EA01",
+        "EA02"
+      ],
+      "gate": "G02"
+    },
+    {
+      "id": "EA04",
+      "title": "Requirements register and ADRs",
+      "epic": "EA",
+      "milestone": "M01",
+      "area": "Architecture",
+      "work_type": "ADR",
+      "depends_on": [
+        "EA02",
+        "EA03"
+      ],
+      "gate": "G02"
+    },
+    {
+      "id": "EA05",
+      "title": "Contracts, schemas, ownership register, early capability manifest, dependency model",
+      "epic": "EA",
+      "milestone": "M01",
+      "area": "Architecture",
+      "work_type": "Architecture",
+      "depends_on": [
+        "EA04"
+      ],
+      "gate": "G02"
+    },
+    {
+      "id": "EA06",
+      "title": "Test and acceptance strategy, gate acceptance policy, DoR/DoD, evidence model",
+      "epic": "EA",
+      "milestone": "M01",
+      "area": "Architecture",
+      "work_type": "Test",
+      "depends_on": [
+        "EA04",
+        "EA05"
+      ],
+      "gate": "G02"
+    },
+    {
+      "id": "RG01",
+      "title": "Repository structure and README",
+      "epic": "RG",
+      "milestone": "M02",
+      "area": "Governance",
+      "work_type": "Documentation",
+      "depends_on": [
+        "EA01"
+      ],
+      "gate": "G03"
+    },
+    {
+      "id": "RG02",
+      "title": "LICENSE (Apache-2.0) and SECURITY.md",
+      "epic": "RG",
+      "milestone": "M02",
+      "area": "Governance",
+      "work_type": "Governance",
+      "depends_on": [],
+      "gate": "G04"
+    },
+    {
+      "id": "RG03",
+      "title": "Review and contribution process: CONTRIBUTING, PR/issue templates, DoR/DoD",
+      "epic": "RG",
+      "milestone": "M02",
+      "area": "Governance",
+      "work_type": "Governance",
+      "depends_on": [
+        "RG01",
+        "EA06"
+      ],
+      "gate": "G04"
+    },
+    {
+      "id": "RG04",
+      "title": "Normative planning manifest and settings baseline in template/",
+      "epic": "RG",
+      "milestone": "M02",
+      "area": "Governance",
+      "work_type": "Governance",
+      "depends_on": [
+        "EA04",
+        "EA05",
+        "RG01"
+      ],
+      "gate": "G03"
+    },
+    {
+      "id": "CR01",
+      "title": "CI foundation: workflow structure, permissions, fork safety",
+      "epic": "CR",
+      "milestone": "M03",
+      "area": "CI/Release",
+      "work_type": "Implementation",
+      "depends_on": [
+        "RG01",
+        "RG03"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "CR02",
+      "title": "Lint, schema, graph and name-agnosticism jobs",
+      "epic": "CR",
+      "milestone": "M03",
+      "area": "CI/Release",
+      "work_type": "Implementation",
+      "depends_on": [
+        "CR01",
+        "EA05",
+        "RG04"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "CR03",
+      "title": "Supply chain: Gitleaks, dependency scanning, CodeQL where applicable, SBOM",
+      "epic": "CR",
+      "milestone": "M03",
+      "area": "CI/Release",
+      "work_type": "Implementation",
+      "depends_on": [
+        "CR01"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "CR04",
+      "title": "Release design and dry run (SemVer, changelog, license, attestation)",
+      "epic": "CR",
+      "milestone": "M03",
+      "area": "CI/Release",
+      "work_type": "Implementation",
+      "depends_on": [
+        "CR03",
+        "RG02"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "CR05",
+      "title": "VM test infrastructure",
+      "epic": "CR",
+      "milestone": "M03",
+      "area": "CI/Release",
+      "work_type": "Implementation",
+      "depends_on": [
+        "CR01"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "CR06",
+      "title": "Gates on exact SHA, proposed required checks, re-enabling Dependabot security updates",
+      "epic": "CR",
+      "milestone": "M03",
+      "area": "CI/Release",
+      "work_type": "Governance",
+      "depends_on": [
+        "CR02",
+        "CR03",
+        "CR05"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "AF01",
+      "title": "Initialization: Ansible project layout and inventory model",
+      "epic": "AF",
+      "milestone": "M04",
+      "area": "Automation",
+      "work_type": "Implementation",
+      "depends_on": [
+        "RG01",
+        "EA05"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "AF02",
+      "title": "Initial trust boundary: runtime acquisition, integrity and activation",
+      "epic": "AF",
+      "milestone": "M04",
+      "area": "Automation",
+      "work_type": "Implementation",
+      "depends_on": [
+        "AF01",
+        "CR02"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "AF03",
+      "title": "CLI contract and config schemas (precedence, allowlist)",
+      "epic": "AF",
+      "milestone": "M04",
+      "area": "Automation",
+      "work_type": "Implementation",
+      "depends_on": [
+        "AF02",
+        "EA05"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "AF04",
+      "title": "Profiles, host groups and remote privilege management",
+      "epic": "AF",
+      "milestone": "M04",
+      "area": "Automation",
+      "work_type": "Implementation",
+      "depends_on": [
+        "AF03"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "AF05",
+      "title": "Host and shared-resource locking, resource ownership",
+      "epic": "AF",
+      "milestone": "M04",
+      "area": "Automation",
+      "work_type": "Implementation",
+      "depends_on": [
+        "AF03"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "AF06",
+      "title": "Logs, status and health/readiness contract",
+      "epic": "AF",
+      "milestone": "M04",
+      "area": "Automation",
+      "work_type": "Implementation",
+      "depends_on": [
+        "AF03"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "AF07",
+      "title": "Secrets interface, host identity and managed trust extension",
+      "epic": "AF",
+      "milestone": "M04",
+      "area": "Automation",
+      "work_type": "Implementation",
+      "depends_on": [
+        "AF02",
+        "AF03"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "AF08",
+      "title": "Recovery: backup/rollback boundaries",
+      "epic": "AF",
+      "milestone": "M04",
+      "area": "Automation",
+      "work_type": "Implementation",
+      "depends_on": [
+        "AF05",
+        "AF06"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "AF09",
+      "title": "Idempotence (incl. independent verification), validation, drift, plan output",
+      "epic": "AF",
+      "milestone": "M04",
+      "area": "Automation",
+      "work_type": "Implementation",
+      "depends_on": [
+        "AF04",
+        "AF05",
+        "AF06"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "AF10",
+      "title": "Contract tests and core VM integration tests",
+      "epic": "AF",
+      "milestone": "M04",
+      "area": "Automation",
+      "work_type": "Test",
+      "depends_on": [
+        "AF07",
+        "AF08",
+        "AF09",
+        "CR05"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "BF01",
+      "title": "bootstrap.sh entrypoint (thin)",
+      "epic": "BF",
+      "milestone": "M05",
+      "area": "Bootstrap",
+      "work_type": "Implementation",
+      "depends_on": [
+        "AF03",
+        "AF07"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "BF02",
+      "title": "Bootstrap profile, phases and time plausibility",
+      "epic": "BF",
+      "milestone": "M05",
+      "area": "Bootstrap",
+      "work_type": "Implementation",
+      "depends_on": [
+        "BF01",
+        "AF04",
+        "AF05"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "BF03",
+      "title": "Readiness, reboot detection, status invalidation",
+      "epic": "BF",
+      "milestone": "M05",
+      "area": "Bootstrap",
+      "work_type": "Implementation",
+      "depends_on": [
+        "BF02",
+        "AF06",
+        "AF08"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "BF04",
+      "title": "Synthetic bootstrap example and VM evidence",
+      "epic": "BF",
+      "milestone": "M05",
+      "area": "Bootstrap",
+      "work_type": "Test",
+      "depends_on": [
+        "BF03",
+        "AF10"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "DF01",
+      "title": "deploy.sh entrypoint (thin)",
+      "epic": "DF",
+      "milestone": "M06",
+      "area": "Deploy",
+      "work_type": "Implementation",
+      "depends_on": [
+        "AF03",
+        "AF05"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "DF02",
+      "title": "Readiness gate for all nodes and services",
+      "epic": "DF",
+      "milestone": "M06",
+      "area": "Deploy",
+      "work_type": "Implementation",
+      "depends_on": [
+        "DF01",
+        "BF03"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "DF03",
+      "title": "Lifecycle: plan, confirmation, execution, health, recovery, relocation",
+      "epic": "DF",
+      "milestone": "M06",
+      "area": "Deploy",
+      "work_type": "Implementation",
+      "depends_on": [
+        "DF02",
+        "AF08"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "DF04",
+      "title": "Synthetic deploy example incl. A→B relocation and VM evidence",
+      "epic": "DF",
+      "milestone": "M06",
+      "area": "Deploy",
+      "work_type": "Test",
+      "depends_on": [
+        "DF03",
+        "BF04",
+        "AF10"
+      ],
+      "gate": "G06"
+    },
+    {
+      "id": "FA01",
+      "title": "Integrated core acceptance (G06)",
+      "epic": null,
+      "milestone": "M07",
+      "area": "Acceptance",
+      "work_type": "Acceptance",
+      "depends_on": [
+        "BF04",
+        "DF04",
+        "CR06",
+        "CR04"
+      ],
+      "gate": "G06"
+    }
+  ],
+  "gate_order": [
+    "G00",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G06",
+    "G-NET",
+    "G-IDT",
+    "G-SYS",
+    "G-CMP",
+    "G-DAT",
+    "G-OBS",
+    "G-RES",
+    "G-APP",
+    "G-OPS",
+    "G-AG01",
+    "G-TC05",
+    "G-TC06",
+    "G-INIT"
+  ],
+  "work_package_gates": {
+    "EA01": "G02",
+    "EA02": "G02",
+    "EA03": "G02",
+    "EA04": "G02",
+    "EA05": "G02",
+    "EA06": "G02",
+    "RG01": "G03",
+    "RG02": "G04",
+    "RG03": "G04",
+    "RG04": "G03",
+    "CR01": "G06",
+    "CR02": "G06",
+    "CR03": "G06",
+    "CR04": "G06",
+    "CR05": "G06",
+    "CR06": "G06",
+    "AF01": "G06",
+    "AF02": "G06",
+    "AF03": "G06",
+    "AF04": "G06",
+    "AF05": "G06",
+    "AF06": "G06",
+    "AF07": "G06",
+    "AF08": "G06",
+    "AF09": "G06",
+    "AF10": "G06",
+    "BF01": "G06",
+    "BF02": "G06",
+    "BF03": "G06",
+    "BF04": "G06",
+    "DF01": "G06",
+    "DF02": "G06",
+    "DF03": "G06",
+    "DF04": "G06",
+    "FA01": "G06",
+    "OPD01": "G00",
+    "NF01": "G-NET",
+    "NF02": "G-NET",
+    "NF03": "G-NET",
+    "NF04": "G-NET",
+    "NF05": "G-NET",
+    "NF06": "G-NET",
+    "NF07": "G-NET",
+    "NF08": "G-NET",
+    "NF09": "G-NET",
+    "NF10": "G-NET",
+    "NF11": "G-NET",
+    "NF12": "G-NET",
+    "NF13": "G-NET",
+    "IT01": "G-IDT",
+    "IT02": "G-IDT",
+    "IT03": "G-IDT",
+    "IT04": "G-IDT",
+    "IT05": "G-IDT",
+    "SS01": "G-SYS",
+    "SS02": "G-SYS",
+    "SS03": "G-SYS",
+    "SS04": "G-SYS",
+    "SS05": "G-SYS",
+    "SS06": "G-SYS",
+    "CO01": "G-CMP",
+    "CO02": "G-CMP",
+    "CO03": "G-CMP",
+    "CO04": "G-CMP",
+    "CO05": "G-CMP",
+    "CO06": "G-CMP",
+    "DS01": "G-DAT",
+    "DS02": "G-DAT",
+    "DS03": "G-DAT",
+    "DS04": "G-DAT",
+    "DS05": "G-DAT",
+    "DS06": "G-DAT",
+    "OB01": "G-OBS",
+    "OB02": "G-OBS",
+    "OB03": "G-OBS",
+    "OB04": "G-OBS",
+    "OB05": "G-OBS",
+    "OB06": "G-OBS",
+    "RR01": "G-RES",
+    "RR02": "G-RES",
+    "RR03": "G-RES",
+    "RR04": "G-RES",
+    "RR05": "G-RES",
+    "RR06": "G-RES",
+    "AE01": "G-APP",
+    "AE02": "G-APP",
+    "AE03": "G-APP",
+    "AE04": "G-APP",
+    "AE05": "G-APP",
+    "AE06": "G-APP",
+    "OL01": "G-OPS",
+    "OL02": "G-OPS",
+    "OL03": "G-OPS",
+    "OL04": "G-OPS",
+    "OL05": "G-OPS",
+    "OL06": "G-OPS",
+    "TC01": "G-TC05",
+    "TC02": "G-TC05",
+    "TC03": "G-TC05",
+    "TC04": "G-TC05",
+    "TC05": "G-TC05",
+    "TC06": "G-TC06",
+    "INIT-A": "G-INIT",
+    "INIT-B": "G-INIT",
+    "INIT-C": "G-INIT",
+    "INIT-D": "G-INIT"
+  },
+  "gate_requirements": {
+    "G02": [
+      "EA01",
+      "EA02",
+      "EA03",
+      "EA04",
+      "EA05",
+      "EA06"
+    ],
+    "G03": [
+      "EA01",
+      "EA02",
+      "EA03",
+      "EA04",
+      "EA05",
+      "EA06",
+      "RG01",
+      "RG04"
+    ],
+    "G04": [
+      "EA01",
+      "EA02",
+      "EA03",
+      "EA04",
+      "EA05",
+      "EA06",
+      "RG01",
+      "RG02",
+      "RG03",
+      "RG04"
+    ],
+    "G06": [
+      "AF01",
+      "AF02",
+      "AF03",
+      "AF04",
+      "AF05",
+      "AF06",
+      "AF07",
+      "AF08",
+      "AF09",
+      "AF10",
+      "BF01",
+      "BF02",
+      "BF03",
+      "BF04",
+      "CR01",
+      "CR02",
+      "CR03",
+      "CR04",
+      "CR05",
+      "CR06",
+      "DF01",
+      "DF02",
+      "DF03",
+      "DF04",
+      "EA01",
+      "EA02",
+      "EA03",
+      "EA04",
+      "EA05",
+      "EA06",
+      "FA01",
+      "RG01",
+      "RG02",
+      "RG03",
+      "RG04"
+    ]
+  }
+}

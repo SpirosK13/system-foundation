@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/requirements-register.schema.json",
+  "title": "Requirements register",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "Proposed",
+        "Accepted"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^REQ-[A-Z]+-\\d{3}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "enum": [
+              "Template source",
+              "Core",
+              "Capability",
+              "Certification",
+              "Instance"
+            ]
+          },
+          "capability": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{3,4}$"
+          },
+          "responsible_work_package": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{2}\\d{2}$|^INIT-[A-D]$|^OPD01$"
+          },
+          "contributing_work_packages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]{2}\\d{2}$|^INIT-[A-D]$|^OPD01$"
+            },
+            "uniqueItems": true
+          },
+          "principles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^P-\\d{2}$"
+            },
+            "uniqueItems": true
+          },
+          "adrs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\d{4}$"
+            },
+            "uniqueItems": true
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^VT-[A-Z]+-\\d{3}$"
+          },
+          "verification_method": {
+            "enum": [
+              "T",
+              "I",
+              "A",
+              "D",
+              "R"
+            ]
+          },
+          "verification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "latest_acceptance_gate": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^G(\\d{2}|-[A-Z0-9]+)$"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "scope",
+          "capability",
+          "responsible_work_package",
+          "contributing_work_packages",
+          "principles",
+          "adrs",
+          "source",
+          "verification_id",
+          "verification_method",
+          "verification",
+          "latest_acceptance_gate"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "requirements"
+  ],
+  "additionalProperties": false
+}

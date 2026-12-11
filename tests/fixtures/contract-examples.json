@@ -1,0 +1,799 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "cases": [
+    {
+      "id": "C-P01",
+      "schema": "capability-provider.schema.json",
+      "valid": true,
+      "covers": [
+        "capability/provider",
+        "resource ownership",
+        "lifecycle",
+        "compatibility"
+      ],
+      "reason": "Stateless provider with exclusive ownership, compatibility and idempotent lifecycle",
+      "instance": {
+        "capability": "NET",
+        "provider": "example-provider",
+        "contract_version": "0.1.0",
+        "owns": [
+          {
+            "resource": "example-network-config",
+            "kind": "network",
+            "exclusive": true
+          }
+        ],
+        "requires": [
+          {
+            "capability": "CORE",
+            "min_contract_version": "0.1.0"
+          }
+        ],
+        "compatibility": {
+          "platforms": [
+            {
+              "os": "Ubuntu 24.04 LTS",
+              "arch": "amd64",
+              "topology": "single"
+            },
+            {
+              "os": "Ubuntu 26.04 LTS",
+              "arch": "amd64",
+              "topology": "multi"
+            }
+          ],
+          "contract_versions": {
+            "min": "0.1.0",
+            "max_exclusive": "1.0.0"
+          }
+        },
+        "lifecycle": {
+          "stateful": false,
+          "operations": {
+            "install": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "upgrade": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "decommission": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            }
+          },
+          "relocation": {
+            "supported": false,
+            "data_consistency_check": false,
+            "recovery_procedure": false
+          }
+        }
+      }
+    },
+    {
+      "id": "C-P02",
+      "schema": "capability-provider.schema.json",
+      "valid": true,
+      "covers": [
+        "lifecycle"
+      ],
+      "reason": "Stateful relocation with data consistency check and recovery procedure",
+      "instance": {
+        "capability": "DAT",
+        "provider": "example-storage",
+        "contract_version": "0.1.0",
+        "owns": [
+          {
+            "resource": "example-data-volume",
+            "kind": "storage",
+            "exclusive": true
+          }
+        ],
+        "requires": [
+          {
+            "capability": "CORE",
+            "min_contract_version": "0.1.0"
+          }
+        ],
+        "compatibility": {
+          "platforms": [
+            {
+              "os": "Ubuntu 24.04 LTS",
+              "arch": "amd64",
+              "topology": "single"
+            },
+            {
+              "os": "Ubuntu 26.04 LTS",
+              "arch": "amd64",
+              "topology": "multi"
+            }
+          ],
+          "contract_versions": {
+            "min": "0.1.0",
+            "max_exclusive": "1.0.0"
+          }
+        },
+        "lifecycle": {
+          "stateful": true,
+          "operations": {
+            "install": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "upgrade": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "decommission": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            }
+          },
+          "relocation": {
+            "supported": true,
+            "data_consistency_check": true,
+            "recovery_procedure": true
+          }
+        }
+      }
+    },
+    {
+      "id": "C-P03",
+      "schema": "service-interface.schema.json",
+      "valid": true,
+      "covers": [
+        "identity",
+        "endpoint and placement",
+        "protocol and ports",
+        "authentication"
+      ],
+      "reason": "Internal mTLS endpoint; credential by reference; placement in a node group",
+      "instance": {
+        "service": "example-service",
+        "identity": {
+          "name": "example-service",
+          "kind": "service",
+          "credential": {
+            "type": "x509-certificate",
+            "reference": "ref:identity/example-service"
+          }
+        },
+        "placement": {
+          "scope": "node-group",
+          "strategy": "any-of-group",
+          "group": "app-nodes"
+        },
+        "endpoints": [
+          {
+            "name": "example-api",
+            "protocol": "https",
+            "port": 8443,
+            "exposure": "internal",
+            "transport_security": "mtls",
+            "authentication": "mtls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-P04",
+      "schema": "service-interface.schema.json",
+      "valid": true,
+      "covers": [
+        "authentication",
+        "endpoint and placement"
+      ],
+      "reason": "Public anonymous endpoint with explicit justification",
+      "instance": {
+        "service": "example-site",
+        "identity": {
+          "name": "example-service",
+          "kind": "service",
+          "credential": {
+            "type": "x509-certificate",
+            "reference": "ref:identity/example-service"
+          }
+        },
+        "placement": {
+          "scope": "node-group",
+          "strategy": "any-of-group",
+          "group": "app-nodes"
+        },
+        "endpoints": [
+          {
+            "name": "example-web",
+            "protocol": "https",
+            "port": 443,
+            "exposure": "public",
+            "transport_security": "tls",
+            "authentication": "none",
+            "anonymous_access_justification": "Public read-only content"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-P05",
+      "schema": "health-readiness.schema.json",
+      "valid": true,
+      "covers": [
+        "health and readiness"
+      ],
+      "reason": "Liveness and readiness checks with readiness dependency",
+      "instance": {
+        "subject": "example-service",
+        "checks": [
+          {
+            "id": "alive",
+            "kind": "liveness",
+            "method": "tcp",
+            "target": "example-api",
+            "interval_seconds": 10,
+            "timeout_seconds": 2,
+            "failure_threshold": 3
+          },
+          {
+            "id": "ready",
+            "kind": "readiness",
+            "method": "http",
+            "target": "example-api",
+            "interval_seconds": 10,
+            "timeout_seconds": 2,
+            "failure_threshold": 1
+          }
+        ],
+        "readiness_dependencies": [
+          {
+            "subject": "example-storage",
+            "required_state": "ready"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-N01",
+      "schema": "service-interface.schema.json",
+      "valid": false,
+      "covers": [
+        "protocol and ports"
+      ],
+      "reason": "External plaintext endpoint without justification",
+      "instance": {
+        "service": "example-service",
+        "identity": {
+          "name": "example-service",
+          "kind": "service",
+          "credential": {
+            "type": "x509-certificate",
+            "reference": "ref:identity/example-service"
+          }
+        },
+        "placement": {
+          "scope": "node-group",
+          "strategy": "any-of-group",
+          "group": "app-nodes"
+        },
+        "endpoints": [
+          {
+            "name": "example-api",
+            "protocol": "https",
+            "port": 8443,
+            "exposure": "external",
+            "transport_security": "none",
+            "authentication": "mtls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-N02",
+      "schema": "service-interface.schema.json",
+      "valid": false,
+      "covers": [
+        "identity"
+      ],
+      "reason": "Credential value embedded instead of a reference",
+      "instance": {
+        "service": "example-service",
+        "identity": {
+          "name": "example-service",
+          "kind": "service",
+          "credential": {
+            "type": "x509-certificate",
+            "reference": "ref:identity/example-service",
+            "value": "synthetic-secret-value"
+          }
+        },
+        "placement": {
+          "scope": "node-group",
+          "strategy": "any-of-group",
+          "group": "app-nodes"
+        },
+        "endpoints": [
+          {
+            "name": "example-api",
+            "protocol": "https",
+            "port": 8443,
+            "exposure": "internal",
+            "transport_security": "mtls",
+            "authentication": "mtls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-N03",
+      "schema": "capability-provider.schema.json",
+      "valid": false,
+      "covers": [
+        "compatibility"
+      ],
+      "reason": "Compatibility missing",
+      "instance": {
+        "capability": "NET",
+        "provider": "example-provider",
+        "contract_version": "0.1.0",
+        "owns": [
+          {
+            "resource": "example-network-config",
+            "kind": "network",
+            "exclusive": true
+          }
+        ],
+        "requires": [
+          {
+            "capability": "CORE",
+            "min_contract_version": "0.1.0"
+          }
+        ],
+        "lifecycle": {
+          "stateful": false,
+          "operations": {
+            "install": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "upgrade": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "decommission": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            }
+          },
+          "relocation": {
+            "supported": false,
+            "data_consistency_check": false,
+            "recovery_procedure": false
+          }
+        }
+      }
+    },
+    {
+      "id": "C-N04",
+      "schema": "capability-provider.schema.json",
+      "valid": false,
+      "covers": [
+        "lifecycle"
+      ],
+      "reason": "Stateful relocation without data consistency check",
+      "instance": {
+        "capability": "DAT",
+        "provider": "example-storage",
+        "contract_version": "0.1.0",
+        "owns": [
+          {
+            "resource": "example-data-volume",
+            "kind": "storage",
+            "exclusive": true
+          }
+        ],
+        "requires": [
+          {
+            "capability": "CORE",
+            "min_contract_version": "0.1.0"
+          }
+        ],
+        "compatibility": {
+          "platforms": [
+            {
+              "os": "Ubuntu 24.04 LTS",
+              "arch": "amd64",
+              "topology": "single"
+            },
+            {
+              "os": "Ubuntu 26.04 LTS",
+              "arch": "amd64",
+              "topology": "multi"
+            }
+          ],
+          "contract_versions": {
+            "min": "0.1.0",
+            "max_exclusive": "1.0.0"
+          }
+        },
+        "lifecycle": {
+          "stateful": true,
+          "operations": {
+            "install": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "upgrade": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "decommission": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            }
+          },
+          "relocation": {
+            "supported": true,
+            "data_consistency_check": false,
+            "recovery_procedure": true
+          }
+        }
+      }
+    },
+    {
+      "id": "C-N05",
+      "schema": "health-readiness.schema.json",
+      "valid": false,
+      "covers": [
+        "health and readiness"
+      ],
+      "reason": "No readiness check",
+      "instance": {
+        "subject": "example-service",
+        "checks": [
+          {
+            "id": "alive",
+            "kind": "liveness",
+            "method": "tcp",
+            "target": "example-api",
+            "interval_seconds": 10,
+            "timeout_seconds": 2,
+            "failure_threshold": 3
+          }
+        ],
+        "readiness_dependencies": [
+          {
+            "subject": "example-storage",
+            "required_state": "ready"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-N06",
+      "schema": "capability-provider.schema.json",
+      "valid": false,
+      "covers": [
+        "lifecycle"
+      ],
+      "reason": "Non-idempotent lifecycle operation",
+      "instance": {
+        "capability": "NET",
+        "provider": "example-provider",
+        "contract_version": "0.1.0",
+        "owns": [
+          {
+            "resource": "example-network-config",
+            "kind": "network",
+            "exclusive": true
+          }
+        ],
+        "requires": [
+          {
+            "capability": "CORE",
+            "min_contract_version": "0.1.0"
+          }
+        ],
+        "compatibility": {
+          "platforms": [
+            {
+              "os": "Ubuntu 24.04 LTS",
+              "arch": "amd64",
+              "topology": "single"
+            },
+            {
+              "os": "Ubuntu 26.04 LTS",
+              "arch": "amd64",
+              "topology": "multi"
+            }
+          ],
+          "contract_versions": {
+            "min": "0.1.0",
+            "max_exclusive": "1.0.0"
+          }
+        },
+        "lifecycle": {
+          "stateful": false,
+          "operations": {
+            "install": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "upgrade": {
+              "supported": true,
+              "idempotent": false,
+              "requires_confirmation": true
+            },
+            "decommission": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            }
+          },
+          "relocation": {
+            "supported": false,
+            "data_consistency_check": false,
+            "recovery_procedure": false
+          }
+        }
+      }
+    },
+    {
+      "id": "C-N07",
+      "schema": "service-interface.schema.json",
+      "valid": false,
+      "covers": [
+        "protocol and ports"
+      ],
+      "reason": "Port out of range",
+      "instance": {
+        "service": "example-service",
+        "identity": {
+          "name": "example-service",
+          "kind": "service",
+          "credential": {
+            "type": "x509-certificate",
+            "reference": "ref:identity/example-service"
+          }
+        },
+        "placement": {
+          "scope": "node-group",
+          "strategy": "any-of-group",
+          "group": "app-nodes"
+        },
+        "endpoints": [
+          {
+            "name": "example-api",
+            "protocol": "https",
+            "port": 70000,
+            "exposure": "internal",
+            "transport_security": "mtls",
+            "authentication": "mtls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-N08",
+      "schema": "service-interface.schema.json",
+      "valid": false,
+      "covers": [
+        "authentication"
+      ],
+      "reason": "Public anonymous access without justification",
+      "instance": {
+        "service": "example-site",
+        "identity": {
+          "name": "example-service",
+          "kind": "service",
+          "credential": {
+            "type": "x509-certificate",
+            "reference": "ref:identity/example-service"
+          }
+        },
+        "placement": {
+          "scope": "node-group",
+          "strategy": "any-of-group",
+          "group": "app-nodes"
+        },
+        "endpoints": [
+          {
+            "name": "example-web",
+            "protocol": "https",
+            "port": 443,
+            "exposure": "public",
+            "transport_security": "tls",
+            "authentication": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-N09",
+      "schema": "service-interface.schema.json",
+      "valid": false,
+      "covers": [
+        "endpoint and placement"
+      ],
+      "reason": "Group placement without a group",
+      "instance": {
+        "service": "example-service",
+        "identity": {
+          "name": "example-service",
+          "kind": "service",
+          "credential": {
+            "type": "x509-certificate",
+            "reference": "ref:identity/example-service"
+          }
+        },
+        "placement": {
+          "scope": "node-group",
+          "strategy": "any-of-group"
+        },
+        "endpoints": [
+          {
+            "name": "example-api",
+            "protocol": "https",
+            "port": 8443,
+            "exposure": "internal",
+            "transport_security": "mtls",
+            "authentication": "mtls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-N10",
+      "schema": "capability-provider.schema.json",
+      "valid": false,
+      "covers": [
+        "resource ownership"
+      ],
+      "reason": "Shared ownership of a managed resource",
+      "instance": {
+        "capability": "NET",
+        "provider": "example-provider",
+        "contract_version": "0.1.0",
+        "owns": [
+          {
+            "resource": "example-network-config",
+            "kind": "network",
+            "exclusive": false
+          }
+        ],
+        "requires": [
+          {
+            "capability": "CORE",
+            "min_contract_version": "0.1.0"
+          }
+        ],
+        "compatibility": {
+          "platforms": [
+            {
+              "os": "Ubuntu 24.04 LTS",
+              "arch": "amd64",
+              "topology": "single"
+            },
+            {
+              "os": "Ubuntu 26.04 LTS",
+              "arch": "amd64",
+              "topology": "multi"
+            }
+          ],
+          "contract_versions": {
+            "min": "0.1.0",
+            "max_exclusive": "1.0.0"
+          }
+        },
+        "lifecycle": {
+          "stateful": false,
+          "operations": {
+            "install": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "upgrade": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "decommission": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            }
+          },
+          "relocation": {
+            "supported": false,
+            "data_consistency_check": false,
+            "recovery_procedure": false
+          }
+        }
+      }
+    },
+    {
+      "id": "C-N11",
+      "schema": "capability-provider.schema.json",
+      "valid": false,
+      "covers": [
+        "capability/provider"
+      ],
+      "reason": "Provider-specific field in a generic contract",
+      "instance": {
+        "capability": "NET",
+        "provider": "example-provider",
+        "contract_version": "0.1.0",
+        "owns": [
+          {
+            "resource": "example-network-config",
+            "kind": "network",
+            "exclusive": true
+          }
+        ],
+        "requires": [
+          {
+            "capability": "CORE",
+            "min_contract_version": "0.1.0"
+          }
+        ],
+        "compatibility": {
+          "platforms": [
+            {
+              "os": "Ubuntu 24.04 LTS",
+              "arch": "amd64",
+              "topology": "single"
+            },
+            {
+              "os": "Ubuntu 26.04 LTS",
+              "arch": "amd64",
+              "topology": "multi"
+            }
+          ],
+          "contract_versions": {
+            "min": "0.1.0",
+            "max_exclusive": "1.0.0"
+          }
+        },
+        "lifecycle": {
+          "stateful": false,
+          "operations": {
+            "install": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "upgrade": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            },
+            "decommission": {
+              "supported": true,
+              "idempotent": true,
+              "requires_confirmation": true
+            }
+          },
+          "relocation": {
+            "supported": false,
+            "data_consistency_check": false,
+            "recovery_procedure": false
+          }
+        },
+        "vendor_account": "synthetic"
+      }
+    }
+  ]
+}

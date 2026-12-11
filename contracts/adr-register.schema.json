@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/adr-register.schema.json",
+  "title": "ADR register",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "Proposed",
+        "Accepted"
+      ]
+    },
+    "adrs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\d{4}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "Proposed",
+              "Accepted",
+              "Superseded",
+              "Rejected"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision_dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\d{4}$"
+            },
+            "uniqueItems": true
+          },
+          "design_constraints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\d{4}$"
+            },
+            "uniqueItems": true
+          },
+          "owner_decisions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^B-\\d{2}$"
+            },
+            "uniqueItems": true
+          },
+          "superseded_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\d{4}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "accepted_scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "accepted_principles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "proposed_choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(\\d{4}|B-\\d{2}|[A-Z]{2}\\d{2})$"
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "item",
+                "ref",
+                "rationale"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "unresolved_prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "depends_on_adr": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\d{4}$"
+                },
+                "blocks": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "item",
+                "depends_on_adr",
+                "blocks",
+                "rationale"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "implementation_status": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scope": {
+                  "enum": [
+                    "template",
+                    "source-repository"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "Accepted",
+                    "Authorized",
+                    "Completed",
+                    "Published",
+                    "Pending acceptance",
+                    "Not executed"
+                  ]
+                },
+                "basis": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "evidence": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^EVD-(G\\d\\d|[A-Z]{2}\\d\\d)$"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "item",
+                "scope",
+                "status",
+                "basis",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "status",
+          "decision",
+          "decision_dependencies",
+          "design_constraints",
+          "owner_decisions",
+          "superseded_by",
+          "accepted_scope",
+          "accepted_principles",
+          "proposed_choices",
+          "unresolved_prerequisites",
+          "implementation_status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "adrs"
+  ],
+  "additionalProperties": false
+}

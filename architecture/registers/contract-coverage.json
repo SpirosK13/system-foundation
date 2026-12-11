@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "concepts": [
+    {
+      "concept": "capability/provider",
+      "schemas": [
+        "capability-provider.schema.json"
+      ],
+      "json_pointers": [
+        "capability-provider.schema.json#/properties/capability",
+        "capability-provider.schema.json#/properties/provider"
+      ],
+      "responsible_work_package": "EA05",
+      "implementing_work_packages": [
+        "AF03"
+      ],
+      "requirements": [
+        "REQ-CTR-001",
+        "REQ-CTR-002"
+      ],
+      "verification_ids": [
+        "VT-CTR-001",
+        "VT-CTR-002"
+      ],
+      "positive_fixtures": [
+        "C-P01"
+      ],
+      "negative_fixtures": [
+        "C-N11"
+      ]
+    },
+    {
+      "concept": "identity",
+      "schemas": [
+        "service-interface.schema.json"
+      ],
+      "json_pointers": [
+        "service-interface.schema.json#/properties/identity"
+      ],
+      "responsible_work_package": "EA05",
+      "implementing_work_packages": [
+        "AF07"
+      ],
+      "requirements": [
+        "REQ-CTR-001"
+      ],
+      "verification_ids": [
+        "VT-CTR-001"
+      ],
+      "positive_fixtures": [
+        "C-P03"
+      ],
+      "negative_fixtures": [
+        "C-N02"
+      ]
+    },
+    {
+      "concept": "endpoint and placement",
+      "schemas": [
+        "service-interface.schema.json"
+      ],
+      "json_pointers": [
+        "service-interface.schema.json#/properties/endpoints",
+        "service-interface.schema.json#/properties/placement"
+      ],
+      "responsible_work_package": "EA05",
+      "implementing_work_packages": [
+        "DF03"
+      ],
+      "requirements": [
+        "REQ-CTR-001"
+      ],
+      "verification_ids": [
+        "VT-CTR-001"
+      ],
+      "positive_fixtures": [
+        "C-P03",
+        "C-P04"
+      ],
+      "negative_fixtures": [
+        "C-N09"
+      ]
+    },
+    {
+      "concept": "protocol and ports",
+      "schemas": [
+        "service-interface.schema.json"
+      ],
+      "json_pointers": [
+        "service-interface.schema.json#/$defs/endpoint/properties/protocol",
+        "service-interface.schema.json#/$defs/endpoint/properties/port",
+        "service-interface.schema.json#/$defs/endpoint/properties/transport_security"
+      ],
+      "responsible_work_package": "EA05",
+      "implementing_work_packages": [
+        "DF03"
+      ],
+      "requirements": [
+        "REQ-CTR-001"
+      ],
+      "verification_ids": [
+        "VT-CTR-001"
+      ],
+      "positive_fixtures": [
+        "C-P03"
+      ],
+      "negative_fixtures": [
+        "C-N01",
+        "C-N07"
+      ]
+    },
+    {
+      "concept": "authentication",
+      "schemas": [
+        "service-interface.schema.json"
+      ],
+      "json_pointers": [
+        "service-interface.schema.json#/$defs/endpoint/properties/authentication",
+        "service-interface.schema.json#/properties/identity/properties/credential"
+      ],
+      "responsible_work_package": "EA05",
+      "implementing_work_packages": [
+        "AF07"
+      ],
+      "requirements": [
+        "REQ-CTR-001"
+      ],
+      "verification_ids": [
+        "VT-CTR-001"
+      ],
+      "positive_fixtures": [
+        "C-P03",
+        "C-P04"
+      ],
+      "negative_fixtures": [
+        "C-N08"
+      ]
+    },
+    {
+      "concept": "resource ownership",
+      "schemas": [
+        "capability-provider.schema.json",
+        "resource-ownership.schema.json"
+      ],
+      "json_pointers": [
+        "capability-provider.schema.json#/properties/owns",
+        "resource-ownership.schema.json#/properties/resources"
+      ],
+      "responsible_work_package": "EA05",
+      "implementing_work_packages": [
+        "AF05"
+      ],
+      "requirements": [
+        "REQ-CTR-001",
+        "REQ-ARC-005"
+      ],
+      "verification_ids": [
+        "VT-CTR-001",
+        "VT-ARC-005"
+      ],
+      "positive_fixtures": [
+        "C-P01"
+      ],
+      "negative_fixtures": [
+        "C-N10"
+      ]
+    },
+    {
+      "concept": "lifecycle",
+      "schemas": [
+        "capability-provider.schema.json"
+      ],
+      "json_pointers": [
+        "capability-provider.schema.json#/properties/lifecycle"
+      ],
+      "responsible_work_package": "EA05",
+      "implementing_work_packages": [
+        "DF03"
+      ],
+      "requirements": [
+        "REQ-CTR-001"
+      ],
+      "verification_ids": [
+        "VT-CTR-001"
+      ],
+      "positive_fixtures": [
+        "C-P01",
+        "C-P02"
+      ],
+      "negative_fixtures": [
+        "C-N04",
+        "C-N06"
+      ]
+    },
+    {
+      "concept": "health and readiness",
+      "schemas": [
+        "health-readiness.schema.json"
+      ],
+      "json_pointers": [
+        "health-readiness.schema.json#/properties/checks",
+        "health-readiness.schema.json#/properties/readiness_dependencies"
+      ],
+      "responsible_work_package": "EA05",
+      "implementing_work_packages": [
+        "AF06"
+      ],
+      "requirements": [
+        "REQ-CTR-001",
+        "REQ-CTR-003"
+      ],
+      "verification_ids": [
+        "VT-CTR-001",
+        "VT-CTR-003"
+      ],
+      "positive_fixtures": [
+        "C-P05"
+      ],
+      "negative_fixtures": [
+        "C-N05"
+      ]
+    },
+    {
+      "concept": "compatibility",
+      "schemas": [
+        "capability-provider.schema.json"
+      ],
+      "json_pointers": [
+        "capability-provider.schema.json#/properties/compatibility"
+      ],
+      "responsible_work_package": "EA05",
+      "implementing_work_packages": [
+        "TC01"
+      ],
+      "requirements": [
+        "REQ-CTR-001"
+      ],
+      "verification_ids": [
+        "VT-CTR-001"
+      ],
+      "positive_fixtures": [
+        "C-P01"
+      ],
+      "negative_fixtures": [
+        "C-N03"
+      ]
+    }
+  ]
+}

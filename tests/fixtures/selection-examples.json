@@ -1,0 +1,1107 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Proposed",
+  "validation_fixtures": {
+    "FIX-A": [
+      {
+        "cap": "CORE",
+        "provider": "core",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-CORE"
+      },
+      {
+        "cap": "IDT",
+        "provider": "provider-idt-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-IDT"
+      },
+      {
+        "cap": "NET",
+        "provider": "provider-net-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-NET"
+      },
+      {
+        "cap": "OBS",
+        "provider": "provider-obs-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-OBS"
+      },
+      {
+        "cap": "OPS",
+        "provider": "provider-ops-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-OPS"
+      },
+      {
+        "cap": "SYS",
+        "provider": "provider-sys-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-SYS"
+      }
+    ],
+    "FIX-B": [
+      {
+        "cap": "CORE",
+        "provider": "core",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-CORE"
+      },
+      {
+        "cap": "IDT",
+        "provider": "provider-idt-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-IDT"
+      },
+      {
+        "cap": "NET",
+        "provider": "provider-net-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "0.9.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-NET"
+      },
+      {
+        "cap": "OBS",
+        "provider": "provider-obs-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-OBS"
+      },
+      {
+        "cap": "OPS",
+        "provider": "provider-ops-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-OPS"
+      },
+      {
+        "cap": "SYS",
+        "provider": "provider-sys-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "IDT",
+          "NET",
+          "OBS",
+          "OPS",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-SYS"
+      }
+    ],
+    "FIX-C": [
+      {
+        "cap": "CORE",
+        "provider": "core",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "NET",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-CORE"
+      },
+      {
+        "cap": "NET",
+        "provider": "provider-net-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "NET",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-NET"
+      },
+      {
+        "cap": "SYS",
+        "provider": "provider-sys-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE",
+          "NET",
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-SYS"
+      }
+    ],
+    "FIX-D": [
+      {
+        "cap": "CORE",
+        "provider": "core",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "CORE"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-CORE"
+      },
+      {
+        "cap": "IDT",
+        "provider": "provider-idt-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "IDT"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-IDT"
+      },
+      {
+        "cap": "NET",
+        "provider": "provider-net-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "NET"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-NET"
+      },
+      {
+        "cap": "OBS",
+        "provider": "provider-obs-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "OBS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-OBS"
+      },
+      {
+        "cap": "OPS",
+        "provider": "provider-ops-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "OPS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-OPS"
+      },
+      {
+        "cap": "SYS",
+        "provider": "provider-sys-a",
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A",
+        "selection": [
+          "SYS"
+        ],
+        "result": "PASS",
+        "evidence": "EVD-FIXTURE-SYS"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "X1",
+      "description": "Stateless production, single-node, public",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": true,
+        "public_exposure": true,
+        "isolated": false,
+        "production": true,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": [
+        "CORE",
+        "INIT",
+        "NET",
+        "SYS",
+        "IDT",
+        "OPS",
+        "OBS"
+      ],
+      "expect_absent": [
+        "DAT",
+        "RES"
+      ],
+      "expect_errors": []
+    },
+    {
+      "id": "X2",
+      "description": "Stateful production, multi-node, remote data",
+      "profile": {
+        "internal_connectivity": true,
+        "multi_node": true,
+        "ingress_external": true,
+        "egress_external": true,
+        "public_exposure": false,
+        "isolated": false,
+        "production": true,
+        "stateful": true,
+        "remote_data_access": true,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": [
+        "CORE",
+        "INIT",
+        "NET",
+        "SYS",
+        "IDT",
+        "OPS",
+        "OBS",
+        "DAT",
+        "RES"
+      ],
+      "expect_absent": [],
+      "expect_errors": []
+    },
+    {
+      "id": "X3",
+      "description": "Local development environment without network",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": false,
+        "egress_external": false,
+        "public_exposure": false,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": [
+        "CORE",
+        "INIT"
+      ],
+      "expect_absent": [
+        "NET",
+        "DAT",
+        "RES",
+        "OPS"
+      ],
+      "expect_errors": []
+    },
+    {
+      "id": "X4",
+      "description": "Stateful, non-production, no network",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": false,
+        "egress_external": false,
+        "public_exposure": false,
+        "isolated": false,
+        "production": false,
+        "stateful": true,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": [
+        "CORE",
+        "INIT",
+        "DAT",
+        "RES"
+      ],
+      "expect_absent": [
+        "OBS",
+        "OPS",
+        "IDT",
+        "NET"
+      ],
+      "expect_errors": []
+    },
+    {
+      "id": "X5",
+      "description": "App skeleton with workload, non-production",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": true,
+        "public_exposure": false,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": true
+      },
+      "requested": [
+        "APP"
+      ],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": [
+        "CORE",
+        "INIT",
+        "NET",
+        "APP",
+        "CMP"
+      ],
+      "expect_absent": [
+        "DAT",
+        "SYS"
+      ],
+      "expect_errors": []
+    },
+    {
+      "id": "X6",
+      "description": "Fully isolated multi-node production system",
+      "profile": {
+        "internal_connectivity": true,
+        "multi_node": true,
+        "ingress_external": false,
+        "egress_external": false,
+        "public_exposure": false,
+        "isolated": true,
+        "production": true,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": [
+        "CORE",
+        "INIT",
+        "NET",
+        "SYS",
+        "IDT",
+        "OPS",
+        "OBS"
+      ],
+      "expect_absent": [
+        "DAT",
+        "RES"
+      ],
+      "expect_errors": []
+    },
+    {
+      "id": "X7",
+      "description": "Public demo, non-production",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": false,
+        "public_exposure": true,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": [
+        "CORE",
+        "INIT",
+        "NET",
+        "SYS"
+      ],
+      "expect_absent": [
+        "OPS",
+        "IDT",
+        "OBS"
+      ],
+      "expect_errors": []
+    },
+    {
+      "id": "X8",
+      "description": "Production eligibility with matching validation matrix (fixture)",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": true,
+        "public_exposure": true,
+        "isolated": false,
+        "production": true,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": "FIX-A",
+      "target": {
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A"
+      },
+      "providers": {
+        "CORE": "core",
+        "NET": "provider-net-a",
+        "SYS": "provider-sys-a",
+        "IDT": "provider-idt-a",
+        "OPS": "provider-ops-a",
+        "OBS": "provider-obs-a"
+      },
+      "expect": [
+        "CORE",
+        "INIT",
+        "NET",
+        "SYS",
+        "IDT",
+        "OPS",
+        "OBS"
+      ],
+      "expect_absent": [],
+      "expect_errors": []
+    },
+    {
+      "id": "X9",
+      "description": "Public non-production demo with a validated security baseline for its combination (fixture)",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": false,
+        "public_exposure": true,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": "FIX-C",
+      "target": {
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A"
+      },
+      "providers": {
+        "CORE": "core",
+        "NET": "provider-net-a",
+        "SYS": "provider-sys-a",
+        "IDT": "provider-idt-a",
+        "OPS": "provider-ops-a",
+        "OBS": "provider-obs-a"
+      },
+      "expect": [
+        "CORE",
+        "INIT",
+        "NET",
+        "SYS"
+      ],
+      "expect_absent": [
+        "OPS",
+        "IDT",
+        "OBS"
+      ],
+      "expect_errors": []
+    },
+    {
+      "id": "N1",
+      "description": "Stateful production, RES excluded",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": false,
+        "public_exposure": false,
+        "isolated": false,
+        "production": true,
+        "stateful": true,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [
+        "RES"
+      ],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "MISSING:RES"
+      ]
+    },
+    {
+      "id": "N2",
+      "description": "Production with current (empty) validation matrix",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": true,
+        "public_exposure": true,
+        "isolated": false,
+        "production": true,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": "CURRENT",
+      "target": {
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A"
+      },
+      "providers": {
+        "CORE": "core",
+        "NET": "provider-net-a",
+        "SYS": "provider-sys-a",
+        "IDT": "provider-idt-a",
+        "OPS": "provider-ops-a",
+        "OBS": "provider-obs-a"
+      },
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "NOT_VALIDATED:CORE",
+        "NOT_VALIDATED:IDT",
+        "NOT_VALIDATED:NET",
+        "NOT_VALIDATED:OBS",
+        "NOT_VALIDATED:OPS",
+        "NOT_VALIDATED:SYS"
+      ]
+    },
+    {
+      "id": "N3",
+      "description": "Multi-node without internal connectivity",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": true,
+        "ingress_external": false,
+        "egress_external": false,
+        "public_exposure": false,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "PROFILE:PC-MN"
+      ]
+    },
+    {
+      "id": "N4",
+      "description": "Unknown capability requested",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": false,
+        "egress_external": false,
+        "public_exposure": false,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [
+        "FOO"
+      ],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "UNKNOWN:FOO"
+      ]
+    },
+    {
+      "id": "N5",
+      "description": "Production, SYS excluded",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": false,
+        "egress_external": false,
+        "public_exposure": false,
+        "isolated": false,
+        "production": true,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [
+        "SYS"
+      ],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "MISSING:SYS"
+      ]
+    },
+    {
+      "id": "N6",
+      "description": "Isolated but with external ingress",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": false,
+        "public_exposure": false,
+        "isolated": true,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "PROFILE:PC-ISO"
+      ]
+    },
+    {
+      "id": "N7",
+      "description": "NET validation for an older release than the target (fixture)",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": true,
+        "public_exposure": true,
+        "isolated": false,
+        "production": true,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": "FIX-B",
+      "target": {
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A"
+      },
+      "providers": {
+        "CORE": "core",
+        "NET": "provider-net-a",
+        "SYS": "provider-sys-a",
+        "IDT": "provider-idt-a",
+        "OPS": "provider-ops-a",
+        "OBS": "provider-obs-a"
+      },
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "NOT_VALIDATED:NET"
+      ]
+    },
+    {
+      "id": "N8",
+      "description": "Validation only amd64, target arm64 (fixture)",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": true,
+        "public_exposure": true,
+        "isolated": false,
+        "production": true,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": "FIX-A",
+      "target": {
+        "os": "OS-A",
+        "arch": "arm64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A"
+      },
+      "providers": {
+        "CORE": "core",
+        "NET": "provider-net-a",
+        "SYS": "provider-sys-a",
+        "IDT": "provider-idt-a",
+        "OPS": "provider-ops-a",
+        "OBS": "provider-obs-a"
+      },
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "NOT_VALIDATED:CORE",
+        "NOT_VALIDATED:IDT",
+        "NOT_VALIDATED:NET",
+        "NOT_VALIDATED:OBS",
+        "NOT_VALIDATED:OPS",
+        "NOT_VALIDATED:SYS"
+      ]
+    },
+    {
+      "id": "N9",
+      "description": "Public exposure without external ingress",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": false,
+        "egress_external": false,
+        "public_exposure": true,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "PROFILE:PC-PUB"
+      ]
+    },
+    {
+      "id": "N10",
+      "description": "Public non-production demo with the current (empty) validation matrix",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": false,
+        "public_exposure": true,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": "CURRENT",
+      "target": {
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A"
+      },
+      "providers": {
+        "CORE": "core",
+        "NET": "provider-net-a",
+        "SYS": "provider-sys-a",
+        "IDT": "provider-idt-a",
+        "OPS": "provider-ops-a",
+        "OBS": "provider-obs-a"
+      },
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "NOT_VALIDATED:CORE",
+        "NOT_VALIDATED:NET",
+        "NOT_VALIDATED:SYS"
+      ]
+    },
+    {
+      "id": "N11",
+      "description": "Public non-production demo with SYS excluded",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": false,
+        "public_exposure": true,
+        "isolated": false,
+        "production": false,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [
+        "SYS"
+      ],
+      "eligibility": null,
+      "target": null,
+      "providers": {},
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "MISSING:SYS"
+      ]
+    },
+    {
+      "id": "N12",
+      "description": "Production with capabilities validated only individually, not as a combination (fixture)",
+      "profile": {
+        "internal_connectivity": false,
+        "multi_node": false,
+        "ingress_external": true,
+        "egress_external": true,
+        "public_exposure": true,
+        "isolated": false,
+        "production": true,
+        "stateful": false,
+        "remote_data_access": false,
+        "deploy_workload": false
+      },
+      "requested": [],
+      "exclude": [],
+      "eligibility": "FIX-D",
+      "target": {
+        "os": "OS-A",
+        "arch": "amd64",
+        "topology": "single",
+        "release": "1.0.0",
+        "configuration": "CFG-A"
+      },
+      "providers": {
+        "CORE": "core",
+        "NET": "provider-net-a",
+        "SYS": "provider-sys-a",
+        "IDT": "provider-idt-a",
+        "OPS": "provider-ops-a",
+        "OBS": "provider-obs-a"
+      },
+      "expect": null,
+      "expect_absent": [],
+      "expect_errors": [
+        "NOT_VALIDATED:CORE",
+        "NOT_VALIDATED:IDT",
+        "NOT_VALIDATED:NET",
+        "NOT_VALIDATED:OBS",
+        "NOT_VALIDATED:OPS",
+        "NOT_VALIDATED:SYS"
+      ]
+    }
+  ]
+}

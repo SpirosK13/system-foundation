@@ -1,0 +1,17 @@
+# ADR-0028: Gate acceptance policy
+
+| Attribute | Value |
+|---|---|
+| Status | Accepted |
+| Owner decisions | B-25 |
+| Decision dependencies | — |
+| Design constraint with | — |
+| Requirements | REQ-GOV-008, REQ-GOV-011, REQ-GOV-018, REQ-CI-002, REQ-TST-003 |
+
+## Decision
+
+Only evidence-supported PASS satisfies an applicable mandatory requirement; FAIL, BLOCKED and UNVERIFIED block; DEFERRED only through an approved scope decision; NOT APPLICABLE only with documented justification and review; risk acceptance is not evidence; requirements bound to a latest acceptance gate; evidence bound to exact SHA or configuration version; until the applicable CI pipeline is accepted, the CI transition policy of the acceptance policy applies (reproducible local validation and independent review; no simulated CI result; required technical tests are never waived)
+
+## Accepted scope
+
+Strict evidence-based acceptance with statuses, requirement-gate binding and the CI transition policy (B-25).

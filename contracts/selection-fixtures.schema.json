@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/selection-fixtures.schema.json",
+  "title": "Selection and eligibility fixtures",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "Proposed",
+        "Accepted"
+      ]
+    },
+    "validation_fixtures": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/record"
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[XN]\\d{1,2}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "profile": {
+            "$ref": "#/$defs/profile"
+          },
+          "requested": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]{3,4}$"
+            },
+            "uniqueItems": true
+          },
+          "eligibility": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/target"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "providers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "expect": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[A-Z]{3,4}$"
+                },
+                "uniqueItems": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expect_absent": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]{3,4}$"
+            },
+            "uniqueItems": true
+          },
+          "expect_errors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z_]+:[A-Z0-9-]+$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "profile",
+          "requested",
+          "exclude",
+          "eligibility",
+          "target",
+          "providers",
+          "expect",
+          "expect_absent",
+          "expect_errors"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "validation_fixtures",
+    "examples"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "record": {
+      "type": "object",
+      "properties": {
+        "cap": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Z]{3,4}$"
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topology": {
+          "enum": [
+            "single",
+            "multi"
+          ]
+        },
+        "release": {
+          "type": "string",
+          "minLength": 1
+        },
+        "configuration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Z]{3,4}$"
+          },
+          "uniqueItems": true
+        },
+        "result": {
+          "const": "PASS"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^EVD-[A-Z0-9-]+$"
+        }
+      },
+      "required": [
+        "cap",
+        "provider",
+        "os",
+        "arch",
+        "topology",
+        "release",
+        "configuration",
+        "selection",
+        "result",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "internal_connectivity": {
+          "type": "boolean"
+        },
+        "multi_node": {
+          "type": "boolean"
+        },
+        "ingress_external": {
+          "type": "boolean"
+        },
+        "egress_external": {
+          "type": "boolean"
+        },
+        "public_exposure": {
+          "type": "boolean"
+        },
+        "isolated": {
+          "type": "boolean"
+        },
+        "production": {
+          "type": "boolean"
+        },
+        "stateful": {
+          "type": "boolean"
+        },
+        "remote_data_access": {
+          "type": "boolean"
+        },
+        "deploy_workload": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "internal_connectivity",
+        "multi_node",
+        "ingress_external",
+        "egress_external",
+        "public_exposure",
+        "isolated",
+        "production",
+        "stateful",
+        "remote_data_access",
+        "deploy_workload"
+      ],
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topology": {
+          "enum": [
+            "single",
+            "multi"
+          ]
+        },
+        "release": {
+          "type": "string",
+          "minLength": 1
+        },
+        "configuration": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "os",
+        "arch",
+        "topology",
+        "release",
+        "configuration"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

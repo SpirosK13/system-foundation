@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/profile.schema.json",
+  "title": "System profile",
+  "type": "object",
+  "properties": {
+    "internal_connectivity": {
+      "type": "boolean"
+    },
+    "multi_node": {
+      "type": "boolean"
+    },
+    "ingress_external": {
+      "type": "boolean"
+    },
+    "egress_external": {
+      "type": "boolean"
+    },
+    "public_exposure": {
+      "type": "boolean"
+    },
+    "isolated": {
+      "type": "boolean"
+    },
+    "production": {
+      "type": "boolean"
+    },
+    "stateful": {
+      "type": "boolean"
+    },
+    "remote_data_access": {
+      "type": "boolean"
+    },
+    "deploy_workload": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "internal_connectivity",
+    "multi_node",
+    "ingress_external",
+    "egress_external",
+    "public_exposure",
+    "isolated",
+    "production",
+    "stateful",
+    "remote_data_access",
+    "deploy_workload"
+  ],
+  "additionalProperties": false
+}
