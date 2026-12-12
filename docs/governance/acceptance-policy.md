@@ -3,10 +3,12 @@
 | Attribute | Value |
 |---|---|
 | Policy version | 1.0.0 |
-| Status | Accepted in principle (decision B-25, ADR-0028); this text is pending G02 acceptance |
+| Status | Policy accepted (decision B-25, ADR-0028); acceptance of a publication of this text at G02 is repository-specific, see [Acceptance status](../../architecture/README.md#acceptance-status) |
 | Responsible work package | EA06 |
 
 This policy defines how requirements and gates are accepted. It applies together with the [execution contract](execution-contract.md).
+
+Status of this text: the policy is accepted by decision B-25 and ADR-0028. The acceptance of a publication of this text is repository-specific. In the source repository in which this template is maintained, the owner accepted the reviewed G02 publication; that acceptance is recorded under the stable evidence key `EVD-G02` and binds exactly the publication that was reviewed, so a later change is covered only by its own evidence and owner acceptance. A derived repository does not inherit it: there, G02 starts as Not executed, and acceptance there requires that repository's own evidence records and an explicit owner decision.
 
 ## Gate acceptance policy
 

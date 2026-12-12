@@ -388,6 +388,8 @@ OD-04 is accepted as a design direction only. No coordination mechanism is techn
 
 OD-02 and OD-11 apply to both RG04 and TC04 (owner clarification of these two decisions). This does not authorize implementing TC04. TC04 needs its own verification and acceptance; acceptance of RG04 is not acceptance of TC04.
 
+OD-03, OD-04, OD-07, OD-09 and OD-10 also carry owner clarifications. Each is one condition of the record that begins with its label followed by ", by owner clarification:"; another artifact, such as the settings baseline, refers to it by record ID and label. They clarify accepted decisions and authorize nothing.
+
 | ID | Decision | Status | Kind | Meaning | ADRs | Work package |
 |---|---|---|---|---|---|---|
 | OD-01 | Latest Stable Compatible | Accepted | Policy | Software is selected at implementation time as the latest stable, actively supported and security-maintained version that satisfies the applicable compatibility, trust, licensing and operational requirements. The policy covers the whole project. | 0008, 0030 | EA04 |

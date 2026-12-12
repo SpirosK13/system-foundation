@@ -448,6 +448,23 @@ Decision GATE-3 sets two phases for the RG04 tool within the existing gates:
 
 Phase 2 uses a fresh plan from the merged manifest and needs authorization for exactly that plan. Final acceptance of RG04 and G03 follows only after readback, repeated planning and independent review.
 
+**Verification order of the planning tool.** Steps S11 to S14 are passed twice: first for a minimal concurrency prototype, then for the complete tool. The order is binding; a stage that covers several steps is listed under the last of them. The machine-readable source is `stages` of these steps in `execution_sequence`. The order adds no gate and changes no work package acceptance gate. Documenting it authorizes nothing: each separate authorization below must be given explicitly, and operational planning and apply still follow only through S16 and S17, with their own conditions and authorization.
+
+| Order | Stage | Activity | Step | Separate authorization |
+|---|---|---|---|---|
+| 1 | Prototype | Separately authorize the minimal concurrency prototype | S11 | Minimal concurrency prototype of RG04 |
+| 2 | Prototype | Implement the minimal prototype | S11 | — |
+| 3 | Prototype | Complete applicable local prototype safety verification. Condition: With a simulated GitHub API and without live credentials | S12 | — |
+| 4 | Prototype | Complete applicable S11 and S12 prototype activities | S12 | — |
+| 5 | Prototype | Perform the separately authorized live feasibility experiment F1 as the applicable prototype-level S13 activity. Condition: Only after orders 3 and 4 have passed; in the repository of environment A before its Project exists; no third test environment; a single-host result is not verification across hosts | S13 | Experiment F1: test environment, test objects, changes and deletions, each listed |
+| 6 | Prototype | Conduct independent technical feasibility review. Condition: Its result can justify continuation; it authorizes nothing | S14 | — |
+| 7 | Complete tool | Permit separately authorized local full-tool development where the evidence justifies continuation. Condition: A successful single-host result of experiment F1 can justify this stage; it does not authorize it | S11 | Local development of the complete tool of RG04 |
+| 8 | Complete tool | Apply S11–S13 again to the complete tool. Condition: Its S13 part is verification on GitHub in environment A under the authorization of S13; no third test environment | S13 | Test environment, test objects, changes and deletions, each listed |
+| 9 | Complete tool | Complete all remaining mandatory safety and recovery verification. Condition: Includes concurrency verification across hosts; a single-host result of experiment F1 does not replace verification across hosts, which is mandatory before operational use | S13 | Test environment, test objects, changes and deletions, each listed |
+| 10 | Complete tool | Complete full Environment A verification. Condition: Environment A of OD-07; an additional synthetic test object beyond the functional baseline of environment A needs its own explicit bounded authorization | S13 | Test environment, test objects, changes and deletions, each listed |
+| 11 | Complete tool | Complete full-scale Environment B verification. Condition: Environment B of OD-07; only after the applicable safety requirements of environment A are satisfied | S13 | Test environment, test objects, changes and deletions, each listed |
+| 12 | Complete tool | Obtain the applicable independent pre-execution approval before operational planning and apply. Condition: The S14 result for the complete tool: eligible for operational use or not; operational planning and apply follow only through S16 and S17, with their own conditions and authorization | S14 | — |
+
 | Activity | Local (phase 1) | Isolated GitHub (phase 1) | Operational (phase 2) | Basis |
 |---|---|---|---|---|
 | Manifest syntax, schema and consistency | Yes | — | — | REQ-GOV-009, REQ-ARC-012 |
@@ -480,6 +497,8 @@ Phase 2 uses a fresh plan from the merged manifest and needs authorization for e
 - A temporary private repository and a separate temporary private Project, both bound by their native identity.
 - Two such pairs are used in succession (OD-07): environment A for safety and recovery, then environment B for full scale. B begins only after the applicable safety requirements of A are satisfied. The conditions of OD-07 in the [decision register](registers/decisions.json) list what each environment verifies.
 - The tests use a separate authentication context without access to change the development repository (OD-05). It does not replace the binding by native identity. Local simulated tests use no live credentials.
+- The eight synthetic issues of environment A are its functional synthetic baseline, not an unlimited allowance; an additional synthetic test object needs its own explicit bounded authorization (OD-07).
+- A feasibility experiment on a single host does not verify coordination across hosts. Its success can justify separately authorized local development of the complete tool; verification across hosts stays mandatory before operational use (OD-04).
 - Synthetic issues, milestones, relations and operator values only; no production, personal or confidential data, no credentials in fixtures, no paid features.
 - Never the development repository, and never the candidate repository of B-26.
 - Creation, test changes and deletion each need separate authorization; one authorization may list several exact objects and operations.

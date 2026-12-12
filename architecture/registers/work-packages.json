@@ -869,7 +869,27 @@
         "S09"
       ],
       "authorization": "Planning tool of RG04",
-      "condition": "Plan file format decided (OD-02)"
+      "condition": "Plan file format decided (OD-02)",
+      "stages": [
+        {
+          "order": 1,
+          "stage": "prototype",
+          "activity": "Separately authorize the minimal concurrency prototype",
+          "authorization": "Minimal concurrency prototype of RG04"
+        },
+        {
+          "order": 2,
+          "stage": "prototype",
+          "activity": "Implement the minimal prototype"
+        },
+        {
+          "order": 7,
+          "stage": "complete tool",
+          "activity": "Permit separately authorized local full-tool development where the evidence justifies continuation",
+          "authorization": "Local development of the complete tool of RG04",
+          "condition": "A successful single-host result of experiment F1 can justify this stage; it does not authorize it"
+        }
+      ]
     },
     {
       "id": "S12",
@@ -882,7 +902,20 @@
       "requires": [
         "S11"
       ],
-      "verification_phase": 1
+      "verification_phase": 1,
+      "stages": [
+        {
+          "order": 3,
+          "stage": "prototype",
+          "activity": "Complete applicable local prototype safety verification",
+          "condition": "With a simulated GitHub API and without live credentials"
+        },
+        {
+          "order": 4,
+          "stage": "prototype",
+          "activity": "Complete applicable S11 and S12 prototype activities"
+        }
+      ]
     },
     {
       "id": "S13",
@@ -896,7 +929,44 @@
         "S12"
       ],
       "authorization": "Test environment, test objects, changes and deletions, each listed",
-      "verification_phase": 1
+      "verification_phase": 1,
+      "stages": [
+        {
+          "order": 5,
+          "stage": "prototype",
+          "activity": "Perform the separately authorized live feasibility experiment F1 as the applicable prototype-level S13 activity",
+          "authorization": "Experiment F1: test environment, test objects, changes and deletions, each listed",
+          "condition": "Only after orders 3 and 4 have passed; in the repository of environment A before its Project exists; no third test environment; a single-host result is not verification across hosts"
+        },
+        {
+          "order": 8,
+          "stage": "complete tool",
+          "activity": "Apply S11–S13 again to the complete tool",
+          "authorization": "Test environment, test objects, changes and deletions, each listed",
+          "condition": "Its S13 part is verification on GitHub in environment A under the authorization of S13; no third test environment"
+        },
+        {
+          "order": 9,
+          "stage": "complete tool",
+          "activity": "Complete all remaining mandatory safety and recovery verification",
+          "authorization": "Test environment, test objects, changes and deletions, each listed",
+          "condition": "Includes concurrency verification across hosts; a single-host result of experiment F1 does not replace verification across hosts, which is mandatory before operational use"
+        },
+        {
+          "order": 10,
+          "stage": "complete tool",
+          "activity": "Complete full Environment A verification",
+          "authorization": "Test environment, test objects, changes and deletions, each listed",
+          "condition": "Environment A of OD-07; an additional synthetic test object beyond the functional baseline of environment A needs its own explicit bounded authorization"
+        },
+        {
+          "order": 11,
+          "stage": "complete tool",
+          "activity": "Complete full-scale Environment B verification",
+          "authorization": "Test environment, test objects, changes and deletions, each listed",
+          "condition": "Environment B of OD-07; only after the applicable safety requirements of environment A are satisfied"
+        }
+      ]
     },
     {
       "id": "S14",
@@ -909,7 +979,21 @@
       "requires": [
         "S13"
       ],
-      "verification_phase": 1
+      "verification_phase": 1,
+      "stages": [
+        {
+          "order": 6,
+          "stage": "prototype",
+          "activity": "Conduct independent technical feasibility review",
+          "condition": "Its result can justify continuation; it authorizes nothing"
+        },
+        {
+          "order": 12,
+          "stage": "complete tool",
+          "activity": "Obtain the applicable independent pre-execution approval before operational planning and apply",
+          "condition": "The S14 result for the complete tool: eligible for operational use or not; operational planning and apply follow only through S16 and S17, with their own conditions and authorization"
+        }
+      ]
     },
     {
       "id": "S15",

@@ -610,7 +610,9 @@
         "The baseline is strictly validated against its schema",
         "Required, temporary and unresolved settings are explicitly distinguished",
         "Every setting has an explicit verification method",
-        "Desired settings are kept separate from the actual observed state"
+        "Desired settings are kept separate from the actual observed state",
+        "Setting mapping, by owner clarification: every desired value maps to an actual GitHub setting or to a documented verification procedure; unsupported field names are not guessed, and an ambiguity is reported",
+        "Manual verification method, by owner clarification: where the read-only API cannot verify a setting adequately, dated manual verification evidence produced by the owner, with independent review, is an accepted verification method; a second GitHub administrator is not required"
       ],
       "limits": [
         "Does not authorize creating the baseline file or its schema",
@@ -651,7 +653,8 @@
         "Without suitable fencing semantics, it is assessed, not assumed, whether a recovery protocol that requires verified termination or revocation of the previous executor satisfies the accepted requirements",
         "Every remaining unavoidable race is documented",
         "Normal release is resolved without automatically deleting references, weakening repository protections or introducing unauthorized force updates; safe reuse of a permanent reference is not assumed",
-        "If no demonstrably safe implementation exists, `apply` stays blocked and the smallest necessary further owner decision is identified"
+        "If no demonstrably safe implementation exists, `apply` stays blocked and the smallest necessary further owner decision is identified",
+        "Single-host feasibility, by owner clarification: a successful feasibility experiment on a single host can justify separately authorized local development of the complete tool; it does not verify coordination across hosts, and verification across hosts stays mandatory before operational use"
       ],
       "limits": [
         "Does not authorize creating a branch, reference, tag, issue or other coordination object",
@@ -762,7 +765,8 @@
         "Synthetic data only",
         "Environment B begins only after the applicable safety requirements of environment A are satisfied",
         "Evidence is preserved before any separately authorized cleanup; environment A is not deleted automatically",
-        "Every creation, mutation and deletion requires explicit bounded authorization"
+        "Every creation, mutation and deletion requires explicit bounded authorization",
+        "Synthetic test objects, by owner clarification: the eight synthetic issues of environment A are its functional synthetic baseline, not an unlimited resource allowance; every additional synthetic test object needs its own explicit bounded authorization"
       ],
       "limits": [
         "Does not authorize creating, changing or deleting a test repository, test Project or test object"
@@ -847,7 +851,9 @@
         "Accepted temporary limitations are preserved",
         "GitHub Pages, GitHub Discussions, commit signing, DCO and immutable releases stay unresolved and are not silently decided",
         "The available GitHub settings and their exact semantics are verified",
-        "For every item are identified: normative source, owner acceptance reference, desired value, observed value, verification method, conformity, applicable temporary limitation and any future change authorization; desired and observed values are kept separate (OD-03)"
+        "For every item are identified: normative source, owner acceptance reference, desired value, observed value, verification method, conformity, applicable temporary limitation and any future change authorization; desired and observed values are kept separate (OD-03)",
+        "Desired G00 values, by owner clarification: the eleven historical G00 values are desired settings-baseline values: automatic merge disabled; branch updates allowed; additional approval for unassignable changes enabled; dismissal of stale approvals enabled; code owner review disabled; approval of the most recent push disabled; no specific required reviewers; workflow approval required for all external contributors; Dependabot security-update pull requests disabled as an accepted temporary limitation, while Dependabot alerts stay enabled; additional non-provider secret patterns disabled; secret validity checks disabled",
+        "Squash commit configuration, by owner clarification: the desired persistent configuration is squash commit title PR_TITLE and squash commit message BLANK; an observed different value stays recorded as a mismatch until an authorized settings change has been made and read back"
       ],
       "limits": [
         "Does not authorize changing merge settings or any other setting",
@@ -899,7 +905,8 @@
         "Confidential evidence has appropriate confidential storage and a second protected copy",
         "Public acceptance records are GitHub-native and contain no sensitive data",
         "Where the location or implementation of the protected backup is not approved, it is a separate execution prerequisite",
-        "No additional repository or paid service, no new external storage provider, and no copy of confidential files to an unapproved destination"
+        "No additional repository or paid service, no new external storage provider, and no copy of confidential files to an unapproved destination",
+        "Manual verification evidence, by owner clarification: manual verification evidence names the repository or Project identity, the time of observation, the setting, the observed value, the desired value, its provenance and its integrity identity, and receives an independent review disposition; confidential account details, tokens and unrelated personal data are removed; no screenshot is fabricated and no manual check is claimed before it has happened; Project visibility stays unverified until the Project exists"
       ],
       "limits": [
         "Does not authorize an additional repository, a paid service or a storage provider",
