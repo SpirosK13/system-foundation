@@ -2,6 +2,7 @@
 Everything in this pull request is public, including hidden comments like this one.
 Suspected vulnerability? Stop and follow SECURITY.md. Do not open a pull request for it.
 The process and the rules are in CONTRIBUTING.md. Leave a box open if it is not met yet.
+An unsolicited proposal from a fork is permitted as a draft. It authorizes no work and is not accepted automatically.
 Some boxes can only be ticked after the merge.
 -->
 
@@ -14,11 +15,11 @@ Some boxes can only be ticked after the merge.
 - Stable key or subject:
 - Requirement IDs:
 - Not in scope:
-- Authorization:
+- Authorization: <!-- the owner's authorization, or "none: unsolicited proposal" -->
 
 Refs #
 
-<!-- One line per issue, or "Refs: none". Do not use closing keywords or a link in the Development section; see CONTRIBUTING.md. -->
+<!-- One line per issue, or "Refs: none". The title may use any Conventional Commits type. Do not use closing keywords, here or in the title, and no link in the Development section; see CONTRIBUTING.md. -->
 
 ## Definition of Ready
 

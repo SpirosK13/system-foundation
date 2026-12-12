@@ -1,6 +1,6 @@
 # Contributing
 
-Anyone can propose a change through an issue or a pull request. A proposal does not authorize work. It is not accepted automatically: the repository owner decides. Work is carried out only after a separate, explicit authorization by the owner.
+Anyone can propose a change through an issue or a draft pull request from a fork, without asking first. A proposal does not authorize work. It is not accepted automatically: the repository owner decides. Work on behalf of the project is carried out only after a separate, explicit authorization by the owner.
 
 This guide shows how a change moves from proposal to acceptance. The binding rules are in the [execution contract](docs/governance/execution-contract.md) and the [acceptance policy](docs/governance/acceptance-policy.md). If this guide seems to say something else, they apply.
 
@@ -11,17 +11,29 @@ This guide shows how a change moves from proposal to acceptance. The binding rul
 - **Generic files:** do not put names or identifiers of an actual repository, owner, host or account in the files, and no execution evidence. See [public information handling](architecture/03-security-and-privacy.md#public-information-handling-and-evidence-separation).
 - **Language:** write repository content in English. Do not translate or renumber stable identifiers such as requirement IDs.
 
+## Proposals
+
+You may do the following without prior authorization:
+
+- Open an issue to propose work, report a suspected defect or suggest an enhancement.
+- Prepare a change in your own fork.
+- Submit that change as a draft pull request from your fork.
+
+A proposal does not assign work, authorize work on behalf of the project, establish acceptance or grant any access. The maintainer does not have to review or merge it. It does not override the execution contract. Workflows for a pull request from a fork run only after the approval that the repository requires, and never with secrets or a write token. A proposal does not change this.
+
+Only an explicit authorization by the owner permits any of the following: executing work on behalf of the project or acting as its authorized executor, changing protected project resources or repository settings, accepting a change, merging a pull request, running privileged workflows, closing an issue as accepted and claiming that a work package is complete.
+
 ## Issues
 
-Use the template for a bug report or a feature proposal. Work starts only when it meets the [Definition of Ready](docs/governance/acceptance-policy.md#definition-of-ready), which includes explicit authorization by the owner.
+Use the template for a bug report or a feature proposal. Work on behalf of the project starts only when it meets the [Definition of Ready](docs/governance/acceptance-policy.md#definition-of-ready), which includes explicit authorization by the owner.
 
 ## Pull requests
 
-Authorized work goes through a branch and a draft pull request:
+Authorized work goes through a branch and a draft pull request. A proposal from a fork uses the same form:
 
 1. Work on a branch, or in a fork if you have no write access. Nothing is pushed directly to the default branch.
 2. Open the pull request as a **draft** and fill in the template.
-3. Use a title in the form `type(scope): summary`, for example `docs(governance): describe the review process`.
+3. Use a title in the form `type(scope): summary`, for example `docs(governance): describe the review process`. Every Conventional Commits type is allowed, including `fix`, as in `fix(validation): reject invalid manifest`.
 4. Update documents, decision records and traceability when your change affects them.
 5. Write tests first for contracts, schemas and security controls. Every security control needs a negative test.
 
@@ -31,10 +43,15 @@ Pull requests are squashed into one commit.
 
 Refer to an issue with `Refs #<issue-number>`, one line per issue. If there is no issue, write `Refs: none`.
 
-Closing keywords are prohibited in pull request descriptions, commit messages and squash-merge messages. These are all forms of *close*, *fix* and *resolve*. When an issue reference follows such a word, GitHub can close the issue on merge, before its evidence is accepted. Two cases are easy to miss:
+Closing keywords are prohibited in pull request descriptions, commit messages and squash-merge messages. These are all forms of *close*, *fix* and *resolve* followed by an issue reference. GitHub can then close the issue on merge, before its evidence is accepted. The words alone, and the commit type `fix`, are allowed.
 
-- GitHub can copy the title and the description into the merge message, hidden comments included. Check all of them.
-- A link made in the **Development** section of a pull request or issue also closes the issue on merge. Do not make one.
+The prohibition covers:
+
+- Every form of the word: close, closes, closed, fix, fixes, fixed, resolve, resolves and resolved, in any letter case, with or without a colon after it.
+- Every issue reference: `#` with an issue number, `owner/repository#` with an issue number in another repository, or the full address of an issue.
+- Every place: pull request titles and descriptions, commit subjects and bodies, and squash-merge messages. GitHub can copy the title and the description into the merge message, hidden comments included. Check all of them.
+
+Do not show a closing reference as an example in a pull request description or a commit message either. Code formatting or a hidden comment does not make it safe there. A pull request or branch linked to an issue in the **Development** section also closes the issue on merge. Do not make such a link.
 
 ## Verification and evidence
 

@@ -1,10 +1,11 @@
 ---
 name: Bug report
-about: Report a demonstrated defect or regression
+about: Report a suspected defect or regression
 ---
 
 <!--
-This issue is public. Do not report a suspected vulnerability here; follow SECURITY.md.
+This issue is public. Anyone may report a suspected defect; the report authorizes no work and the repository owner decides.
+Do not report a suspected vulnerability here; follow SECURITY.md.
 Do not include secrets, internal hostnames, production IP addresses, inventories, personal data or sensitive logs. Use synthetic examples.
 -->
 

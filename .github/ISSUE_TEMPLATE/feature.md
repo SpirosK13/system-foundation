@@ -1,10 +1,10 @@
 ---
 name: Feature proposal
-about: Propose a functional extension
+about: Propose work or suggest an enhancement
 ---
 
 <!--
-This issue is public. A proposal does not authorize work; the repository owner decides.
+This issue is public. Anyone may propose work. A proposal does not authorize work and is not accepted automatically; the repository owner decides.
 Do not include secrets, internal hostnames, production IP addresses, inventories, personal data or sensitive logs. Use synthetic examples.
 For a suspected vulnerability, follow SECURITY.md instead.
 -->
