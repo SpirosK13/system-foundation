@@ -162,7 +162,7 @@
         "0022"
       ],
       "responsible_work_packages": "RG03",
-      "content": "References use `Refs #<issue-number>`. Closing keywords (all forms of close, fix and resolve) are prohibited in pull request descriptions, commit messages and squash-merge messages; linking that closes an issue on merge is prohibited as well. Closing requires completed work, independent verification, accepted publication where applicable, PASS for the mandatory applicable requirements, evidence references, explicit owner acceptance and an explicitly authorized transition to Done. Epics and milestones never close on child state alone. Mandatory work packages are not closed as not planned or duplicate without an approved scope decision.",
+      "content": "References use `Refs #<issue-number>`. Closing keywords (all forms of close, fix and resolve) are prohibited in pull request descriptions, commit messages and squash-merge messages; linking that closes an issue on merge is prohibited as well. Closing requires completed work, independent verification, accepted publication where applicable, PASS for the mandatory applicable requirements, evidence references, explicit owner acceptance and an explicitly authorized transition to Done. Epics and milestones never close on child state alone. Mandatory work packages are not closed as not planned or duplicate without an approved scope decision. Clarification, by owner clarification: the prohibition applies to references and links that close an issue automatically; Conventional Commits types, including fix, and the words close, fix and resolve outside such a reference are permitted.",
       "superseded_by": null
     },
     {
@@ -563,6 +563,7 @@
       "content": "The RG04 tool and the TC04 automation use the same strict deterministic JSON format for their executable plans.",
       "conditions": [
         "Scope, by owner clarification: the same format is mandatory for both RG04 and TC04",
+        "Verification, by owner clarification: for TC04, the verification specification VT-TPL-002 explicitly verifies every element of this decision: deterministic canonical JSON plans, explicit format version, exact plan SHA-256 identity, duplicate key rejection, unknown key rejection, no floating-point values, repository and Project identity binding, exact manifest commit and SHA-256, actual-state fingerprint, ordered intended mutations and explicit authorization binding",
         "Serialization is canonical, deterministic and precisely specified: UTF-8 encoding, escaping, key order, array order, integers and newlines; nothing relies on unspecified implementation defaults",
         "A plan is identified by its exact SHA-256",
         "Duplicate keys and unknown keys are rejected; the structure is validated strictly, by an explicit schema or an equivalent",
@@ -932,6 +933,7 @@
       "content": "Five operational rules apply to the RG04 tool and the TC04 automation: plan validity, stable-key integrity, recovery of missing operator fields, manifest acceptance and safe Project initialization.",
       "conditions": [
         "Scope, by owner clarification: all five rules are mandatory for both RG04 and TC04",
+        "Verification, by owner clarification: for TC04, the verification specification VT-TPL-002 explicitly verifies each of the five rules",
         "Rule 1, plan validity: the maximum initial plan age is 30 minutes until the start of `apply`; current-state and identity validation is still required within that period, and the time limit does not replace stale-plan protection",
         "Rule 1, time: timestamps are handled reliably in UTC and clock anomalies are rejected",
         "Rule 2, stable-key integrity: a stable key in an issue created or altered by an unauthorized actor is a conflict; the object is not automatically adopted",

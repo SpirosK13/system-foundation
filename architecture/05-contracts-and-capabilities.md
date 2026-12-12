@@ -4,7 +4,7 @@
 |---|---|
 | Work package | EA05 |
 | Document version | 1.0.0 |
-| Status | Architecture accepted at G01; this publication is pending G02 acceptance |
+| Status | Architecture accepted at G01; acceptance of a publication at G02 is repository-specific, see [Acceptance status](README.md#acceptance-status) |
 | Purpose | Contract definitions, resource ownership, capability manifest, dependency and profile model, selection rules, validation matrix and runtime contracts |
 
 ## Contract definitions
@@ -366,7 +366,7 @@ In addition to `changed=0` on the second Ansible run, a state snapshot is taken 
 | RG04 and TC04: manifest acceptance | An executable plan requires explicit owner acceptance of the manifest, its exact merged commit and SHA-256, the correct repository binding and the applicable acceptance evidence. A draft pull request is never the operational normative baseline (OD-11) |
 | RG04 and TC04: Project initialization | The initial Project configuration needs separate authorization before backlog materialization. Default workflows that can close issues or set Done are disabled and verified before the first operational item is added. Limitations of native workflow configuration stay explicit (OD-11) |
 
-Rows that start with *RG04 and TC04* come from OD-02 and OD-11 and are mandatory for both stages. This does not authorize implementing TC04. Each stage needs its own verification against these rules; for TC04 the verification specification VT-TPL-002 does not name them yet. OD-04, OD-05 and OD-07 are not extended to TC04. The coordination of concurrent runs between hosts is an accepted design direction only (OD-04), not an accepted mechanism.
+Rows that start with *RG04 and TC04* come from OD-02 and OD-11 and are mandatory for both stages. This does not authorize implementing TC04. Each stage needs its own verification against these rules; for TC04, the verification specification VT-TPL-002 names OD-02 and each of the five OD-11 rules, and only evidence of TC04 itself counts for it. OD-04, OD-05 and OD-07 are not extended to TC04. The coordination of concurrent runs between hosts is an accepted design direction only (OD-04), not an accepted mechanism.
 
 **Implementation language:** gh CLI driven by a small script. Options: (a) Python, standard library only; (b) Bash with `jq`. Preference (a): testable, native JSON, no extra dependencies, falls within "Python only where necessary" [B-27].
 

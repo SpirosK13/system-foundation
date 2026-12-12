@@ -33,6 +33,6 @@ These decisions are part of the template and apply to every repository derived f
 | Repository publication of LICENSE and SECURITY.md | Published (B-04) | `EVD-RG02` |
 | RG02 work package acceptance | Accepted (explicit owner acceptance) | `EVD-RG02` |
 | Evidence record EVD-RG02 | Accepted (explicit owner acceptance) | `EVD-RG02` |
-| G02 architecture publication | Pending acceptance | `EVD-G02` |
+| G02 architecture publication | Accepted (explicit owner acceptance) | `EVD-G02` |
 
 Scope: this table records the execution in the source repository in which this template is maintained. It is supported only by the evidence records of that repository under the stated keys, held in its GitHub-native records (B-28); this file contains no execution evidence. A repository derived from this template does not inherit this execution status: there, every execution item starts as Not executed and is accepted only on the basis of that repository's own evidence records and an explicit owner decision. Authorization of a pull request is not publication; files are published only when the pull request is merged.

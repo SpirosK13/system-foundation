@@ -4,7 +4,7 @@
 |---|---|
 | Work package | EA06 |
 | Document version | 1.0.0 |
-| Status | Architecture accepted at G01; this publication is pending G02 acceptance |
+| Status | Architecture accepted at G01; acceptance of a publication at G02 is repository-specific, see [Acceptance status](README.md#acceptance-status) |
 | Purpose | Verification specifications, test strategy, gates, requirement-to-gate binding, work package baseline and remaining implementation conditions |
 
 ## Verification specifications

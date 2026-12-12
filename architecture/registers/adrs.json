@@ -77,8 +77,8 @@
         {
           "item": "G02 architecture publication",
           "scope": "source-repository",
-          "status": "Pending acceptance",
-          "basis": null,
+          "status": "Accepted",
+          "basis": "explicit owner acceptance",
           "evidence": "EVD-G02"
         }
       ],

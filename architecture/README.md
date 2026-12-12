@@ -1,6 +1,6 @@
 # Architecture
 
-This directory contains the architecture of the engineering template. The architecture was accepted by the owner at gate G01. This publication (gate G02) is pending acceptance.
+This directory contains the architecture of the engineering template. The architecture was accepted by the owner at gate G01. Acceptance of a publication of this directory at gate G02 is repository-specific; see [Acceptance status](#acceptance-status).
 
 | Document | Work package |
 |---|---|
@@ -14,6 +14,19 @@ This directory contains the architecture of the engineering template. The archit
 | [Machine-readable registers](registers/) | EA04, EA05 |
 
 Governance: [execution contract](../docs/governance/execution-contract.md) and [acceptance policy](../docs/governance/acceptance-policy.md).
+
+## Acceptance status
+
+Design status and the acceptance of a publication are recorded separately.
+
+| Aspect | Meaning | Record |
+|---|---|---|
+| Architecture design status | Status of each principle, requirement, ADR and decision as stated in this directory. The architecture was accepted at G01 | Documents and registers in this directory |
+| Historical source-repository acceptance | The owner accepted the G02 publication of this directory in the source repository in which this template is maintained. That acceptance covers the publication that was reviewed; a later change is covered only by its own evidence and owner acceptance | Evidence records of the source repository under the stable evidence key `EVD-G02`; execution status in [ADR-0002](adr/0002-license-apache-20.md#execution-status-in-the-source-repository-not-inherited) |
+| Repository-specific publication and evidence | Publication, evidence and acceptance are established only by records of the repository concerned (B-28) | GitHub-native records of that repository; this directory holds only the evidence keys ([evidence management](../docs/governance/acceptance-policy.md#evidence-management-and-retention)) |
+| Derived repository | A derived repository does not inherit the G02 acceptance of the source repository. There, G02 starts as Not executed and is accepted only on the basis of that repository's own evidence records and an explicit owner decision | Its own evidence records under `EVD-G02` |
+
+The [execution contract](../docs/governance/execution-contract.md) keeps its original text, including its status line, under its accepted version identity. Its acceptance is recorded separately, in the G02 acceptance record of the repository concerned (`EVD-G02`), not in the file.
 
 ## Baseline
 

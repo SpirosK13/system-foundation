@@ -4,7 +4,7 @@
 |---|---|
 | Work package | EA04 |
 | Document version | 1.0.0 |
-| Status | Architecture accepted at G01; this publication is pending G02 acceptance |
+| Status | Architecture accepted at G01; acceptance of a publication at G02 is repository-specific, see [Acceptance status](README.md#acceptance-status) |
 | Purpose | Requirements register, verification identifiers, ADR register, owner decisions, support matrix, target admission, service objectives framework and release policy |
 
 ## Requirements register
@@ -227,7 +227,7 @@ The machine-readable source is [`registers/requirements.json`](registers/require
 | REQ-TST-003 | P-32, P-05 | 0028 | FA01 | FA01 | CORE | VT-TST-003 | I | G06 report with requirement-VT-evidence matrix on exact SHA | G06 |
 | REQ-OPS-001 | P-31 | — | EA04 | EA04 | CORE | VT-OPS-001 | R | Review | G02 |
 | REQ-TPL-001 | P-16 | 0017, 0029 | TC01 | TC01 | TPL | VT-TPL-001 | T | Schema validation | G-TC05 |
-| REQ-TPL-002 | P-36 | 0016 | RG04, TC04 | TC04 | TPL | VT-TPL-002 | T | Candidate test: plan/apply/verify in test repo without duplicates, including the five concurrency and recovery tests of REQ-GOV-016 | G-TC05 |
+| REQ-TPL-002 | P-36 | 0016 | RG04, TC04 | TC04 | TPL | VT-TPL-002 | T | Candidate test: plan/apply/verify in test repo without duplicates, including the five concurrency and recovery tests of REQ-GOV-016. For TC04, explicit verification against OD-02: deterministic canonical JSON executable plans, explicit format version, exact plan SHA-256 identity, duplicate key rejection, unknown key rejection, no floating-point values in the canonical format, repository and Project identity binding, exact manifest commit and SHA-256, actual-state fingerprint, ordered intended mutations and explicit authorization binding; and against each OD-11 rule: (1) maximum initial plan age of 30 minutes until apply starts, with actual identity and stale-state checks still mandatory; (2) stable-key provenance verification, where unauthorized creation or alteration of a stable key produces a conflict, not automatic adoption; (3) separately authorized recovery where a missing Status or Priority makes operator ownership or the original authorized initialization boundary uncertain; (4) explicit manifest acceptance, exact merged commit and manifest SHA-256 before operational execution; (5) safe initial Project configuration, separately authorized and verified before operational backlog items are introduced, with no unsafe workflow that automatically closes issues or sets Done. Only evidence of TC04 itself counts for this part; verification of the RG04 tool does not satisfy it | G-TC05 |
 | REQ-TPL-003 | P-05 | 0029 | TC03 | TC03 | TPL | VT-TPL-003 | T | Workflow inventory of candidate | G-TC05 |
 | REQ-TPL-004 | P-05 | 0029 | TC06 | TC06 | TPL | VT-TPL-004 | I | Readback | G-TC06 |
 | REQ-TPL-005 | P-24 | 0029 | TC05 | TC05 | TPL | VT-TPL-005 | D | Candidate run | G-TC05 |

@@ -4,7 +4,7 @@
 |---|---|
 | Work package | EA03 |
 | Document version | 1.0.0 |
-| Status | Architecture accepted at G01; this publication is pending G02 acceptance |
+| Status | Architecture accepted at G01; acceptance of a publication at G02 is repository-specific, see [Acceptance status](README.md#acceptance-status) |
 | Purpose | Threat model, template supply chain, initial trust boundary, identity provisioning, privilege model, public information handling and risk register |
 
 ## Threat model overview (STRIDE)
