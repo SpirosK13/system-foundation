@@ -1831,7 +1831,7 @@
       "source": "02, 13",
       "verification_id": "VT-TPL-002",
       "verification_method": "T",
-      "verification": "Candidate test: plan/apply/verify in test repo without duplicates, including the five concurrency and recovery tests of REQ-GOV-016",
+      "verification": "Candidate test: plan/apply/verify in test repo without duplicates, including the five concurrency and recovery tests of REQ-GOV-016. For TC04, explicit verification against OD-02: deterministic canonical JSON executable plans, explicit format version, exact plan SHA-256 identity, duplicate key rejection, unknown key rejection, no floating-point values in the canonical format, repository and Project identity binding, exact manifest commit and SHA-256, actual-state fingerprint, ordered intended mutations and explicit authorization binding; and against each OD-11 rule: (1) maximum initial plan age of 30 minutes until apply starts, with actual identity and stale-state checks still mandatory; (2) stable-key provenance verification, where unauthorized creation or alteration of a stable key produces a conflict, not automatic adoption; (3) separately authorized recovery where a missing Status or Priority makes operator ownership or the original authorized initialization boundary uncertain; (4) explicit manifest acceptance, exact merged commit and manifest SHA-256 before operational execution; (5) safe initial Project configuration, separately authorized and verified before operational backlog items are introduced, with no unsafe workflow that automatically closes issues or sets Done. Only evidence of TC04 itself counts for this part; verification of the RG04 tool does not satisfy it",
       "latest_acceptance_gate": "G-TC05"
     },
     {

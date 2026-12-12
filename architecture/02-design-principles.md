@@ -4,7 +4,7 @@
 |---|---|
 | Work package | EA02 |
 | Document version | 1.0.0 |
-| Status | Architecture accepted at G01; this publication is pending G02 acceptance |
+| Status | Architecture accepted at G01; acceptance of a publication at G02 is repository-specific, see [Acceptance status](README.md#acceptance-status) |
 | Purpose | Register of design principles P-01 to P-53, portability criteria PC-01 to PC-05 and engineering standards |
 
 The machine-readable source is [`registers/principles.json`](registers/principles.json). Principle identifiers are stable; they are never renumbered or consolidated without a separate owner decision (B-05 is open).

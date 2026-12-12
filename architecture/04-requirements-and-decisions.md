@@ -4,7 +4,7 @@
 |---|---|
 | Work package | EA04 |
 | Document version | 1.0.0 |
-| Status | Architecture accepted at G01; this publication is pending G02 acceptance |
+| Status | Architecture accepted at G01; acceptance of a publication at G02 is repository-specific, see [Acceptance status](README.md#acceptance-status) |
 | Purpose | Requirements register, verification identifiers, ADR register, owner decisions, support matrix, target admission, service objectives framework and release policy |
 
 ## Requirements register
@@ -227,7 +227,7 @@ The machine-readable source is [`registers/requirements.json`](registers/require
 | REQ-TST-003 | P-32, P-05 | 0028 | FA01 | FA01 | CORE | VT-TST-003 | I | G06 report with requirement-VT-evidence matrix on exact SHA | G06 |
 | REQ-OPS-001 | P-31 | — | EA04 | EA04 | CORE | VT-OPS-001 | R | Review | G02 |
 | REQ-TPL-001 | P-16 | 0017, 0029 | TC01 | TC01 | TPL | VT-TPL-001 | T | Schema validation | G-TC05 |
-| REQ-TPL-002 | P-36 | 0016 | RG04, TC04 | TC04 | TPL | VT-TPL-002 | T | Candidate test: plan/apply/verify in test repo without duplicates, including the five concurrency and recovery tests of REQ-GOV-016 | G-TC05 |
+| REQ-TPL-002 | P-36 | 0016 | RG04, TC04 | TC04 | TPL | VT-TPL-002 | T | Candidate test: plan/apply/verify in test repo without duplicates, including the five concurrency and recovery tests of REQ-GOV-016. For TC04, explicit verification against OD-02: deterministic canonical JSON executable plans, explicit format version, exact plan SHA-256 identity, duplicate key rejection, unknown key rejection, no floating-point values in the canonical format, repository and Project identity binding, exact manifest commit and SHA-256, actual-state fingerprint, ordered intended mutations and explicit authorization binding; and against each OD-11 rule: (1) maximum initial plan age of 30 minutes until apply starts, with actual identity and stale-state checks still mandatory; (2) stable-key provenance verification, where unauthorized creation or alteration of a stable key produces a conflict, not automatic adoption; (3) separately authorized recovery where a missing Status or Priority makes operator ownership or the original authorized initialization boundary uncertain; (4) explicit manifest acceptance, exact merged commit and manifest SHA-256 before operational execution; (5) safe initial Project configuration, separately authorized and verified before operational backlog items are introduced, with no unsafe workflow that automatically closes issues or sets Done. Only evidence of TC04 itself counts for this part; verification of the RG04 tool does not satisfy it | G-TC05 |
 | REQ-TPL-003 | P-05 | 0029 | TC03 | TC03 | TPL | VT-TPL-003 | T | Workflow inventory of candidate | G-TC05 |
 | REQ-TPL-004 | P-05 | 0029 | TC06 | TC06 | TPL | VT-TPL-004 | I | Readback | G-TC06 |
 | REQ-TPL-005 | P-24 | 0029 | TC05 | TC05 | TPL | VT-TPL-005 | D | Candidate run | G-TC05 |
@@ -278,7 +278,7 @@ Each ADR has its own file in [`adr/`](adr/). Every ADR separates its accepted sc
 | [0013](adr/0013-locking-and-status-storage.md) | Locking and status storage | Proposed | — | 0010, 0023 | 0024 | — | 1 |
 | [0014](adr/0014-template-catalog-location-and-evidence-separation.md) | Template catalog location and evidence separation | Accepted | B-28 | — | — | — | — |
 | [0015](adr/0015-vm-test-infrastructure.md) | VM test infrastructure | Proposed | — | 0008 | — | — | — |
-| [0016](adr/0016-planning-automation-with-github-cli.md) | Planning automation with GitHub CLI | Accepted | B-27 | 0010, 0030 | 0022 | ADR-0010 | — |
+| [0016](adr/0016-planning-automation-with-github-cli.md) | Planning automation with GitHub CLI | Accepted | B-27 | 0010, 0030 | 0022 | ADR-0010 | 1 |
 | [0017](adr/0017-capability-and-status-model-early-manifest.md) | Capability and status model, early manifest | Proposed | — | 0014, 0027 | — | — | 1 |
 | [0018](adr/0018-supply-chain-target-level.md) | Supply chain target level | Proposed | — | — | — | — | — |
 | [0019](adr/0019-secrets-in-core.md) | Secrets in core | Proposed | — | 0012 | — | — | — |
@@ -379,6 +379,30 @@ Earlier owner decisions that remain valid:
 - Ansible-first for infrastructure (P-51, ADR-0007)
 - Name agnosticism is mandatory (P-35–P-40)
 - Repository security and governance baseline of assignment 01 (G00), including accepted residual risks (ADR-0004, evidence key EVD-G00)
+
+### Operational decisions
+
+Eleven accepted owner decisions concern software versions, planning automation, RG01, settings and evidence. They are separate from the 30 B-decisions and the three gate decisions, and add no principle, requirement, ADR, gate or work package. None of them authorizes any execution. Conditions and limits are in `operational_decisions` of the same register.
+
+OD-04 is accepted as a design direction only. No coordination mechanism is technically accepted, and REQ-GOV-014 and REQ-GOV-016 apply in full.
+
+OD-02 and OD-11 apply to both RG04 and TC04 (owner clarification of these two decisions). This does not authorize implementing TC04. TC04 needs its own verification and acceptance; acceptance of RG04 is not acceptance of TC04.
+
+OD-03, OD-04, OD-07, OD-09 and OD-10 also carry owner clarifications. Each is one condition of the record that begins with its label followed by ", by owner clarification:"; another artifact, such as the settings baseline, refers to it by record ID and label. They clarify accepted decisions and authorize nothing.
+
+| ID | Decision | Status | Kind | Meaning | ADRs | Work package |
+|---|---|---|---|---|---|---|
+| OD-01 | Latest Stable Compatible | Accepted | Policy | Software is selected at implementation time as the latest stable, actively supported and security-maintained version that satisfies the applicable compatibility, trust, licensing and operational requirements. The policy covers the whole project. | 0008, 0030 | EA04 |
+| OD-02 | Deterministic JSON executable plans | Accepted | Policy | The RG04 tool and the TC04 automation use the same strict deterministic JSON format for their executable plans. | 0016 | RG04, TC04 |
+| OD-03 | Settings-baseline format | Accepted | Policy | The normative settings baseline uses JSON with JSON Schema. | 0004, 0014 | RG04 |
+| OD-04 | GitHub-native cross-host coordination | Accepted | Design direction | Investigation and future development of a repository-native coordination record, based on a GitHub lock reference, is accepted as a design direction only. GitHub-native coordination metadata in the explicitly bound repository is potentially compatible with the prohibition on an external state service. | 0016 | RG04 |
+| OD-05 | Separate test authentication | Accepted | Policy | Isolated tests use a separate test authentication context. | 0003, 0016 | RG04 |
+| OD-06 | Native Epic Issue Type | Accepted | Policy | Native availability of the issue type Epic is established through a future controlled manual owner action. | 0022 | RG04 |
+| OD-07 | Two isolated verification environments | Accepted | Policy | Isolated GitHub verification uses two successive pairs of a private repository and a private Project. | 0014, 0016, 0028, 0029 | RG04 |
+| OD-08 | RG01 implementation scope and sequence | Accepted | Policy | RG01 follows the controlled publication of the planning manifest. | 0008, 0014, 0028, 0029 | RG01 |
+| OD-09 | Settings-baseline desired policy | Accepted | Policy | The settings baseline consolidates the previously accepted governance values of G00 and the approved settings-baseline proposal. | 0003, 0004, 0029 | RG04 |
+| OD-10 | Local tooling and evidence management | Accepted | Policy | The RG04 tool stays outside the reusable repository tree. The existing local project organization is preserved. | 0014, 0016 | RG04 |
+| OD-11 | Operational tool rules | Accepted | Policy | Five operational rules apply to the RG04 tool and the TC04 automation: plan validity, stable-key integrity, recovery of missing operator fields, manifest acceptance and safe Project initialization. | 0016, 0022 | RG04, TC04 |
 
 ## Support matrix
 
@@ -511,6 +535,37 @@ Rules:
 | Derived repos | Record source version and SHA (REQ-INI-003); **no automatic synchronization** |
 | Upgrade path | Per release an upgrade note: changes per contract/schema, migration steps, compatibility matrix. A derived repository performs an upgrade via its own PR with its own gates |
 | Support matrix | Initial scope as above (B-06); validated combinations per capability and release in the validation matrix of the manifest; recalibration at each Ubuntu LTS or ansible-core release |
+
+## Dependency version and lifecycle policy
+
+This policy applies project-wide (decision OD-01). It selects no version and authorizes no installation or upgrade. It works within the existing principles and adds none.
+
+1. **Selection.** At implementation time, the latest stable, actively supported and security-maintained version is selected that satisfies the applicable compatibility, trust, licensing and operational requirements. Within a selected release line, the latest suitable stable security-maintained patch release is preferred.
+2. **Preference.** Supported LTS releases and distribution-maintained packages are preferred where appropriate. An Ubuntu package is not replaced by an external source merely because upstream offers a higher version number.
+3. **Support scope.** Ubuntu 24.04 LTS and 26.04 LTS stay supported ([support matrix](#support-matrix)). A selected version is validated against all applicable supported configurations.
+4. **Excluded versions.** No alpha, beta, release candidate or nightly dependency is part of the accepted production scope.
+5. **Sources and identity.** Only authoritative trusted sources are used. The exact selected version and its integrity identity are recorded.
+6. **Deployment.** A deployment never selects an unverified latest version dynamically.
+7. **Upgrade.** An upgrade is evaluated and verified in a controlled way before use.
+8. **Security maintenance.** Required security maintenance is preserved. Operating system packages are not pinned so rigidly that applicable security updates are blocked.
+
+The general rules apply to every category. The table adds only rules that come from an accepted decision or requirement, each with its source.
+
+| Category | Specific rule and source |
+|---|---|
+| Ubuntu packages | Distribution package preferred where appropriate; not replaced by an external source merely because of a higher upstream version number; no rigid pinning that prevents applicable security updates (OD-01) |
+| Kernel and firmware | General rules only |
+| Ansible Core | Runtime isolated, and pinned with hashes or digests from approved sources (REQ-AUT-003, REQ-SUP-001); distribution and version are not decided (B-17) |
+| Python runtimes | General rules only |
+| Python dependencies | Pinned with hashes or digests from approved sources (REQ-SUP-001) |
+| GitHub CLI | Verified official upstream release with exact version and checksum preferred, where the distribution package does not satisfy the accepted security and support requirements; checked again against current official release and security information at implementation time (OD-01) |
+| GitHub Actions | Full commit SHA (ES-10, REQ-SEC-005) |
+| Container images | Pinned with a digest from an approved source (REQ-SUP-001) |
+| Infrastructure services | General rules only |
+| External APIs | General rules only |
+| Development and validation tools | General rules only |
+
+Response periods, the review interval, the lead time before end of life and the maximum length of an exception are not decided. They need an owner decision.
 
 ## Reactivation of Dependabot security updates
 

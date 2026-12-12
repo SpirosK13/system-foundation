@@ -4,7 +4,7 @@
 |---|---|
 | Work package | EA01 |
 | Document version | 1.0.0 |
-| Status | Architecture accepted at G01; this publication is pending G02 acceptance |
+| Status | Architecture accepted at G01; acceptance of a publication at G02 is repository-specific, see [Acceptance status](README.md#acceptance-status) |
 | Purpose | System purpose and boundaries, architecture layers, scope categories, C4 views and capability catalog |
 
 ## System purpose and boundaries
@@ -207,7 +207,7 @@ Only directories with actual content are created (P-28).
 ├── template/
 │   ├── manifest.json           # EA05 — capability manifest, status designed
 │   ├── planning/               # RG04 — normative planning manifest, generic
-│   └── (settings baseline)     # RG04 — required artifact; format not decided, does not exist yet
+│   └── (settings baseline)     # RG04 — required artifact; JSON with JSON Schema (OD-03), does not exist yet
 ├── platform/                   # only when CAP-APP is selected
 └── .github/
 ```

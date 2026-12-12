@@ -4,7 +4,7 @@
 |---|---|
 | Work package | EA06 |
 | Document version | 1.0.0 |
-| Status | Architecture accepted at G01; this publication is pending G02 acceptance |
+| Status | Architecture accepted at G01; acceptance of a publication at G02 is repository-specific, see [Acceptance status](README.md#acceptance-status) |
 | Purpose | Verification specifications, test strategy, gates, requirement-to-gate binding, work package baseline and remaining implementation conditions |
 
 ## Verification specifications
@@ -316,7 +316,7 @@ Specific (changes):
 | RG01 | Structure without empty directories; README with status pre-1.0, `uncertified` |
 | RG02 | `LICENSE` = unmodified Apache-2.0; `SECURITY.md` with private vulnerability reporting; both in one separate pull request (B-04); `GET /license` = apache-2.0 |
 | RG03 | PR template with DoR/DoD, security, evidence, name agnosticism; `Refs #` line |
-| RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) specified and executed (GATE-2, GATE-3); normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; settings baseline in `template/` (required artifact; format not decided) equal to ADR-0004 |
+| RG04 | Planning contract [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) (fingerprints, stale plans, resumption, field ownership) recorded; the five concurrency and recovery tests of [GitHub automation contract](05-contracts-and-capabilities.md#github-automation-contract) specified and executed (GATE-2, GATE-3); normative planning manifest (6 Epics, 35 leaves, all relations, stable keys, no instance IDs) schema-valid and machine-equal to [Work package baseline](#work-package-baseline)/[Core — native "blocked by" relations (leaf level)](#core--native-blocked-by-relations-leaf-level); accepted via PR **before** materialization; settings baseline in `template/` (required artifact; JSON with JSON Schema, OD-03; desired values: OD-09) equal to ADR-0004 |
 | CR01 | SHA pins, minimal permissions, no `pull_request_target` with PR checkout; negative fixture fails |
 | CR02 | All lint jobs plus manifest, graph and evidence separation check; negative fixtures fail |
 | CR03 | Gitleaks detects synthetic secret fixture; SBOM; CodeQL where applicable |
@@ -409,12 +409,12 @@ No new planning labels; existing default labels remain. Type, priority and block
 | S08 | 02-B | Complete repository structure and README | Implementation | S04 | RG01 | — |
 | S09 | 02-B | Accept RG01 as work package | Acceptance | S08 | — | — |
 | S10 | 02-B | Complete the settings baseline | Implementation | S09 | Settings baseline of RG04 | — |
-| S11 | 02-B | Build the external planning tool. Condition: Plan file format decided (ADR-0016) | Implementation | S07, S09 | Planning tool of RG04 | — |
+| S11 | 02-B | Build the external planning tool. Condition: Plan file format decided (OD-02) | Implementation | S07, S09 | Planning tool of RG04 | — |
 | S12 | 02-B | Verify the tool locally, with a simulated GitHub API | Verification, phase 1 | S11 | — | — |
 | S13 | 02-B | Verify the tool on GitHub in the isolated test environment | Verification, phase 1 | S12 | Test environment, test objects, changes and deletions, each listed | — |
 | S14 | 02-B | Review the tool independently; result: eligible for operational use or not | Review, phase 1 | S13 | — | — |
-| S15 | 02-B | Establish missing GitHub prerequisites, such as issue type Epic | Execution | — | Each change at account level | — |
-| S16 | 02-B | Generate a fresh plan from the merged manifest, read-only | Plan, phase 2 | S06, S10, S14, S15 | — | — |
+| S15 | 02-B | Establish missing GitHub prerequisites, such as issue type Epic | Execution | — | Each change at account level; the initial Project configuration (OD-11) | — |
+| S16 | 02-B | Generate a fresh plan from the merged manifest, read-only. Condition: Merged manifest explicitly accepted by the owner at its exact commit and SHA-256 (OD-11) | Plan, phase 2 | S06, S10, S14, S15 | — | — |
 | S17 | 02-B | Apply the plan | Execution, phase 2 | S16 | Exactly this plan | — |
 | S18 | 02-B | Read back objects, relations, Project configuration and workflows | Verification, phase 2 | S17 | — | — |
 | S19 | 02-B | Attach evidence to earlier accepted work and close it | Execution, phase 2 | S18 | Each closure | — |
@@ -448,6 +448,23 @@ Decision GATE-3 sets two phases for the RG04 tool within the existing gates:
 
 Phase 2 uses a fresh plan from the merged manifest and needs authorization for exactly that plan. Final acceptance of RG04 and G03 follows only after readback, repeated planning and independent review.
 
+**Verification order of the planning tool.** Steps S11 to S14 are passed twice: first for a minimal concurrency prototype, then for the complete tool. The order is binding; a stage that covers several steps is listed under the last of them. The machine-readable source is `stages` of these steps in `execution_sequence`. The order adds no gate and changes no work package acceptance gate. Documenting it authorizes nothing: each separate authorization below must be given explicitly, and operational planning and apply still follow only through S16 and S17, with their own conditions and authorization.
+
+| Order | Stage | Activity | Step | Separate authorization |
+|---|---|---|---|---|
+| 1 | Prototype | Separately authorize the minimal concurrency prototype | S11 | Minimal concurrency prototype of RG04 |
+| 2 | Prototype | Implement the minimal prototype | S11 | — |
+| 3 | Prototype | Complete applicable local prototype safety verification. Condition: With a simulated GitHub API and without live credentials | S12 | — |
+| 4 | Prototype | Complete applicable S11 and S12 prototype activities | S12 | — |
+| 5 | Prototype | Perform the separately authorized live feasibility experiment F1 as the applicable prototype-level S13 activity. Condition: Only after orders 3 and 4 have passed; in the repository of environment A before its Project exists; no third test environment; a single-host result is not verification across hosts | S13 | Experiment F1: test environment, test objects, changes and deletions, each listed |
+| 6 | Prototype | Conduct independent technical feasibility review. Condition: Its result can justify continuation; it authorizes nothing | S14 | — |
+| 7 | Complete tool | Permit separately authorized local full-tool development where the evidence justifies continuation. Condition: A successful single-host result of experiment F1 can justify this stage; it does not authorize it | S11 | Local development of the complete tool of RG04 |
+| 8 | Complete tool | Apply S11–S13 again to the complete tool. Condition: Its S13 part is verification on GitHub in environment A under the authorization of S13; no third test environment | S13 | Test environment, test objects, changes and deletions, each listed |
+| 9 | Complete tool | Complete all remaining mandatory safety and recovery verification. Condition: Includes concurrency verification across hosts; a single-host result of experiment F1 does not replace verification across hosts, which is mandatory before operational use | S13 | Test environment, test objects, changes and deletions, each listed |
+| 10 | Complete tool | Complete full Environment A verification. Condition: Environment A of OD-07; an additional synthetic test object beyond the functional baseline of environment A needs its own explicit bounded authorization | S13 | Test environment, test objects, changes and deletions, each listed |
+| 11 | Complete tool | Complete full-scale Environment B verification. Condition: Environment B of OD-07; only after the applicable safety requirements of environment A are satisfied | S13 | Test environment, test objects, changes and deletions, each listed |
+| 12 | Complete tool | Obtain the applicable independent pre-execution approval before operational planning and apply. Condition: The S14 result for the complete tool: eligible for operational use or not; operational planning and apply follow only through S16 and S17, with their own conditions and authorization | S14 | — |
+
 | Activity | Local (phase 1) | Isolated GitHub (phase 1) | Operational (phase 2) | Basis |
 |---|---|---|---|---|
 | Manifest syntax, schema and consistency | Yes | — | — | REQ-GOV-009, REQ-ARC-012 |
@@ -458,7 +475,7 @@ Phase 2 uses a fresh plan from the merged manifest and needs authorization for e
 | Duplicate stable keys are detected and prevented | Yes | Yes | Yes | REQ-GOV-009, REQ-GOV-016 |
 | Reconciliation logic | Yes | Yes | — | REQ-GOV-014 |
 | Simulated permission failure, rate limit and connection loss | Yes | — | — | REQ-GOV-016 |
-| Simulated uncertain outcome of a change | Yes | — | — | REQ-GOV-016, GATE-2 |
+| Simulated uncertain outcome of a change | Yes | Yes | — | REQ-GOV-016, GATE-2, OD-07 |
 | Partial execution and safe resumption | Yes | Yes | — | REQ-GOV-016 |
 | Concurrent apply is refused | Yes | Yes | — | REQ-GOV-016 |
 | Operator-owned values are preserved | Yes | Yes | Yes | REQ-GOV-017 |
@@ -467,7 +484,7 @@ Phase 2 uses a fresh plan from the merged manifest and needs authorization for e
 | Milestone creation and assignment | — | Yes | Yes | B-15 |
 | Private Project, membership, Status and Priority | — | Yes | Yes | B-10, B-11, B-13, REQ-GOV-015 |
 | Views and Project workflows | — | Yes | Yes | B-12, B-13 |
-| Complete backlog: number of objects, parents, dependencies and milestones | — | — | Yes | REQ-ARC-012 |
+| Complete backlog: number of objects, parents, dependencies and milestones | — | Yes | Yes | REQ-ARC-012; isolated: synthetic backlog in environment B (OD-07) |
 | Evidence attachment and authorized closure of earlier accepted work | — | — | Yes | B-14 |
 | Complete readback | — | Yes | Yes | REQ-GOV-014 |
 | Repeated planning gives no actions | Yes | Yes | Yes | REQ-GOV-014 |
@@ -478,6 +495,10 @@ Phase 2 uses a fresh plan from the merged manifest and needs authorization for e
 **Isolated test environment.**
 
 - A temporary private repository and a separate temporary private Project, both bound by their native identity.
+- Two such pairs are used in succession (OD-07): environment A for safety and recovery, then environment B for full scale. B begins only after the applicable safety requirements of A are satisfied. The conditions of OD-07 in the [decision register](registers/decisions.json) list what each environment verifies.
+- The tests use a separate authentication context without access to change the development repository (OD-05). It does not replace the binding by native identity. Local simulated tests use no live credentials.
+- The eight synthetic issues of environment A are its functional synthetic baseline, not an unlimited allowance; an additional synthetic test object needs its own explicit bounded authorization (OD-07).
+- A feasibility experiment on a single host does not verify coordination across hosts. Its success can justify separately authorized local development of the complete tool; verification across hosts stays mandatory before operational use (OD-04).
 - Synthetic issues, milestones, relations and operator values only; no production, personal or confidential data, no credentials in fixtures, no paid features.
 - Never the development repository, and never the candidate repository of B-26.
 - Creation, test changes and deletion each need separate authorization; one authorization may list several exact objects and operations.
