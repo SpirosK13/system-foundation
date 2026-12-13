@@ -121,10 +121,10 @@ flowchart TB
   GHA -. in a derived repository only .-> API
   GHA -. in a derived repository only .-> PRJX
   classDef designed stroke-dasharray: 5 5
-  class EP,RT,AN,PF,POL,SETB,GHA,WF,RG04X,PRJX designed
+  class EP,RT,AN,PF,POL,SETB,GHA,RG04X,PRJX designed
 ```
 
-A dashed border marks a component that is designed and does not exist yet. Of `automation/schemas + contracts/` only `contracts/` exists, and of `tests/` only the fixtures. *Projects* stands for the Project of the repository concerned, which exists only after its authorized creation.
+A dashed border marks a component that is designed and does not exist yet. Of `automation/schemas + contracts/` only `contracts/` exists, of `tests/` only the fixtures, and of `.github/` only the issue and pull request templates. *Projects* stands for the Project of the repository concerned, which exists only after its authorized creation.
 
 **Planning components (decision GATE-2).** Inside the repository tree, `scripts/github/` is the only place for reusable GitHub metadata automation (ADR-0030). The RG04 tool for the development repository is not part of the tree. Infrastructure automation remains entirely in `automation/ansible/`.
 
@@ -212,4 +212,4 @@ Only directories with actual content are created (P-28).
 └── .github/
 ```
 
-Of these directories only `architecture/`, `contracts/`, `docs/governance/`, `template/` (capability manifest and planning manifest) and `tests/fixtures/` exist. The other directories are created by their responsible work packages when they have real content.
+Of these directories only `.github/` (issue and pull request templates), `architecture/`, `contracts/`, `docs/governance/`, `template/` (capability manifest and planning manifest) and `tests/fixtures/` exist. The other directories are created by their responsible work packages when they have real content.
