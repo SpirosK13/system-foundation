@@ -364,13 +364,14 @@ The machine-readable source is [`registers/decisions.json`](registers/decisions.
 
 ### Gate decisions
 
-Three owner decisions clarify how existing gates are used. They add no gate, work package or requirement and are separate from the 30 B-decisions. None of them authorizes any execution. Conditions, limits and rationale are in `gate_decisions` of the same register.
+Four owner decisions clarify how existing gates are used. They add no gate, work package or requirement and are separate from the 30 B-decisions. None of them authorizes any execution. Conditions, limits and rationale are in `gate_decisions` of the same register.
 
 | ID | Decision | Status | Meaning | ADRs | Work packages |
 |---|---|---|---|---|---|
 | GATE-1 | Implementation authorization scope | Accepted | G05 applies only to work packages whose acceptance gate is G06. Governance and preparation work packages with an earlier acceptance gate can be separately authorized and executed before G05. | 0028 | RG01, RG03, RG04 |
 | GATE-2 | Staged planning automation | Accepted | RG04 provides an external planning tool that materializes the backlog of the development repository. TC04 later provides the reusable planning automation for derived repositories. | 0016, 0030 | RG04, TC04 |
 | GATE-3 | Staged technical verification | Accepted | The RG04 tool is verified in two phases within the existing gates. Phase 1 verifies it before operational use. Phase 2 verifies the actual materialization in the development repository. | 0016, 0028, 0029 | RG04, TC04 |
+| GATE-4 | Early implementation authorization for AF01 | Accepted | G05 may be given to AF01, and only to AF01, before G04 through S34; AF01 is then implemented through S35 under the same assignment. Every other work package accepted at G06, and AF01 whenever S34 is not used or no longer valid, keeps S26 after S25 (G04). The decision changes only when G05 may be given to AF01. It changes no gate, work package, acceptance gate, dependency, requirement, verification specification, acceptance criterion, planning manifest or execution contract; contract 1.0.0 stays in force. | 0028 | AF01 |
 
 Earlier owner decisions that remain valid:
 
@@ -382,7 +383,7 @@ Earlier owner decisions that remain valid:
 
 ### Operational decisions
 
-Eleven accepted owner decisions concern software versions, planning automation, RG01, settings and evidence. They are separate from the 30 B-decisions and the three gate decisions, and add no principle, requirement, ADR, gate or work package. None of them authorizes any execution. Conditions and limits are in `operational_decisions` of the same register.
+Eleven accepted owner decisions concern software versions, planning automation, RG01, settings and evidence. They are separate from the 30 B-decisions and the four gate decisions, and add no principle, requirement, ADR, gate or work package. None of them authorizes any execution. Conditions and limits are in `operational_decisions` of the same register.
 
 OD-04 is accepted as a design direction only. No coordination mechanism is technically accepted, and REQ-GOV-014 and REQ-GOV-016 apply in full.
 

@@ -1167,7 +1167,8 @@
       "requires": [
         "S26"
       ],
-      "authorization": "G05, per work package"
+      "authorization": "G05, per work package",
+      "condition": "AF01 is taken over only when its earlier work has S34 and S35 history, an owner acceptance, valid EVD-AF01 and the predecessor evidence of that admission confirmed again (EA05 on EVD-G02-A1, RG01 on EVD-RG01). Active AF01 work is not doubled. Otherwise that work is terminated explicitly and AF01 is implemented once in full under a new assignment with its own valid G05 through S26; no evidence from S35 is taken over"
     },
     {
       "id": "S28",
@@ -1254,6 +1255,35 @@
       ],
       "authorization": "Each system",
       "gate": "G-INIT"
+    },
+    {
+      "id": "S34",
+      "assignment": "03 (early, GATE-4)",
+      "activity": "Authorize implementation of AF01 early",
+      "kind": "authorization",
+      "work_packages": [
+        "AF01"
+      ],
+      "requires": [
+        "S04",
+        "S09"
+      ],
+      "gate": "G05",
+      "condition": "Only while GATE-4 is Accepted and unchanged, and only for the work packages it lists (AF01). Checked at admission: exactly one current owner assignment for AF01; Definition of Ready of AF01 met; S04 and S09 completed; EA05 accepted on EVD-G02-A1 and RG01 accepted on EVD-RG01, both still valid. Zero or two or more current assignments refuse admission. No other gate is needed or given. Otherwise S26 after S25 applies"
+    },
+    {
+      "id": "S35",
+      "assignment": "03 (early, GATE-4)",
+      "activity": "Implement AF01 after its own G05 under S34",
+      "kind": "implementation",
+      "work_packages": [
+        "AF01"
+      ],
+      "requires": [
+        "S34"
+      ],
+      "authorization": "G05 for AF01 under GATE-4 through S34, same assignment",
+      "condition": "Only with the separate valid G05 of S34 for the same assignment and work package. At the start every check of S34 is repeated: GATE-4 still Accepted and unchanged, exactly one current owner assignment for AF01 and it is the same one, Definition of Ready met, S04 and S09 completed, EVD-G02-A1 (EA05) and EVD-RG01 (RG01) still valid. At most one start per assignment and no overlapping AF01 work. Ansible project layout and synthetic inventory model only; no operational use; no successor released. Otherwise S26 after S25 applies and only that route is recorded"
     }
   ]
 }

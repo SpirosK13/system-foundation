@@ -50,6 +50,8 @@ Architecture verification (graph, schema, selection and binding checks on these 
 
 **Scope of G05 (GATE-1).** G05 is mandatory before implementation of every work package whose acceptance gate is G06. A work package with an earlier acceptance gate, such as RG01, RG03 or RG04, can be authorized before G05. It always needs its own explicit authorization.
 
+**Early G05 for AF01 only (GATE-4).** Only while GATE-4 is Accepted can G05 be given to AF01 before G04, through S34, followed by S35 for the same assignment. Admission and start each check exactly one current assignment, the Definition of Ready, S04, S09 and the validity of EVD-G02-A1 (EA05) and EVD-RG01 (RG01). Every other work package accepted at G06, and AF01 whenever S34 is not used or no longer valid, keeps S26 after S25. No successor of AF01 is released, contract 1.0.0 stays in force, and no G05 or acceptance grants operational use.
+
 **Five kinds of prerequisite.** They are not interchangeable:
 
 | Kind | Meaning |
@@ -273,7 +275,7 @@ flowchart LR
 
 Properties: **35 nodes, 69 dependencies**, acyclic. Roots: EA01, RG02. Only sink: FA01. FA01 has **34 of 34** other work packages as (transitive) predecessors. Topological order: EA01, EA02, EA03, EA04, EA05, EA06, RG01, AF01, RG02, RG03, CR01, CR03, CR04, CR05, RG04, CR02, AF02, AF03, AF04, AF05, AF06, AF07, AF08, AF09, AF10, BF01, BF02, BF03, BF04, CR06, DF01, DF02, DF03, DF04, FA01.
 
-** Terminology:** without substantiated execution durations, the term used is the **structural dependency chain**: the longest chain of dependencies in number of steps. No Critical Path Method analysis has been performed; that requires a time model that is missing. The structural chain runs via EA01 → … → EA05 → AF01/AF03 → … → AF10 → BF04 → DF04 → FA01, with CR05 (VM infrastructure, B-07) as an external precondition.
+** Terminology:** without substantiated execution durations, the term used is the **structural dependency chain**: the longest chain of dependencies in number of steps. No Critical Path Method analysis has been performed; that requires a time model that is missing. Over all 35 work packages the structural chain has 19 work packages, EA01 → EA02 → EA03 → EA04 → EA05 → EA06 → RG03 → CR01 → CR02 → AF02 → AF03 → AF07 → BF01 → BF02 → BF03 → DF02 → DF03 → DF04 → FA01; among the 25 work packages accepted at G06 it has twelve, from CR01 to FA01, and AF01 is not on it. CR05 (VM infrastructure, B-07) is an external precondition.
 
 ## Epic level (derived, not created as a native relation)
 
@@ -425,15 +427,19 @@ No new planning labels; existing default labels remain. Type, priority and block
 | S24 | 02-C | Complete review and contribution process | Implementation | S09 | RG03 | — |
 | S25 | 02-D | Report on assignment 02 and accept the governance publication | Acceptance | S02, S23, S24 | — | **G04** |
 | S26 | 03 | Authorize implementation, per work package | Authorization | S25 | — | **G05** |
-| S27 | 03 | Implement the work packages accepted at G06, in dependency order | Implementation | S26 | G05, per work package | — |
+| S27 | 03 | Implement the work packages accepted at G06, in dependency order. Condition: AF01 is taken over only when its earlier work has S34 and S35 history, an owner acceptance, valid EVD-AF01 and the predecessor evidence of that admission confirmed again (EA05 on EVD-G02-A1, RG01 on EVD-RG01). Active AF01 work is not doubled. Otherwise that work is terminated explicitly and AF01 is implemented once in full under a new assignment with its own valid G05 through S26; no evidence from S35 is taken over | Implementation | S26 | G05, per work package | — |
 | S28 | 03 | Accept the core (FA01) | Acceptance | S27 | — | **G06** |
 | S29 | 04–12 | Build selected capabilities, in parallel where dependencies permit | Implementation | S28 | Each capability after its selection decision | **G-<CAP>** |
 | S30 | 13 | Build certification and reusable planning automation | Implementation | S28 | TC01 to TC04 | — |
 | S31 | 13 | Test the candidate template | Verification | S30 | Candidate repository (B-26) | **G-TC05** |
 | S32 | 13 | Certify and enable the template | Acceptance | S31 | Template Repository setting | **G-TC06** |
 | S33 | 14 | Create a new system from the certified template | Implementation | S32 | Each system | **G-INIT** |
+| S34 | 03 (early, GATE-4) | Authorize implementation of AF01 early. Condition: Only while GATE-4 is Accepted and unchanged, and only for the work packages it lists (AF01). Checked at admission: exactly one current owner assignment for AF01; Definition of Ready of AF01 met; S04 and S09 completed; EA05 accepted on EVD-G02-A1 and RG01 accepted on EVD-RG01, both still valid. Zero or two or more current assignments refuse admission. No other gate is needed or given. Otherwise S26 after S25 applies | Authorization | S04, S09 | — | **G05** |
+| S35 | 03 (early, GATE-4) | Implement AF01 after its own G05 under S34. Condition: Only with the separate valid G05 of S34 for the same assignment and work package. At the start every check of S34 is repeated: GATE-4 still Accepted and unchanged, exactly one current owner assignment for AF01 and it is the same one, Definition of Ready met, S04 and S09 completed, EVD-G02-A1 (EA05) and EVD-RG01 (RG01) still valid. At most one start per assignment and no overlapping AF01 work. Ansible project layout and synthetic inventory model only; no operational use; no successor released. Otherwise S26 after S25 applies and only that route is recorded | Implementation | S34 | G05 for AF01 under GATE-4 through S34, same assignment | — |
 
 No direct pushes to `main`; every PR as Draft until review.
+
+S34 and S35 are listed last to keep stable identifiers. They can run in parallel with S10 to S25, apply to AF01 only, and never replace S26 or a step of RG03, RG04, G03 or G04.
 
 The order of the steps is the intended order; only *Requires* is binding, together with the [work package dependencies](#core--native-blocked-by-relations-leaf-level). The steps are not gates. A dash under *Separate authorization* means that the step needs nothing beyond the authorization of its assignment. The machine-readable source is `execution_sequence` in [`registers/work-packages.json`](registers/work-packages.json). Drafting, reviewing and merging the planning manifest is separately authorized preparation; it does not start or accept the rest of RG04.
 
