@@ -121,7 +121,7 @@ flowchart TB
   GHA -. in a derived repository only .-> API
   GHA -. in a derived repository only .-> PRJX
   classDef designed stroke-dasharray: 5 5
-  class EP,RT,AN,PF,POL,SETB,GHA,RG04X,PRJX designed
+  class EP,RT,AN,PF,POL,GHA,RG04X,PRJX designed
 ```
 
 A dashed border marks a component that is designed and does not exist yet. Of `automation/schemas + contracts/` only `contracts/` exists, of `tests/` only the fixtures, and of `.github/` only the issue and pull request templates. *Projects* stands for the Project of the repository concerned, which exists only after its authorized creation.
@@ -207,9 +207,9 @@ Only directories with actual content are created (P-28).
 ├── template/
 │   ├── manifest.json           # EA05 — capability manifest, status designed
 │   ├── planning/               # RG04 — normative planning manifest, generic
-│   └── (settings baseline)     # RG04 — required artifact; JSON with JSON Schema (OD-03), does not exist yet
+│   └── settings-baseline.json  # RG04 — settings baseline, status Proposed; JSON with JSON Schema (OD-03), values OD-09
 ├── platform/                   # only when CAP-APP is selected
 └── .github/
 ```
 
-Of these directories only `.github/` (issue and pull request templates), `architecture/`, `contracts/`, `docs/governance/`, `template/` (capability manifest and planning manifest) and `tests/fixtures/` exist. The other directories are created by their responsible work packages when they have real content.
+Of these directories only `.github/` (issue and pull request templates), `architecture/`, `contracts/`, `docs/governance/`, `template/` (capability manifest, planning manifest and settings baseline) and `tests/fixtures/` exist. The other directories are created by their responsible work packages when they have real content.

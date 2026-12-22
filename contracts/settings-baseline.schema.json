@@ -1,0 +1,1292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/contracts/settings-baseline.schema.json",
+  "title": "Repository settings baseline (desired state), version 3",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": [
+        "Proposed",
+        "Accepted"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "applies_to": {
+      "const": "template_source"
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "repository.visibility": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "enum": [
+                "public",
+                "private"
+              ]
+            }
+          }
+        },
+        "repository.default_branch": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,50}$"
+            }
+          }
+        },
+        "repository.is_template": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "repository.issues_enabled": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "repository.projects_enabled": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "repository.wiki_enabled": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "repository.pages_enabled": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "repository.discussions_enabled": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "repository.web_commit_signoff_required": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "project.visibility": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "enum": [
+                "public",
+                "private"
+              ]
+            }
+          }
+        },
+        "merge.squash_allowed": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "merge.merge_commit_allowed": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "merge.rebase_allowed": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "merge.auto_merge_allowed": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "merge.delete_branch_on_merge": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "merge.update_branch_allowed": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "merge.squash_commit_title": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "enum": [
+                "PR_TITLE",
+                "COMMIT_OR_PR_TITLE"
+              ]
+            }
+          }
+        },
+        "merge.squash_commit_message": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "enum": [
+                "BLANK",
+                "PR_BODY",
+                "COMMIT_MESSAGES"
+              ]
+            }
+          }
+        },
+        "main.enforcement": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "enum": [
+                "active",
+                "evaluate",
+                "disabled"
+              ]
+            }
+          }
+        },
+        "main.applies_to": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "$ref": "#/$defs/ref_patterns",
+              "minItems": 1
+            }
+          }
+        },
+        "main.excluded_refs": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "$ref": "#/$defs/ref_patterns"
+            }
+          }
+        },
+        "main.bypass_actors": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "array",
+              "maxItems": 0
+            }
+          }
+        },
+        "main.deletion_blocked": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "main.force_push_blocked": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "main.linear_history_required": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "main.pull_request_required": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "main.allowed_merge_methods": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "squash",
+                  "merge",
+                  "rebase"
+                ]
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          }
+        },
+        "main.required_approvals": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "main.conversation_resolution_required": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "main.extra_approval_for_unattributed_changes": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "main.dismiss_stale_reviews": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "main.code_owner_review_required": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "main.last_push_approval_required": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "main.required_reviewers": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "array",
+              "maxItems": 0
+            }
+          }
+        },
+        "main.status_checks_required": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "main.signed_commits_required": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "tags.enforcement": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "enum": [
+                "active",
+                "evaluate",
+                "disabled"
+              ]
+            }
+          }
+        },
+        "tags.applies_to": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "$ref": "#/$defs/ref_patterns",
+              "minItems": 1
+            }
+          }
+        },
+        "tags.excluded_refs": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "$ref": "#/$defs/ref_patterns"
+            }
+          }
+        },
+        "tags.bypass_actors": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "array",
+              "maxItems": 0
+            }
+          }
+        },
+        "tags.update_blocked": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "tags.deletion_blocked": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "tags.force_push_blocked": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "tags.creation_blocked": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "releases.immutable": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "actions.enabled": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "actions.allowed": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "enum": [
+                "all",
+                "local_only",
+                "selected"
+              ]
+            }
+          }
+        },
+        "actions.platform_owned_allowed": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "actions.verified_creators_allowed": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "actions.additional_patterns": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._*-]+/[A-Za-z0-9._/*-]+(@[A-Za-z0-9._*-]+)?$"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "actions.full_commit_sha_required": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "actions.default_token_permission": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "enum": [
+                "read",
+                "write"
+              ]
+            }
+          }
+        },
+        "actions.may_approve_pull_requests": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "actions.external_contributor_approval": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "string",
+              "pattern": "^[a-z_]{1,60}$"
+            }
+          }
+        },
+        "security.dependency_graph": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "security.dependabot_alerts": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "security.dependabot_security_updates": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "security.dependabot_version_updates": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "security.secret_scanning": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "security.push_protection": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "security.non_provider_patterns": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "security.validity_checks": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        },
+        "security.private_vulnerability_reporting": {
+          "$ref": "#/$defs/setting",
+          "properties": {
+            "desired": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "repository.visibility",
+        "repository.default_branch",
+        "repository.is_template",
+        "repository.issues_enabled",
+        "repository.projects_enabled",
+        "repository.wiki_enabled",
+        "repository.pages_enabled",
+        "repository.discussions_enabled",
+        "repository.web_commit_signoff_required",
+        "project.visibility",
+        "merge.squash_allowed",
+        "merge.merge_commit_allowed",
+        "merge.rebase_allowed",
+        "merge.auto_merge_allowed",
+        "merge.delete_branch_on_merge",
+        "merge.update_branch_allowed",
+        "merge.squash_commit_title",
+        "merge.squash_commit_message",
+        "main.enforcement",
+        "main.applies_to",
+        "main.excluded_refs",
+        "main.bypass_actors",
+        "main.deletion_blocked",
+        "main.force_push_blocked",
+        "main.linear_history_required",
+        "main.pull_request_required",
+        "main.allowed_merge_methods",
+        "main.required_approvals",
+        "main.conversation_resolution_required",
+        "main.extra_approval_for_unattributed_changes",
+        "main.dismiss_stale_reviews",
+        "main.code_owner_review_required",
+        "main.last_push_approval_required",
+        "main.required_reviewers",
+        "main.status_checks_required",
+        "main.signed_commits_required",
+        "tags.enforcement",
+        "tags.applies_to",
+        "tags.excluded_refs",
+        "tags.bypass_actors",
+        "tags.update_blocked",
+        "tags.deletion_blocked",
+        "tags.force_push_blocked",
+        "tags.creation_blocked",
+        "releases.immutable",
+        "actions.enabled",
+        "actions.allowed",
+        "actions.platform_owned_allowed",
+        "actions.verified_creators_allowed",
+        "actions.additional_patterns",
+        "actions.full_commit_sha_required",
+        "actions.default_token_permission",
+        "actions.may_approve_pull_requests",
+        "actions.external_contributor_approval",
+        "security.dependency_graph",
+        "security.dependabot_alerts",
+        "security.dependabot_security_updates",
+        "security.dependabot_version_updates",
+        "security.secret_scanning",
+        "security.push_protection",
+        "security.non_provider_patterns",
+        "security.validity_checks",
+        "security.private_vulnerability_reporting"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "description",
+    "applies_to",
+    "settings"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "setting": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "required",
+            "accepted_temporary_limitation",
+            "open_decision",
+            "not_applicable"
+          ]
+        },
+        "desired": true,
+        "value_basis": {
+          "description": "named: stated by an accepted owner decision. limitation: an accepted temporary limitation that the owner decision keeps. implied: needed to give effect to a named rule. g00: taken from the accepted G00 governance values.",
+          "enum": [
+            "named",
+            "implied",
+            "limitation",
+            "g00"
+          ]
+        },
+        "policy_sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(REQ-[A-Z]+-\\d{3}|ADR-\\d{4}|B-\\d{2}|OD-\\d{2}|EVD-[A-Z0-9-]+)$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "owner_decision": {
+          "type": "string",
+          "pattern": "^(B|OD)-\\d{2}$"
+        },
+        "confirmed_by": {
+          "description": "Accepted owner clarifications, registered in operational decision records, that confirm the desired value explicitly. Never an authorization to change a setting.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/owner_clarification_ref"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "open_decision": {
+          "type": "string",
+          "pattern": "^(B|OD)-\\d{2}$"
+        },
+        "limitation": {
+          "type": "string",
+          "pattern": "^R-\\d{2}$"
+        },
+        "ends_when": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "applicability": {
+          "enum": [
+            "always",
+            "after_project_creation",
+            "organization_owned_with_secret_protection"
+          ]
+        },
+        "applicability_check": {
+          "description": "Documented read-only field that decides whether the setting applies to a repository",
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "rest"
+            },
+            "path": {
+              "const": "/repos/{owner}/{repo}"
+            },
+            "field": {
+              "const": "owner.type"
+            },
+            "applicable_only_if": {
+              "const": "Organization"
+            },
+            "further_condition": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "field",
+            "applicable_only_if",
+            "further_condition"
+          ],
+          "additionalProperties": false
+        },
+        "effect": {
+          "description": "Documented scope and effective condition of a setting whose stored value has no effect under other desired values. No protection is claimed while the condition is absent.",
+          "type": "object",
+          "properties": {
+            "scope": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "effective_when": {
+              "type": "object",
+              "properties": {
+                "setting": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(\\.[a-z_]+)*$"
+                },
+                "condition": {
+                  "enum": [
+                    "greater_than_zero"
+                  ]
+                }
+              },
+              "required": [
+                "setting",
+                "condition"
+              ],
+              "additionalProperties": false
+            },
+            "effective_under_current_desired_values": {
+              "type": "boolean"
+            },
+            "protection_claimed_under_current_desired_values": {
+              "type": "boolean"
+            },
+            "future_behaviour": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "preview_feature": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "scope",
+            "effective_when",
+            "effective_under_current_desired_values",
+            "protection_claimed_under_current_desired_values",
+            "future_behaviour",
+            "preview_feature"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "effective_under_current_desired_values": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "effective_under_current_desired_values"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "protection_claimed_under_current_desired_values": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "required_authorization": {
+          "description": "Authorization needed before the setting itself may be changed. This file never grants it.",
+          "enum": [
+            "separate_change_authorization",
+            "separate_authorization_after_end_condition",
+            "project_setup_authorization",
+            "owner_decision_then_separate_authorization"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "applicability",
+        "verification",
+        "required_authorization"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "required"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "desired",
+              "value_basis",
+              "policy_sources",
+              "owner_decision"
+            ],
+            "properties": {
+              "ends_when": false,
+              "open_decision": false,
+              "justification": false,
+              "required_authorization": {
+                "enum": [
+                  "separate_change_authorization",
+                  "project_setup_authorization"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "accepted_temporary_limitation"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "desired",
+              "value_basis",
+              "policy_sources",
+              "owner_decision",
+              "ends_when"
+            ],
+            "properties": {
+              "open_decision": false,
+              "justification": false,
+              "required_authorization": {
+                "enum": [
+                  "separate_authorization_after_end_condition"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "open_decision"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "open_decision"
+            ],
+            "properties": {
+              "desired": false,
+              "value_basis": false,
+              "policy_sources": false,
+              "owner_decision": false,
+              "limitation": false,
+              "ends_when": false,
+              "justification": false,
+              "required_authorization": {
+                "enum": [
+                  "owner_decision_then_separate_authorization"
+                ]
+              },
+              "confirmed_by": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_applicable"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "justification",
+              "policy_sources",
+              "owner_decision"
+            ],
+            "properties": {
+              "desired": false,
+              "value_basis": false,
+              "limitation": false,
+              "ends_when": false,
+              "open_decision": false,
+              "required_authorization": {
+                "enum": [
+                  "separate_change_authorization"
+                ]
+              },
+              "confirmed_by": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "organization_owned_with_secret_protection"
+              }
+            },
+            "required": [
+              "applicability"
+            ]
+          },
+          "then": {
+            "required": [
+              "applicability_check"
+            ]
+          },
+          "else": {
+            "properties": {
+              "applicability_check": false
+            }
+          }
+        }
+      ]
+    },
+    "ref_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(~DEFAULT_BRANCH|~ALL|refs/(heads|tags)/[A-Za-z0-9._/*-]{1,80})$"
+      },
+      "uniqueItems": true
+    },
+    "verification": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "rest"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/repos/\\{owner\\}/\\{repo\\}(/(?!rulesets)[a-z-]+)*$"
+            },
+            "field": {
+              "type": "string",
+              "pattern": "^[a-z_]+(\\.[a-z_]+)*$"
+            },
+            "as": {
+              "enum": [
+                "as_returned",
+                "enabled_flag"
+              ]
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "field",
+            "as"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "rest"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/repos/\\{owner\\}/\\{repo\\}(/(?!rulesets)[a-z-]+)*$"
+            },
+            "as": {
+              "const": "http_204"
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "as"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "rest"
+            },
+            "path": {
+              "const": "/repos/{owner}/{repo}/rulesets/{ruleset}"
+            },
+            "target": {
+              "enum": [
+                "branch",
+                "tag"
+              ]
+            },
+            "rule": {
+              "type": "string",
+              "pattern": "^[a-z_]+$"
+            },
+            "field": {
+              "type": "string",
+              "pattern": "^[a-z_]+(\\.[a-z_]+)*$"
+            },
+            "as": {
+              "const": "as_returned"
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "target",
+            "field",
+            "as"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "rest"
+            },
+            "path": {
+              "const": "/repos/{owner}/{repo}/rulesets/{ruleset}"
+            },
+            "target": {
+              "enum": [
+                "branch",
+                "tag"
+              ]
+            },
+            "rule": {
+              "type": "string",
+              "pattern": "^[a-z_]+$"
+            },
+            "as": {
+              "const": "rule_present"
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "target",
+            "rule",
+            "as"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "graphql"
+            },
+            "path": {
+              "const": "ProjectV2"
+            },
+            "field": {
+              "const": "public"
+            },
+            "as": {
+              "const": "private_flag"
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "field",
+            "as"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "tree"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._/-]{1,100}$"
+            },
+            "as": {
+              "const": "file_present"
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "as"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "manual"
+            },
+            "procedure": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "accepted_procedure": {
+              "description": "Accepted owner clarifications that define the manual evidence procedure",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/owner_clarification_ref"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "evidence_elements": {
+              "description": "Every manual record must contain exactly these elements",
+              "const": [
+                "intended_identity",
+                "observed_at",
+                "setting",
+                "observed_value",
+                "desired_value",
+                "provenance",
+                "integrity",
+                "independent_review"
+              ]
+            },
+            "independent_review_required": {
+              "const": true
+            },
+            "second_administrator_required": {
+              "const": false
+            },
+            "supporting_reading": {
+              "description": "A value the API returns although its documentation does not name the field. Shown as a supporting observation; never verification",
+              "type": "object",
+              "properties": {
+                "method": {
+                  "const": "rest"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/repos/\\{owner\\}/\\{repo\\}(/(?!rulesets)[a-z-]+)*$"
+                },
+                "field": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(\\.[a-z_]+)*$"
+                },
+                "documented": {
+                  "const": false
+                },
+                "use": {
+                  "const": "supporting_only"
+                }
+              },
+              "required": [
+                "method",
+                "path",
+                "field",
+                "documented",
+                "use"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "method",
+            "procedure",
+            "accepted_procedure",
+            "evidence_elements",
+            "independent_review_required",
+            "second_administrator_required"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "owner_clarification_ref": {
+      "type": "object",
+      "description": "Owner clarification registered as a condition of an accepted operational decision in architecture/registers/decisions.json. Resolves to exactly one condition of the named record that begins with the label followed by ', by owner clarification: '.",
+      "properties": {
+        "record": {
+          "enum": [
+            "OD-03",
+            "OD-09",
+            "OD-10"
+          ]
+        },
+        "clarification": {
+          "enum": [
+            "Desired G00 values",
+            "Setting mapping",
+            "Squash commit configuration",
+            "Manual verification method",
+            "Manual verification evidence"
+          ]
+        },
+        "accepted_on": {
+          "const": "2026-12-11"
+        }
+      },
+      "required": [
+        "record",
+        "clarification",
+        "accepted_on"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
