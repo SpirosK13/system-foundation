@@ -26,6 +26,7 @@ Three things are deliberately kept apart:
 | [`profile.schema.json`](../contracts/profile.schema.json) | A system profile |
 | [`validation-record.schema.json`](../contracts/validation-record.schema.json) | One validation matrix record |
 | [`planning-manifest.schema.json`](../contracts/planning-manifest.schema.json) | Planning manifest for GitHub ([Planning model](06-verification-and-acceptance.md#planning-model-materialized-at-g03)) |
+| [`settings-baseline.schema.json`](../contracts/settings-baseline.schema.json) | [`template/settings-baseline.json`](../template/settings-baseline.json) (repository settings; platform-specific, not a core contract) |
 | [`requirements-register.schema.json`](../contracts/requirements-register.schema.json) | [`registers/requirements.json`](registers/requirements.json) |
 | [`adr-register.schema.json`](../contracts/adr-register.schema.json) | [`registers/adrs.json`](registers/adrs.json) |
 | [`decision-register.schema.json`](../contracts/decision-register.schema.json) | [`registers/decisions.json`](registers/decisions.json) |

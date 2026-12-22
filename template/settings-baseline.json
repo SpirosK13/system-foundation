@@ -1,0 +1,1366 @@
+{
+  "schema_version": "3.0.0",
+  "status": "Proposed",
+  "description": "Desired repository settings. This file holds no observed state, no identifier of an actual repository or Project and no credentials. It grants no authorization to change a setting.",
+  "applies_to": "template_source",
+  "settings": {
+    "repository.visibility": {
+      "status": "required",
+      "desired": "public",
+      "value_basis": "named",
+      "policy_sources": [
+        "ADR-0003",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "visibility",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "repository.default_branch": {
+      "status": "required",
+      "desired": "main",
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "default_branch",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "repository.is_template": {
+      "status": "accepted_temporary_limitation",
+      "desired": false,
+      "value_basis": "named",
+      "policy_sources": [
+        "B-26",
+        "ADR-0029",
+        "REQ-TPL-004",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "ends_when": "After TC06 and owner acceptance",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "is_template",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_authorization_after_end_condition"
+    },
+    "repository.issues_enabled": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "has_issues",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "repository.projects_enabled": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "has_projects",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "repository.wiki_enabled": {
+      "status": "required",
+      "desired": false,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "has_wiki",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "repository.pages_enabled": {
+      "status": "open_decision",
+      "open_decision": "B-20",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "has_pages",
+        "as": "as_returned"
+      },
+      "required_authorization": "owner_decision_then_separate_authorization"
+    },
+    "repository.discussions_enabled": {
+      "status": "open_decision",
+      "open_decision": "B-20",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "has_discussions",
+        "as": "as_returned"
+      },
+      "required_authorization": "owner_decision_then_separate_authorization"
+    },
+    "repository.web_commit_signoff_required": {
+      "status": "open_decision",
+      "open_decision": "B-22",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "web_commit_signoff_required",
+        "as": "as_returned"
+      },
+      "required_authorization": "owner_decision_then_separate_authorization"
+    },
+    "project.visibility": {
+      "status": "required",
+      "desired": "private",
+      "value_basis": "named",
+      "policy_sources": [
+        "ADR-0003",
+        "B-10",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "after_project_creation",
+      "verification": {
+        "method": "graphql",
+        "path": "ProjectV2",
+        "field": "public",
+        "as": "private_flag"
+      },
+      "required_authorization": "project_setup_authorization"
+    },
+    "merge.squash_allowed": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "allow_squash_merge",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "merge.merge_commit_allowed": {
+      "status": "required",
+      "desired": false,
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "allow_merge_commit",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "merge.rebase_allowed": {
+      "status": "required",
+      "desired": false,
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "allow_rebase_merge",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "merge.auto_merge_allowed": {
+      "status": "required",
+      "desired": false,
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "allow_auto_merge",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "merge.delete_branch_on_merge": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "delete_branch_on_merge",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "merge.update_branch_allowed": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "allow_update_branch",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "merge.squash_commit_title": {
+      "status": "required",
+      "desired": "PR_TITLE",
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Squash commit configuration",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "squash_merge_commit_title",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "merge.squash_commit_message": {
+      "status": "required",
+      "desired": "BLANK",
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Squash commit configuration",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "squash_merge_commit_message",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.enforcement": {
+      "status": "required",
+      "desired": "active",
+      "value_basis": "implied",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "field": "enforcement",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.applies_to": {
+      "status": "required",
+      "desired": [
+        "~DEFAULT_BRANCH"
+      ],
+      "value_basis": "implied",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "field": "conditions.ref_name.include",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.excluded_refs": {
+      "status": "required",
+      "desired": [],
+      "value_basis": "implied",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "field": "conditions.ref_name.exclude",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.bypass_actors": {
+      "status": "required",
+      "desired": [],
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "field": "bypass_actors",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.deletion_blocked": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "deletion",
+        "as": "rule_present"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.force_push_blocked": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "non_fast_forward",
+        "as": "rule_present"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.linear_history_required": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "required_linear_history",
+        "as": "rule_present"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.pull_request_required": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "pull_request",
+        "as": "rule_present"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.allowed_merge_methods": {
+      "status": "required",
+      "desired": [
+        "squash"
+      ],
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-002",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "pull_request",
+        "field": "allowed_merge_methods",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.required_approvals": {
+      "status": "accepted_temporary_limitation",
+      "desired": 0,
+      "value_basis": "named",
+      "policy_sources": [
+        "ADR-0004",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "limitation": "R-02",
+      "ends_when": "Solo development ends",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "pull_request",
+        "field": "required_approving_review_count",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_authorization_after_end_condition"
+    },
+    "main.conversation_resolution_required": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "pull_request",
+        "field": "required_review_thread_resolution",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.extra_approval_for_unattributed_changes": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "limitation": "R-07",
+      "applicability": "always",
+      "effect": {
+        "scope": "Pull requests that the platform's Copilot coding agent opens under its own app identity, not attributed to a person; no other change, author or bot is covered",
+        "effective_when": {
+          "setting": "main.required_approvals",
+          "condition": "greater_than_zero"
+        },
+        "effective_under_current_desired_values": false,
+        "protection_claimed_under_current_desired_values": false,
+        "future_behaviour": "When the required approval count becomes N greater than zero, such a pull request needs N+1 approvals from people with write access; the stored value then takes effect without a further change",
+        "preview_feature": true
+      },
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "pull_request",
+        "field": "require_extra_approval_for_unattributed_changes",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.dismiss_stale_reviews": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "pull_request",
+        "field": "dismiss_stale_reviews_on_push",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.code_owner_review_required": {
+      "status": "required",
+      "desired": false,
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "pull_request",
+        "field": "require_code_owner_review",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.last_push_approval_required": {
+      "status": "required",
+      "desired": false,
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "pull_request",
+        "field": "require_last_push_approval",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.required_reviewers": {
+      "status": "required",
+      "desired": [],
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "pull_request",
+        "field": "required_reviewers",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "main.status_checks_required": {
+      "status": "accepted_temporary_limitation",
+      "desired": false,
+      "value_basis": "limitation",
+      "policy_sources": [
+        "REQ-CI-002",
+        "ADR-0004",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "limitation": "R-03",
+      "ends_when": "CI is proven and the owner consents (CR06)",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "required_status_checks",
+        "as": "rule_present"
+      },
+      "required_authorization": "separate_authorization_after_end_condition"
+    },
+    "main.signed_commits_required": {
+      "status": "open_decision",
+      "open_decision": "B-22",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "branch",
+        "rule": "required_signatures",
+        "as": "rule_present"
+      },
+      "required_authorization": "owner_decision_then_separate_authorization"
+    },
+    "tags.enforcement": {
+      "status": "required",
+      "desired": "active",
+      "value_basis": "implied",
+      "policy_sources": [
+        "REQ-GOV-003",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "tag",
+        "field": "enforcement",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "tags.applies_to": {
+      "status": "required",
+      "desired": [
+        "refs/tags/v*"
+      ],
+      "value_basis": "implied",
+      "policy_sources": [
+        "REQ-GOV-003",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "tag",
+        "field": "conditions.ref_name.include",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "tags.excluded_refs": {
+      "status": "required",
+      "desired": [],
+      "value_basis": "implied",
+      "policy_sources": [
+        "REQ-GOV-003",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "tag",
+        "field": "conditions.ref_name.exclude",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "tags.bypass_actors": {
+      "status": "required",
+      "desired": [],
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "tag",
+        "field": "bypass_actors",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "tags.update_blocked": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-003",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "tag",
+        "rule": "update",
+        "as": "rule_present"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "tags.deletion_blocked": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-003",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "tag",
+        "rule": "deletion",
+        "as": "rule_present"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "tags.force_push_blocked": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "tag",
+        "rule": "non_fast_forward",
+        "as": "rule_present"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "tags.creation_blocked": {
+      "status": "accepted_temporary_limitation",
+      "desired": false,
+      "value_basis": "limitation",
+      "policy_sources": [
+        "ADR-0004",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "limitation": "R-01",
+      "ends_when": "Not recorded; to be set at the next review of the risk",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/rulesets/{ruleset}",
+        "target": "tag",
+        "rule": "creation",
+        "as": "rule_present"
+      },
+      "required_authorization": "separate_authorization_after_end_condition"
+    },
+    "releases.immutable": {
+      "status": "open_decision",
+      "open_decision": "B-23",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/immutable-releases",
+        "field": "enabled",
+        "as": "as_returned"
+      },
+      "required_authorization": "owner_decision_then_separate_authorization"
+    },
+    "actions.enabled": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/actions/permissions",
+        "field": "enabled",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "actions.allowed": {
+      "status": "required",
+      "desired": "selected",
+      "value_basis": "implied",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/actions/permissions",
+        "field": "allowed_actions",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "actions.platform_owned_allowed": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/actions/permissions/selected-actions",
+        "field": "github_owned_allowed",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "actions.verified_creators_allowed": {
+      "status": "required",
+      "desired": false,
+      "value_basis": "implied",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/actions/permissions/selected-actions",
+        "field": "verified_allowed",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "actions.additional_patterns": {
+      "status": "required",
+      "desired": [],
+      "value_basis": "implied",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/actions/permissions/selected-actions",
+        "field": "patterns_allowed",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "actions.full_commit_sha_required": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-SEC-005",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/actions/permissions",
+        "field": "sha_pinning_required",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "actions.default_token_permission": {
+      "status": "required",
+      "desired": "read",
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-SEC-003",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/actions/permissions/workflow",
+        "field": "default_workflow_permissions",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "actions.may_approve_pull_requests": {
+      "status": "required",
+      "desired": false,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/actions/permissions/workflow",
+        "field": "can_approve_pull_request_reviews",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "actions.external_contributor_approval": {
+      "status": "required",
+      "desired": "all_external_contributors",
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "limitation": "R-04",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval",
+        "field": "approval_policy",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "security.dependency_graph": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "manual",
+        "procedure": "The owner, signed in with administrator rights, reads the Dependency Graph state on the security settings page of the repository, changes nothing and records the evidence elements. An independent reviewer decides whether the evidence is sufficient.",
+        "accepted_procedure": [
+          {
+            "record": "OD-03",
+            "clarification": "Manual verification method",
+            "accepted_on": "2026-12-11"
+          },
+          {
+            "record": "OD-10",
+            "clarification": "Manual verification evidence",
+            "accepted_on": "2026-12-11"
+          }
+        ],
+        "evidence_elements": [
+          "intended_identity",
+          "observed_at",
+          "setting",
+          "observed_value",
+          "desired_value",
+          "provenance",
+          "integrity",
+          "independent_review"
+        ],
+        "independent_review_required": true,
+        "second_administrator_required": false
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "security.dependabot_alerts": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/vulnerability-alerts",
+        "as": "http_204"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "security.dependabot_security_updates": {
+      "status": "accepted_temporary_limitation",
+      "desired": false,
+      "value_basis": "limitation",
+      "policy_sources": [
+        "REQ-SUP-006",
+        "ADR-0004",
+        "EVD-G00",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "limitation": "R-06",
+      "ends_when": "All reactivation criteria pass and the owner consents (CR06)",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/automated-security-fixes",
+        "field": "enabled",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_authorization_after_end_condition"
+    },
+    "security.dependabot_version_updates": {
+      "status": "accepted_temporary_limitation",
+      "desired": false,
+      "value_basis": "implied",
+      "policy_sources": [
+        "REQ-SUP-006",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "limitation": "R-06",
+      "ends_when": "All reactivation criteria pass and the owner consents (CR06)",
+      "applicability": "always",
+      "verification": {
+        "method": "tree",
+        "path": ".github/dependabot.yml",
+        "as": "file_present"
+      },
+      "required_authorization": "separate_authorization_after_end_condition"
+    },
+    "security.secret_scanning": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "security_and_analysis.secret_scanning.status",
+        "as": "enabled_flag"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "security.push_protection": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-SUP-004",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "security_and_analysis.secret_scanning_push_protection.status",
+        "as": "enabled_flag"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "security.non_provider_patterns": {
+      "status": "required",
+      "desired": false,
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "security_and_analysis.secret_scanning_non_provider_patterns.status",
+        "as": "enabled_flag"
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "security.validity_checks": {
+      "status": "required",
+      "desired": false,
+      "value_basis": "g00",
+      "policy_sources": [
+        "ADR-0004",
+        "EVD-G00"
+      ],
+      "owner_decision": "OD-09",
+      "confirmed_by": [
+        {
+          "record": "OD-09",
+          "clarification": "Desired G00 values",
+          "accepted_on": "2026-12-11"
+        },
+        {
+          "record": "OD-03",
+          "clarification": "Setting mapping",
+          "accepted_on": "2026-12-11"
+        }
+      ],
+      "applicability": "organization_owned_with_secret_protection",
+      "applicability_check": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}",
+        "field": "owner.type",
+        "applicable_only_if": "Organization",
+        "further_condition": "Team plan with Secret Protection enabled; not readable here, so an organization-owned repository needs the manual reading"
+      },
+      "verification": {
+        "method": "manual",
+        "procedure": "Only where applicable: the owner, with administrator rights, reads the Validity checks row under Secret Protection on the Advanced Security settings page, changes nothing and records the evidence elements.",
+        "accepted_procedure": [
+          {
+            "record": "OD-03",
+            "clarification": "Manual verification method",
+            "accepted_on": "2026-12-11"
+          },
+          {
+            "record": "OD-10",
+            "clarification": "Manual verification evidence",
+            "accepted_on": "2026-12-11"
+          }
+        ],
+        "evidence_elements": [
+          "intended_identity",
+          "observed_at",
+          "setting",
+          "observed_value",
+          "desired_value",
+          "provenance",
+          "integrity",
+          "independent_review"
+        ],
+        "independent_review_required": true,
+        "second_administrator_required": false,
+        "supporting_reading": {
+          "method": "rest",
+          "path": "/repos/{owner}/{repo}",
+          "field": "security_and_analysis.secret_scanning_validity_checks.status",
+          "documented": false,
+          "use": "supporting_only"
+        }
+      },
+      "required_authorization": "separate_change_authorization"
+    },
+    "security.private_vulnerability_reporting": {
+      "status": "required",
+      "desired": true,
+      "value_basis": "named",
+      "policy_sources": [
+        "REQ-GOV-005",
+        "OD-09"
+      ],
+      "owner_decision": "OD-09",
+      "applicability": "always",
+      "verification": {
+        "method": "rest",
+        "path": "/repos/{owner}/{repo}/private-vulnerability-reporting",
+        "field": "enabled",
+        "as": "as_returned"
+      },
+      "required_authorization": "separate_change_authorization"
+    }
+  }
+}
