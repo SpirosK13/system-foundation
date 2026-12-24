@@ -502,6 +502,53 @@
         "REQ-GOV-017"
       ],
       "grants_execution_authorization": false
+    },
+    {
+      "id": "GATE-4",
+      "title": "Early implementation authorization for AF01",
+      "status": "Accepted",
+      "option": "A",
+      "content": "G05 may be given to AF01, and only to AF01, before G04 through S34; AF01 is then implemented through S35 under the same assignment. Every other work package accepted at G06, and AF01 whenever S34 is not used or no longer valid, keeps S26 after S25 (G04). The decision changes only when G05 may be given to AF01. It changes no gate, work package, acceptance gate, dependency, requirement, verification specification, acceptance criterion, planning manifest or execution contract; contract 1.0.0 stays in force.",
+      "rationale": "AF01 depends only on RG01 and EA05, and both are accepted on evidence (EVD-RG01 and EVD-G02-A1). Because S26 requires S25, AF01 otherwise waits for G04 although its predecessors are complete. S34 needs five completed steps (S01, S03, S04, S08, S09) where S26 needs 25. AF01 is not on the longest structural chain of the work packages accepted at G06, which stays twelve work packages, CR01 to FA01: the decision can bring the first G05 forward but does not shorten that chain, and no calendar gain is claimed. The statement in the rationale of GATE-1 that G03 and G04 precede G05 stays true for every work package other than AF01.",
+      "conditions": [
+        "Effective only while this record has status Accepted at the exact commit that is read. While it is Open or Superseded, or absent, S34 and S35 cannot be used and S26 after S25 applies to every work package, AF01 included. A G05 label, flag, note or self-made grant record outside S34 never opens this route",
+        "Scope: exactly the work packages listed in work_packages of this record and of S34 and S35, which is AF01 only. Any other work package needs a new owner decision recorded in this register",
+        "Predecessor evidence: EA05 accepted on EVD-G02-A1 (S04, G02) and RG01 accepted on EVD-RG01 (S09), each still valid for the version on which it was accepted",
+        "Admission (S34) and again the start (S35) each check: exactly one current owner assignment for AF01, the same assignment and the same work package identity; the Definition of Ready of AF01 met; S04 and S09 completed; EA05 accepted on EVD-G02-A1 and RG01 accepted on EVD-RG01, both still valid; this record still Accepted and unchanged. Zero or two or more current assignments refuse admission and start, also when the second appears after admission. If any check fails, AF01 does not start through S35 and S26 after S25 applies",
+        "S35 requires the separate G05 for AF01 given through S34 for the same assignment while this record was Accepted, and that G05 still valid at the start. At most one start per assignment and no overlapping AF01 work. If S34 lapses and a valid regular S26 follows, only the route actually validated, S26, is recorded. G05 stays mandatory and separate per work package",
+        "Scope of the later AF01 work: the Ansible project layout, a synthetic inventory model, isolated tool versions recorded with integrity evidence under OD-01, an explicit local lint profile with the criterion of a clean ansible-lint run under the CI transition policy, its own independently reviewed acceptance evidence EVD-AF01 and a separate owner acceptance. No final production choice, real inventory, host, credential, network access, publication or operational run. B-17 stays open",
+        "No successor is released: a G05 for AF01, or its acceptance, never authorizes or releases AF02 or any other work package; each needs its own G05 through S26 after S25",
+        "At S27, earlier AF01 work is distinguished as active, terminated or accepted. An AF01 result is taken over only with demonstrable S34 and S35 history, a demonstrable owner acceptance, valid EVD-AF01 and the predecessor evidence of that admission confirmed again (EA05 on EVD-G02-A1, RG01 on EVD-RG01). Active work is not doubled. Otherwise the earlier work is terminated explicitly and AF01 is implemented once in full under a new assignment with its own valid G05 through S26; no evidence from S35 is taken over",
+        "G06 still requires G03, G04 and the acceptance of all 35 work packages (S28 through S27, S26 and S25). Contract 1.0.0 stays in force. No partial result of RG03 or RG04 and no early route for CR01, CR02 or any other work package is part of this decision",
+        "G05 and acceptance of AF01 grant no operational use. Operational execution keeps S16 with all its prerequisites, the owner confirmation of the exact commit and manifest SHA-256 that were read (OD-11, EVD-G03-M1), and S17 for exactly the plan it authorizes"
+      ],
+      "limits": [
+        "Does not authorize implementation of AF01 or any other work package, and gives no G05",
+        "Does not decide the acceptance of AF01, EVD-AF01 or any other work package, requirement or gate",
+        "Does not authorize a change of GATE-1, GATE-2, GATE-3, the planning manifest, the execution contract or any schema",
+        "Does not authorize early G05 for CR01, CR02, AF02 or any other work package; that needs a new owner decision",
+        "Does not decide B-17"
+      ],
+      "related_decisions": [
+        "B-17",
+        "B-25"
+      ],
+      "adrs": [
+        "0028"
+      ],
+      "work_packages": [
+        "AF01"
+      ],
+      "gates": [
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "requirements": [
+        "REQ-AUT-001",
+        "REQ-GOV-011"
+      ],
+      "grants_execution_authorization": false
     }
   ],
   "operational_decisions": [
