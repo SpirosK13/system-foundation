@@ -192,13 +192,13 @@
     {
       "id": "B-17",
       "title": "Ansible runtime distribution and version",
-      "status": "Open",
+      "status": "Accepted",
       "needed_before": "AF02",
       "adrs": [
         "0009"
       ],
       "responsible_work_packages": "AF02",
-      "content": "Recommendation: venv with hash-locked dependencies; offline wheelhouse (mandatory for `isolated`).",
+      "content": "Accepted by the owner on 2026-12-25 (ADR-0009). ansible-core is the base runtime, in an isolated Python venv created with the supported distribution Python: one reproducible runtime with explicitly pinned dependencies and an integrity check; no community package, pipx, alternative Python distribution or container runtime as the default; non-builtin collections only when an existing work package demonstrably requires them. Version line ansible-core 2.21.x for Ubuntu 24.04 LTS amd64 (Python 3.12) and Ubuntu 26.04 LTS amd64 (Python 3.14); ADR-0008 and OD-01 stay in force; the newest suitable stable, actively security-supported patch at implementation time, with exact versions and integrity identities recorded; no dynamic latest version at deployment and no pre-release; re-evaluation by May 2027 at the latest and a migration decision prepared before the expected end of support in November 2027, or earlier if upstream support changes; acceptance of the line does not replace real compatibility tests on both Ubuntu releases. One runtime lock under `automation/runtime/`, separate from validation-tooling locks, with exact versions and SHA-256 of all direct and transitive dependencies; one common lock for both Ubuntu releases where feasible, with several allowed hashes per package for platform or ABI variants; separate platform locks only where technically necessary; no source builds and no dynamic resolution at deployment. One common installation route from a controlled offline wheelhouse with `--no-index --require-hashes --only-binary=:all: --no-deps`, followed by `pip check`, into a temporary isolated venv with atomic activation; a failure leaves the active runtime intact. Offline installation is allowed only within an authorized installation; read-only and dry-run modes install nothing and change nothing. TB-0 to TB-4 are kept; `python3-venv` only from the trusted Ubuntu archive or, for isolated environments, a trusted local source; no additional trust anchors, PPAs or external Python distributions; no TLS bypass, plaintext fallback or trusted-host; missing trust anchors, wrong hashes and an invalid system time stop the run safely. A locally hashed wheelhouse is not automatically an attested release.",
       "superseded_by": null
     },
     {
@@ -546,6 +546,68 @@
       ],
       "requirements": [
         "REQ-AUT-001",
+        "REQ-GOV-011"
+      ],
+      "grants_execution_authorization": false
+    },
+    {
+      "id": "GATE-5",
+      "title": "Early implementation route for CR01, CR02, CR03, CR05, AF02 and AF03 on verified partial prerequisites",
+      "status": "Accepted",
+      "option": "A",
+      "content": "G05 may be given before G04, separately per work package, to CR01 through S38, to CR02 through S40, to CR03 through S42, to CR05 through S48, to AF02 through S44 and to AF03 through S46, one work package per step; each is then implemented through S39, S41, S43, S49, S45 or S47 under the same assignment. In place of the full acceptance of RG03 and RG04, admission relies only on two named partial results that are verified independently and accepted by the owner: PART-RG03-CI (S36) and PART-RG04-STATIC (S37). Every other work package accepted at G06, and each of these six whenever its early step is not used or no longer valid, keeps S26 after S25 (G04). The decision changes only when G05 may be given to these six work packages and on which evidence. It changes no gate, work package, acceptance gate, dependency, requirement, verification specification, acceptance criterion, planning manifest or execution contract; GATE-1 to GATE-4 are unchanged and contract 1.0.0 stays in force.",
+      "rationale": "CR01 heads the longest structural chain of the work packages accepted at G06 (twelve work packages, CR01 to FA01), followed by CR02, AF02 and AF03; CR03 and CR05 also depend only on CR01. In the regular route the G05 of CR01 waits for S25, which needs G03 and therefore the complete RG04 chain S10 to S22, including live verification, materialization and readback. CR01 builds on RG03 only through the contribution rules that CI enforces: REQ-GOV-006, already accepted by the owner on an independent VT-GOV-006 inspection, and the closing-keyword policy of REQ-GOV-008. CR02 builds on RG04 only through the manifest, schemas and settings baseline that its jobs validate. Live materialization, readback and closures do not change what these work packages build, and stay mandatory for G03 and G04. The decision can bring the first G05 of these work packages forward to a point in parallel with S10 to S25. It does not shorten the chain to G06, which still needs G03 and G04, and no calendar gain is claimed. The statement in the rationale of GATE-1 that G03 and G04 precede G05 stays true for every work package other than AF01 (GATE-4) and, while this record is Accepted, the six work packages listed here.",
+      "conditions": [
+        "Effective only while this record has status Accepted at the exact commit that is read. While it is Open or Superseded, or absent, S36 to S49 cannot be used, S26 after S25 applies to CR01, CR02, CR03, CR05, AF02 and AF03, and GATE-4 keeps applying to AF01 only. A G05 label, flag, note or self-made grant record outside S38, S40, S42, S48, S44 or S46 never opens this route",
+        "Scope: exactly the work packages listed in work_packages of this record and of S38 to S49, one work package per step pair, which are CR01, CR02, CR03, CR05, AF02 and AF03. Every other work package needs a new owner decision recorded in this register",
+        "PART-RG03-CI (S36) holds exactly: REQ-GOV-006 accepted by the owner on the independent VT-GOV-006 inspection, for the exact blobs of the four RG03 files and README.md on which it was accepted; and REQ-GOV-008 part 1, the policy check of pull request text and commit messages for closing keywords, verified independently with PASS for the exact checker, pattern and inputs. Both are bound in EVD-RG03-CI and accepted by the owner as a partial result. It accepts neither RG03, REQ-GOV-008 nor G04. REQ-GOV-008 part 2, the readback of the Project identity, the complete Project workflow list and the safe order before the first item at S15 and S18, and closure events only from authorized closures at S19 and S20, stays mandatory, as do EVD-RG03, the completion of RG03 (S24), its acceptance and G04 (S25)",
+        "PART-RG04-STATIC (S37) holds exactly: the planning manifest merged after independent review (S05, S06) with the owner confirmation of the exact commit and manifest SHA-256 under OD-11 valid for the commit that is read; the manifest, the registers it is derived from and the settings baseline in template/ valid against their schemas in contracts/, and the manifest machine-equal to those registers; verified independently with PASS for the exact commit, schema blobs and manifest SHA-256, bound in EVD-RG04-STATIC and accepted by the owner as a partial result. It accepts neither RG04, REQ-GOV-001 nor G03. The planning tool (S11 to S14), the GitHub prerequisites (S15), the actual creation through plan and apply (S16, S17), readback (S18), closures (S19), the re-plan without remaining actions and with operator values unchanged (S20), resumption only through a new plan, refusal of a concurrent run, the five concurrency and recovery tests, the live settings readback of REQ-GOV-001, the independent review (S21), the acceptance of RG04 (S22) and G03 (S23) stay mandatory. The independent verdict for PART-RG04-STATIC is given within the independent review of the governance change that carries this route and of its OD-11 re-acceptance, on the same commit and manifest SHA-256, not as a separate review",
+        "Predecessor evidence per work package. CR01 (S38): RG01 accepted on EVD-RG01 (S09) and PART-RG03-CI accepted on EVD-RG03-CI (S36). CR02 (S40): CR01 accepted as a work package on EVD-CR01, EA05 accepted on EVD-G02-A1 (S04) and PART-RG04-STATIC accepted on EVD-RG04-STATIC (S37). CR03 (S42): CR01 accepted on EVD-CR01 and B-18, the owner decision needed before it, accepted. CR05 (S48): CR01 accepted on EVD-CR01 and B-07, the owner decision needed before it, accepted; CR05 is never admitted before B-07 is decided and Accepted. AF02 (S44): CR02 accepted on EVD-CR02; the AF01 takeover checks of S27 performed at admission and again at the start (S34 and S35 history, owner acceptance, valid EVD-AF01, EA05 on EVD-G02-A1 and RG01 on EVD-RG01 confirmed again, GATE-4 and the AF01 record unchanged); B-17 Accepted at the commit that is read, with ADR-0009, and the OD-11 re-acceptance of that manifest. AF03 (S46): AF02 accepted on EVD-AF02 and EA05 accepted on EVD-G02-A1. Each still valid for the exact version on which it was accepted. The dependency relation itself stays and ends only with the acceptance of the predecessor",
+        "Admission (S38, S40, S42, S48, S44, S46) and again the start (S39, S41, S43, S49, S45, S47) each check: exactly one current owner assignment for the work package, the same assignment and the same work package identity; its Definition of Ready met; the required steps completed; every required evidence present, accepted, not revoked or superseded and valid for its exact version; this record still Accepted and unchanged. Missing or expired evidence, a changed bound blob, a different commit or manifest SHA-256 without OD-11 rebinding, or zero or two or more current assignments refuse admission and start, also when the change appears after admission. If any check fails, the work package does not start through this route and S26 after S25 applies",
+        "Each implementation step requires the separate G05 given through its own authorization step for the same assignment and work package while this record was Accepted, and that G05 still valid at the start. At most one start per assignment and no overlapping work on the same work package through another route. A G05 for one work package, or its acceptance, never authorizes or releases another; each needs its own G05. If an early G05 lapses and a valid regular S26 follows, only the route actually validated, S26, is recorded",
+        "Scope of the early work: local development in an isolated local clone only, such as workflow files, policy checks, synthetic fixtures, job definitions, scanner configuration, VM definitions and runtime locks, with independently reviewed evidence. Each of the following needs its own authorization listed in the assignment: pushing or publishing a workflow file, which activates it; running or enabling GitHub Actions, CodeQL, dependency scanning or any repository or account setting; a network session to obtain tools or packages; creating or running a VM or using a GitHub-hosted runner; any live readback. No operational use, real credential, production host or publication outside the pull request route of the assignment",
+        "Acceptance and takeover: each work package is accepted only on its complete own acceptance criteria and every applicable requirement, with its own evidence (EVD-CR01, EVD-CR02, EVD-CR03, EVD-CR05, EVD-AF02 or EVD-AF03), an independent review and a separate owner acceptance; no criterion is narrowed. At S27, earlier work is taken over only under the S27 condition, with RG03 then accepted on EVD-RG03 and RG04 on EVD-RG04. Where a file bound in PART-RG03-CI or PART-RG04-STATIC differs in the accepted version, the evidence of the affected work package is first verified again against that version. An acceptance of CR01 or of another work package of this record given before RG03 or RG04 is accepted counts toward G06 only through its takeover at S27",
+        "G06 still requires G03, G04 and the acceptance of all 35 work packages (S28 through S27, S26 and S25). Contract 1.0.0 stays in force. G05 and acceptance grant no operational use. Operational execution keeps S16 with all its prerequisites, the owner confirmation of the exact commit and manifest SHA-256 that were read (OD-11, EVD-G03-M1 or its re-acceptance), and S17 for exactly the plan it authorizes",
+        "S44 to S47 cannot be used before the owner has explicitly replaced the earlier deferral of the B-17 registration until after G04 and B-17 is Accepted at the commit that is read. A merge that carries this route takes place before S16 or after S20, never between them",
+        "S44 to S47 rely on the accepted AF01 result before its takeover at S27, after S25. That moves the point at which AF01 work is relied on and needs its own explicit owner decision, recorded separately from the acceptance of the rest of this record. Without it, S44 to S47 cannot be used, AF02 and AF03 keep S26 after S25 and the AF01 takeover happens only at S27. With it, the AF01 takeover checks are performed at S44 and S45 and again at S27; AF01 itself gains nothing beyond what GATE-4 grants",
+        "GATE-4, the AF01 record, S34, S35 and the AF01 part of the S27 condition stay byte-identical. Because the register files change, an AF01 takeover, at S27 or inside S44 and S45, compares those records, not the register file blobs, and records that identity check",
+        "Precedence over GATE-4, for the work packages of this record only: while this record is Accepted, and only for CR01, CR02, CR03, CR05, AF02 and AF03 through their own steps S38 to S49, the GATE-4 sentences \"Every other work package accepted at G06 ... keeps S26 after S25 (G04)\" (content), \"each needs its own G05 through S26 after S25\" (condition 7) and the same sentence in document 06 are read as \"... through S26 after S25, or through its own authorization step under GATE-5\". For AF02 and AF03 this applies only with the separate owner decision on relying on AF01 before S27. GATE-4 stays byte-identical, and for AF01 and every other work package its text applies unchanged. While this record is Open, Superseded or absent, GATE-4 applies literally"
+      ],
+      "limits": [
+        "Does not authorize implementation of CR01, CR02, CR03, CR05, AF02, AF03 or any other work package, and gives no G05",
+        "Does not decide the acceptance of PART-RG03-CI, PART-RG04-STATIC, RG03, RG04 or any other work package, requirement or gate",
+        "Does not authorize a change of GATE-1, GATE-2, GATE-3, GATE-4, the planning manifest, the execution contract or any schema",
+        "Does not authorize pushing or activating a workflow, a setting change, a network session, creating a VM or any other GitHub action",
+        "Does not authorize early G05 for any other work package, and does not decide B-07, B-17 or B-18"
+      ],
+      "related_decisions": [
+        "B-07",
+        "B-17",
+        "B-18",
+        "B-25"
+      ],
+      "adrs": [
+        "0009",
+        "0028"
+      ],
+      "work_packages": [
+        "CR01",
+        "CR02",
+        "CR03",
+        "CR05",
+        "AF02",
+        "AF03"
+      ],
+      "gates": [
+        "G03",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "requirements": [
+        "REQ-GOV-001",
+        "REQ-GOV-006",
+        "REQ-GOV-008",
         "REQ-GOV-011"
       ],
       "grants_execution_authorization": false

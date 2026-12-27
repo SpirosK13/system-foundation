@@ -36,7 +36,7 @@ The [execution contract](../docs/governance/execution-contract.md) keeps its ori
 | Design principles | 53 |
 | Requirements | 113 |
 | Verification specifications | 113 |
-| ADRs | 30 (14 Accepted, 16 Proposed) |
+| ADRs | 30 (15 Accepted, 15 Proposed) |
 | Capability groups | 12 |
 | Core Epics | 6 |
 | Core work packages | 35 |
@@ -44,7 +44,7 @@ The [execution contract](../docs/governance/execution-contract.md) keeps its ori
 | Core milestones | 7 |
 | Proposed GitHub Projects | 1 (private; not created) |
 
-Accepted owner decisions: B-01, B-02, B-03, B-04, B-06, B-09, B-10, B-11, B-12, B-13, B-14, B-15, B-16, B-19, B-21, B-24, B-25, B-26, B-27, B-28, B-29, B-30. Superseded: B-08 (by B-27). Open decisions: B-05, B-07, B-17, B-18, B-20, B-22, B-23. Accepted gate decisions, separate from these: GATE-1, GATE-2, GATE-3, GATE-4 (AF01 only). Accepted operational decisions, separate from both: OD-01 to OD-11; OD-04 is accepted as a design direction only.
+Accepted owner decisions: B-01, B-02, B-03, B-04, B-06, B-09, B-10, B-11, B-12, B-13, B-14, B-15, B-16, B-17, B-19, B-21, B-24, B-25, B-26, B-27, B-28, B-29, B-30. Superseded: B-08 (by B-27). Open decisions: B-05, B-07, B-18, B-20, B-22, B-23. Accepted gate decisions, separate from these: GATE-1, GATE-2, GATE-3, GATE-4 (AF01 only), GATE-5 (CR01, CR02, CR03, CR05, AF02 and AF03). Accepted operational decisions, separate from both: OD-01 to OD-11; OD-04 is accepted as a design direction only.
 
 ## Conventions
 

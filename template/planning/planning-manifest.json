@@ -1172,15 +1172,13 @@
         "VT-AUT-003"
       ],
       "verification_approach": "Test: VT-SEC-006, VT-SEC-011, VT-SUP-001, VT-AUT-003",
-      "acceptance_criteria": "TB-0–TB-4 demonstrable on clean VM; hash mismatch, missing anchor and clock out of bounds fail closed; offline mode installs nothing",
+      "acceptance_criteria": "TB-0–TB-4 demonstrable on clean VM; hash mismatch, missing anchor and clock out of bounds fail closed; offline installation from the trusted wheelhouse makes no network access; read-only and dry run install nothing and change nothing",
       "initial_priority": "P2",
       "evidence": {
         "key": "EVD-AF02",
         "state": "planned"
       },
-      "open_decisions": [
-        "B-17"
-      ],
+      "open_decisions": [],
       "risks": [
         "R-11",
         "R-14"
