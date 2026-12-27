@@ -270,10 +270,10 @@ Each ADR has its own file in [`adr/`](adr/). Every ADR separates its accepted sc
 | [0005](adr/0005-release-identity-tag-creation-immutable-releases.md) | Release identity, tag creation, immutable releases | Proposed | — | 0006, 0018 | — | — | 1 |
 | [0006](adr/0006-template-versioning-policy.md) | Template versioning policy | Proposed | — | — | — | — | — |
 | [0007](adr/0007-ansible-first-and-bash-boundary.md) | Ansible-first and Bash boundary | Proposed | — | — | — | — | 1 |
-| [0008](adr/0008-support-matrix.md) | Support matrix | Accepted | B-06 | — | — | — | 2 |
-| [0009](adr/0009-ansible-runtime-distribution.md) | Ansible runtime distribution | Proposed | — | 0008 | — | — | — |
+| [0008](adr/0008-support-matrix.md) | Support matrix | Accepted | B-06 | — | — | — | 1 |
+| [0009](adr/0009-ansible-runtime-distribution.md) | Ansible runtime distribution | Accepted | B-17 | 0008 | — | — | 2 |
 | [0010](adr/0010-configuration-language-and-schemas.md) | Configuration language and schemas | Proposed | — | — | — | — | — |
-| [0011](adr/0011-initial-trust-boundary.md) | Initial trust boundary | Proposed | — | 0009, 0012 | — | ADR-0009 | — |
+| [0011](adr/0011-initial-trust-boundary.md) | Initial trust boundary | Proposed | — | 0009, 0012 | — | — | — |
 | [0012](adr/0012-ownership-of-the-managed-trust-store.md) | Ownership of the managed trust store | Accepted | B-16 | — | — | — | — |
 | [0013](adr/0013-locking-and-status-storage.md) | Locking and status storage | Proposed | — | 0010, 0023 | 0024 | — | 1 |
 | [0014](adr/0014-template-catalog-location-and-evidence-separation.md) | Template catalog location and evidence separation | Accepted | B-28 | — | — | — | — |
@@ -347,7 +347,7 @@ The machine-readable source is [`registers/decisions.json`](registers/decisions.
 | B-14 | Evidence-gated issue closure | Accepted | G04 | 0022 | RG03 |
 | B-15 | On-demand capability milestones | Accepted | first capability selection | 0022 | — |
 | B-16 | Central trust ownership | Accepted | G01 | 0012 | AF07 |
-| B-17 | Ansible runtime distribution and version | Open | AF02 | 0009 | AF02 |
+| B-17 | Ansible runtime distribution and version | Accepted | AF02 | 0009 | AF02 |
 | B-18 | SBOM format and SLSA target | Open | CR03/CR04 | 0018 | CR03, CR04 |
 | B-19 | Dependency-driven scheduling | Accepted | non-blocking | 0022 | — |
 | B-20 | Pages and Discussions disabled | Open | non-blocking | — | — |
@@ -364,7 +364,7 @@ The machine-readable source is [`registers/decisions.json`](registers/decisions.
 
 ### Gate decisions
 
-Four owner decisions clarify how existing gates are used. They add no gate, work package or requirement and are separate from the 30 B-decisions. None of them authorizes any execution. Conditions, limits and rationale are in `gate_decisions` of the same register.
+Five owner decisions clarify how existing gates are used. They add no gate, work package or requirement and are separate from the 30 B-decisions. None of them authorizes any execution. Conditions, limits and rationale are in `gate_decisions` of the same register.
 
 | ID | Decision | Status | Meaning | ADRs | Work packages |
 |---|---|---|---|---|---|
@@ -372,6 +372,7 @@ Four owner decisions clarify how existing gates are used. They add no gate, work
 | GATE-2 | Staged planning automation | Accepted | RG04 provides an external planning tool that materializes the backlog of the development repository. TC04 later provides the reusable planning automation for derived repositories. | 0016, 0030 | RG04, TC04 |
 | GATE-3 | Staged technical verification | Accepted | The RG04 tool is verified in two phases within the existing gates. Phase 1 verifies it before operational use. Phase 2 verifies the actual materialization in the development repository. | 0016, 0028, 0029 | RG04, TC04 |
 | GATE-4 | Early implementation authorization for AF01 | Accepted | G05 may be given to AF01, and only to AF01, before G04 through S34; AF01 is then implemented through S35 under the same assignment. Every other work package accepted at G06, and AF01 whenever S34 is not used or no longer valid, keeps S26 after S25 (G04). The decision changes only when G05 may be given to AF01. It changes no gate, work package, acceptance gate, dependency, requirement, verification specification, acceptance criterion, planning manifest or execution contract; contract 1.0.0 stays in force. | 0028 | AF01 |
+| GATE-5 | Early implementation route for CR01, CR02, CR03, CR05, AF02 and AF03 on verified partial prerequisites | Accepted | G05 may be given before G04, separately per work package, to CR01 through S38, to CR02 through S40, to CR03 through S42, to CR05 through S48, to AF02 through S44 and to AF03 through S46, one work package per step; each is then implemented through S39, S41, S43, S49, S45 or S47 under the same assignment. In place of the full acceptance of RG03 and RG04, admission relies only on two named partial results that are verified independently and accepted by the owner: PART-RG03-CI (S36) and PART-RG04-STATIC (S37). Every other work package accepted at G06, and each of these six whenever its early step is not used or no longer valid, keeps S26 after S25 (G04). The decision changes only when G05 may be given to these six work packages and on which evidence. It changes no gate, work package, acceptance gate, dependency, requirement, verification specification, acceptance criterion, planning manifest or execution contract; GATE-1 to GATE-4 are unchanged and contract 1.0.0 stays in force. | 0009, 0028 | CR01, CR02, CR03, CR05, AF02, AF03 |
 
 Earlier owner decisions that remain valid:
 
@@ -383,7 +384,7 @@ Earlier owner decisions that remain valid:
 
 ### Operational decisions
 
-Eleven accepted owner decisions concern software versions, planning automation, RG01, settings and evidence. They are separate from the 30 B-decisions and the four gate decisions, and add no principle, requirement, ADR, gate or work package. None of them authorizes any execution. Conditions and limits are in `operational_decisions` of the same register.
+Eleven accepted owner decisions concern software versions, planning automation, RG01, settings and evidence. They are separate from the 30 B-decisions and the five gate decisions, and add no principle, requirement, ADR, gate or work package. None of them authorizes any execution. Conditions and limits are in `operational_decisions` of the same register.
 
 OD-04 is accepted as a design direction only. No coordination mechanism is technically accepted, and REQ-GOV-014 and REQ-GOV-016 apply in full.
 
@@ -556,7 +557,7 @@ The general rules apply to every category. The table adds only rules that come f
 |---|---|
 | Ubuntu packages | Distribution package preferred where appropriate; not replaced by an external source merely because of a higher upstream version number; no rigid pinning that prevents applicable security updates (OD-01) |
 | Kernel and firmware | General rules only |
-| Ansible Core | Runtime isolated, and pinned with hashes or digests from approved sources (REQ-AUT-003, REQ-SUP-001); distribution and version are not decided (B-17) |
+| Ansible Core | Runtime isolated, and pinned with hashes or digests from approved sources (REQ-AUT-003, REQ-SUP-001); ansible-core 2.21.x in an isolated venv with the distribution Python, installed from a hash-pinned offline wheelhouse (B-17, ADR-0009) |
 | Python runtimes | General rules only |
 | Python dependencies | Pinned with hashes or digests from approved sources (REQ-SUP-001) |
 | GitHub CLI | Verified official upstream release with exact version and checksum preferred, where the distribution package does not satisfy the accepted security and support requirements; checked again against current official release and security information at implementation time (OD-01) |

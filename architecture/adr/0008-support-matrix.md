@@ -20,5 +20,4 @@ Ubuntu 24.04 LTS and 26.04 LTS on amd64, single-node and multi-node, required; a
 
 | Item | Reference | Note |
 |---|---|---|
-| Final ansible-core version | B-17 | Downstream choice (ADR-0009 depends on this ADR); it must fit the accepted scope, not the reverse |
 | VM test infrastructure provider | B-07 | Downstream choice (ADR-0015 depends on this ADR); it must provide the accepted scope |

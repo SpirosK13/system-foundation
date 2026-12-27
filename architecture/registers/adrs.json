@@ -198,11 +198,6 @@
       "accepted_principles": [],
       "proposed_choices": [
         {
-          "item": "Final ansible-core version",
-          "ref": "B-17",
-          "rationale": "Downstream choice (ADR-0009 depends on this ADR); it must fit the accepted scope, not the reverse"
-        },
-        {
           "item": "VM test infrastructure provider",
           "ref": "B-07",
           "rationale": "Downstream choice (ADR-0015 depends on this ADR); it must provide the accepted scope"
@@ -215,16 +210,29 @@
     {
       "id": "0009",
       "title": "Ansible runtime distribution",
-      "status": "Proposed",
-      "decision": "ansible-core in venv with hash-pinned lock; offline wheelhouse as alternative [B-17]",
+      "status": "Accepted",
+      "decision": "ansible-core as the only base runtime, in an isolated venv created with the supported distribution Python; one reproducible runtime from a hash-pinned runtime lock, installed only from a controlled offline wheelhouse; version line ansible-core 2.21.x on Ubuntu 24.04 LTS (Python 3.12) and Ubuntu 26.04 LTS (Python 3.14), amd64 [B-17]",
       "decision_dependencies": [
         "0008"
       ],
       "design_constraints": [],
-      "owner_decisions": [],
-      "accepted_scope": null,
+      "owner_decisions": [
+        "B-17"
+      ],
+      "accepted_scope": "Distribution: ansible-core is the base runtime, in an isolated Python venv created with the supported distribution Python; one reproducible runtime with explicitly pinned dependencies and an integrity check; the community `ansible` package, pipx, an alternative Python distribution and a container runtime are not the default; non-builtin collections only when an existing work package demonstrably requires them (B-17). Version line: ansible-core 2.21.x for Ubuntu 24.04 LTS amd64 (Python 3.12) and Ubuntu 26.04 LTS amd64 (Python 3.14), within ADR-0008 and OD-01; the newest suitable stable patch that is actively security-supported at implementation time, with exact versions and integrity identities recorded; no dynamic latest version at deployment and no pre-release; re-evaluation by May 2027 at the latest and a migration decision prepared before the expected end of support in November 2027, or earlier if upstream support changes; acceptance of the line does not replace real compatibility tests on both Ubuntu releases. Runtime lock: one lock under `automation/runtime/`, separate from any validation-tooling lock, with the exact version and SHA-256 of every direct and transitive dependency; one common lock for both Ubuntu releases where feasible, with several allowed hashes per package for platform or ABI variants, and separate platform locks only where technically necessary; no arbitrary limit on the number of dependencies, no source builds and no dynamic resolution at deployment. Installation: one common route from a controlled offline wheelhouse with `--no-index --require-hashes --only-binary=:all: --no-deps`, followed by a full dependency-consistency check (`pip check`), into a temporary isolated venv with atomic activation; a failure leaves the existing active runtime intact. Offline installation and read-only: offline installation from the trusted wheelhouse is an installation, allowed only within an authorized installation and without network access; read-only and dry-run modes install nothing and change nothing (no venv, file or runtime state is created or changed, and no network action takes place); VT-AUT-003 verifies both. Bootstrap and trust: TB-0 to TB-4 (ADR-0011) are unchanged; `python3-venv` only from the trusted Ubuntu archive, and in isolated environments only from a trusted local source verified with the archive keyring; creating the venv with the standard-library `venv` module of the distribution Python and `--without-pip`, then running the pip wheel from the same runtime lock after its SHA-256 has been verified by a tool outside that wheel, adds no trust anchor and is an equivalent route; no additional trust anchors, PPAs or external Python distributions; no TLS bypass, plaintext fallback or `--trusted-host`; a missing trust anchor, a wrong hash or an implausible system time stops the run safely. Provenance: a locally hashed wheelhouse is not automatically an attested release; the TB-2 condition of an offline wheelhouse from an attested release stays in force, and release attestation belongs to CR04",
       "accepted_principles": [],
-      "proposed_choices": [],
+      "proposed_choices": [
+        {
+          "item": "Exact patch versions and dependency hashes",
+          "ref": "AF02",
+          "rationale": "Selected at implementation time under OD-01 and recorded in the runtime lock"
+        },
+        {
+          "item": "Release attestation of the wheelhouse",
+          "ref": "CR04",
+          "rationale": "Required for the attested-release provenance of TB-2; not provided by a locally hashed wheelhouse"
+        }
+      ],
       "unresolved_prerequisites": [],
       "implementation_status": [],
       "superseded_by": null
@@ -261,14 +269,7 @@
         "Initial trust never depends on the runtime or on AF07-managed trust (B-16)"
       ],
       "proposed_choices": [],
-      "unresolved_prerequisites": [
-        {
-          "item": "Runtime distribution",
-          "depends_on_adr": "0009",
-          "blocks": "AF02 implementation",
-          "rationale": "Open owner decision B-17"
-        }
-      ],
+      "unresolved_prerequisites": [],
       "implementation_status": [],
       "superseded_by": null
     },
@@ -633,7 +634,7 @@
       "owner_decisions": [
         "B-25"
       ],
-      "accepted_scope": "Strict evidence-based acceptance with statuses, requirement-gate binding and the CI transition policy (B-25). Accepted clarification GATE-1: G05 applies exclusively to work packages whose acceptance gate is G06 and stays mandatory for each of them; governance and preparation work packages with an earlier acceptance gate remain subject to separate explicit authorization; no gate decision grants execution authorization, and the acceptance rules of B-25 stay unchanged. Accepted clarification GATE-4: G05 can be given before G04 only to AF01, through S34 and under its conditions, followed by S35 for the same assignment; every other work package, and AF01 whenever S34 is not used, keeps S26 after S25; no gate decision grants execution authorization",
+      "accepted_scope": "Strict evidence-based acceptance with statuses, requirement-gate binding and the CI transition policy (B-25). Accepted clarification GATE-1: G05 applies exclusively to work packages whose acceptance gate is G06 and stays mandatory for each of them; governance and preparation work packages with an earlier acceptance gate remain subject to separate explicit authorization; no gate decision grants execution authorization, and the acceptance rules of B-25 stay unchanged. Accepted clarification GATE-4: G05 can be given before G04 only to AF01, through S34 and under its conditions, followed by S35 for the same assignment; every other work package, and AF01 whenever S34 is not used, keeps S26 after S25; no gate decision grants execution authorization. Accepted clarification GATE-5: G05 can be given before G04, separately per work package, only to CR01, CR02, CR03, CR05, AF02 and AF03, one work package per step, through S38, S40, S42, S48, S44 and S46 and under their conditions, on the partial results PART-RG03-CI and PART-RG04-STATIC, followed by S39, S41, S43, S49, S45 and S47 for the same assignment; for these packages only, GATE-5 takes precedence over the GATE-4 sentences that require S26 after S25; a partial result never accepts RG03, RG04, G03 or G04; every other work package, and these six whenever their early step is not used, keeps S26 after S25; no gate decision grants execution authorization",
       "accepted_principles": [],
       "proposed_choices": [],
       "unresolved_prerequisites": [],

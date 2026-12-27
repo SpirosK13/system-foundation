@@ -1168,7 +1168,7 @@
         "S26"
       ],
       "authorization": "G05, per work package",
-      "condition": "AF01 is taken over only when its earlier work has S34 and S35 history, an owner acceptance, valid EVD-AF01 and the predecessor evidence of that admission confirmed again (EA05 on EVD-G02-A1, RG01 on EVD-RG01). Active AF01 work is not doubled. Otherwise that work is terminated explicitly and AF01 is implemented once in full under a new assignment with its own valid G05 through S26; no evidence from S35 is taken over"
+      "condition": "AF01 is taken over only when its earlier work has S34 and S35 history, an owner acceptance, valid EVD-AF01 and the predecessor evidence of that admission confirmed again (EA05 on EVD-G02-A1, RG01 on EVD-RG01). Active AF01 work is not doubled. Otherwise that work is terminated explicitly and AF01 is implemented once in full under a new assignment with its own valid G05 through S26; no evidence from S35 is taken over. CR01, CR02, CR03, CR05, AF02 and AF03 are taken over from work under GATE-5 only when it has the history of its own early steps (S38 and S39, S40 and S41, S42 and S43, S48 and S49, S44 and S45, or S46 and S47), an owner acceptance, valid own evidence and its predecessor evidence confirmed again, with RG03 accepted on EVD-RG03 and RG04 accepted on EVD-RG04; where a file bound in PART-RG03-CI or PART-RG04-STATIC differs in the accepted version, that evidence is first verified again against it. Active work is not doubled. Otherwise that work is terminated explicitly and the work package is implemented once in full under a new assignment with its own valid G05 through S26; no evidence from its early implementation step is taken over"
     },
     {
       "id": "S28",
@@ -1284,6 +1284,205 @@
       ],
       "authorization": "G05 for AF01 under GATE-4 through S34, same assignment",
       "condition": "Only with the separate valid G05 of S34 for the same assignment and work package. At the start every check of S34 is repeated: GATE-4 still Accepted and unchanged, exactly one current owner assignment for AF01 and it is the same one, Definition of Ready met, S04 and S09 completed, EVD-G02-A1 (EA05) and EVD-RG01 (RG01) still valid. At most one start per assignment and no overlapping AF01 work. Ansible project layout and synthetic inventory model only; no operational use; no successor released. Otherwise S26 after S25 applies and only that route is recorded"
+    },
+    {
+      "id": "S36",
+      "assignment": "02 (partial, GATE-5)",
+      "activity": "Verify and accept the CI part of RG03 (PART-RG03-CI) as a partial result",
+      "kind": "verification",
+      "work_packages": [
+        "RG03"
+      ],
+      "requires": [
+        "S09"
+      ],
+      "condition": "Only while GATE-5 is Accepted and unchanged. PART-RG03-CI holds exactly REQ-GOV-006, accepted by the owner on the independent VT-GOV-006 inspection for the exact blobs of the four RG03 files and README.md, and REQ-GOV-008 part 1, the closing-keyword policy check of pull request text and commit messages, verified independently with PASS for the exact checker, pattern and inputs; both bound in EVD-RG03-CI and accepted by the owner as a partial result. A changed bound blob invalidates the part for that file. It accepts neither RG03, REQ-GOV-008 nor G04; REQ-GOV-008 part 2 at S15 and S18 to S20, EVD-RG03, S24 and S25 stay mandatory"
+    },
+    {
+      "id": "S37",
+      "assignment": "02 (partial, GATE-5)",
+      "activity": "Verify and accept the static part of RG04 (PART-RG04-STATIC) as a partial result",
+      "kind": "verification",
+      "work_packages": [
+        "RG04"
+      ],
+      "requires": [
+        "S06"
+      ],
+      "condition": "Only while GATE-5 is Accepted and unchanged. PART-RG04-STATIC holds exactly the planning manifest merged after independent review (S05, S06) with the OD-11 owner confirmation of the exact commit and manifest SHA-256 valid for the commit read; the manifest, the registers it is derived from and the settings baseline in template/ valid against their schemas in contracts/, and the manifest machine-equal to those registers; verified independently with PASS for the exact commit, schema blobs and manifest SHA-256, bound in EVD-RG04-STATIC and accepted by the owner as a partial result; the verdict is given within the independent review of the governance change and its OD-11 re-acceptance, not as a separate review. A different commit or manifest SHA-256 without OD-11 rebinding invalidates it. It accepts neither RG04, REQ-GOV-001 nor G03; the tool (S11 to S14), S15, the actual creation (S16, S17), readback (S18), closures (S19), the re-plan without remaining actions (S20), resumption only through a new plan, refusal of a concurrent run, S21, S22 and S23 stay mandatory"
+    },
+    {
+      "id": "S38",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Authorize implementation of CR01 early",
+      "kind": "authorization",
+      "work_packages": [
+        "CR01"
+      ],
+      "requires": [
+        "S09",
+        "S36"
+      ],
+      "gate": "G05",
+      "condition": "Only while GATE-5 is Accepted and unchanged, and only for CR01. Checked at admission: exactly one current owner assignment for CR01; Definition of Ready of CR01 met; S09 and S36 completed; RG01 accepted on EVD-RG01 and PART-RG03-CI accepted on EVD-RG03-CI, both still valid for their exact versions. Missing, expired or version-mismatched evidence, or zero or two or more current assignments, refuse admission. No other gate is needed or given. Otherwise S26 after S25 applies"
+    },
+    {
+      "id": "S39",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Implement CR01 after its own G05 under S38",
+      "kind": "implementation",
+      "work_packages": [
+        "CR01"
+      ],
+      "requires": [
+        "S38"
+      ],
+      "authorization": "G05 for CR01 under GATE-5 through S38, same assignment",
+      "condition": "Only with the separate valid G05 of S38 for the same assignment and work package. At the start every check of S38 is repeated: GATE-5 still Accepted and unchanged, exactly one current owner assignment for the work package and it is the same one, Definition of Ready met, S09 and S36 completed, EVD-RG01 and EVD-RG03-CI still valid. At most one start per assignment and no overlapping work on the same work package. Local development in an isolated clone only; pushing or activating a workflow, a setting change, a network session, a VM or a live readback needs its own listed authorization; no operational use; no successor released. Otherwise S26 after S25 applies and only that route is recorded"
+    },
+    {
+      "id": "S40",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Authorize implementation of CR02 early",
+      "kind": "authorization",
+      "work_packages": [
+        "CR02"
+      ],
+      "requires": [
+        "S04",
+        "S37",
+        "S39"
+      ],
+      "gate": "G05",
+      "condition": "Only while GATE-5 is Accepted and unchanged, and only for CR02. Checked at admission: exactly one current owner assignment for CR02; Definition of Ready of CR02 met; S04, S37 and S39 completed; CR01 accepted as a work package on EVD-CR01 after independent review and owner acceptance, EA05 accepted on EVD-G02-A1 and PART-RG04-STATIC accepted on EVD-RG04-STATIC, all still valid for their exact versions. Missing, expired or version-mismatched evidence, or zero or two or more current assignments, refuse admission. A G05 or acceptance of CR01 never gives this G05. No other gate is needed or given. Otherwise S26 after S25 applies"
+    },
+    {
+      "id": "S41",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Implement CR02 after its own G05 under S40",
+      "kind": "implementation",
+      "work_packages": [
+        "CR02"
+      ],
+      "requires": [
+        "S40"
+      ],
+      "authorization": "G05 for CR02 under GATE-5 through S40, same assignment",
+      "condition": "Only with the separate valid G05 of S40 for the same assignment and work package. At the start every check of S40 is repeated: GATE-5 still Accepted and unchanged, exactly one current owner assignment for the work package and it is the same one, Definition of Ready met, S04, S37 and S39 completed, EVD-CR01, EVD-G02-A1 and EVD-RG04-STATIC still valid. At most one start per assignment and no overlapping work on the same work package. Local development in an isolated clone only; pushing or activating a workflow, a setting change, a network session, a VM or a live readback needs its own listed authorization; no operational use; no successor released. Otherwise S26 after S25 applies and only that route is recorded"
+    },
+    {
+      "id": "S42",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Authorize implementation of CR03 early",
+      "kind": "authorization",
+      "work_packages": [
+        "CR03"
+      ],
+      "requires": [
+        "S39"
+      ],
+      "gate": "G05",
+      "condition": "Only while GATE-5 is Accepted and unchanged, and only for CR03. Checked at admission: exactly one current owner assignment for CR03; Definition of Ready of CR03 met; S39 completed and CR01 accepted on EVD-CR01, still valid; its own owner decision B-18 for CR03 accepted; its tool named under OD-01. Missing, expired or version-mismatched evidence, or zero or two or more current assignments, refuse admission. An open B-18 refuses admission. A G05 or acceptance of CR01 never gives this G05. No other gate is needed or given. Otherwise S26 after S25 applies"
+    },
+    {
+      "id": "S43",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Implement CR03 after its own G05 under S42",
+      "kind": "implementation",
+      "work_packages": [
+        "CR03"
+      ],
+      "requires": [
+        "S42"
+      ],
+      "authorization": "G05 for CR03 under GATE-5 through S42, same assignment",
+      "condition": "Only with the separate valid G05 of S42 for the same assignment and work package. At the start every check of S42 is repeated: GATE-5 still Accepted and unchanged, exactly one current owner assignment for the work package and it is the same one, Definition of Ready met, S39 completed, EVD-CR01 still valid, B-18 accepted. At most one start per assignment and no overlapping work on the same work package. Local development in an isolated clone only; pushing or activating a workflow, a setting change, a network session, a VM or a live readback needs its own listed authorization; no operational use; no successor released. Otherwise S26 after S25 applies and only that route is recorded"
+    },
+    {
+      "id": "S44",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Authorize implementation of AF02 early",
+      "kind": "authorization",
+      "work_packages": [
+        "AF02"
+      ],
+      "requires": [
+        "S35",
+        "S41"
+      ],
+      "gate": "G05",
+      "condition": "Only while GATE-5 is Accepted and unchanged, and only for AF02. Checked at admission: exactly one current owner assignment for AF02; Definition of Ready of AF02 met; S35 and S41 completed; CR02 accepted on EVD-CR02, still valid; the AF01 takeover checks of S27 (S34 and S35 history, owner acceptance, valid EVD-AF01, EA05 on EVD-G02-A1 and RG01 on EVD-RG01 confirmed again, GATE-4 and the AF01 record unchanged) passed; B-17 Accepted at the commit that is read, with ADR-0009, and the OD-11 re-acceptance of that manifest present; the owner has explicitly replaced the deferral of the B-17 registration until after G04; the separate owner decision on relying on AF01 before its takeover at S27 recorded. Missing, expired or version-mismatched evidence, or zero or two or more current assignments, refuse admission. A failed AF01 takeover check or B-17 not Accepted refuses admission. A G05 or acceptance of CR02 or AF01 never gives this G05. No other gate is needed or given. Otherwise S26 after S25 applies"
+    },
+    {
+      "id": "S45",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Implement AF02 after its own G05 under S44",
+      "kind": "implementation",
+      "work_packages": [
+        "AF02"
+      ],
+      "requires": [
+        "S44"
+      ],
+      "authorization": "G05 for AF02 under GATE-5 through S44, same assignment",
+      "condition": "Only with the separate valid G05 of S44 for the same assignment and work package. At the start every check of S44 is repeated: GATE-5 still Accepted and unchanged, exactly one current owner assignment for the work package and it is the same one, Definition of Ready met, S35 and S41 completed, EVD-CR02 still valid, the AF01 takeover checks of S27 (S34 and S35 history, owner acceptance, valid EVD-AF01, EA05 on EVD-G02-A1 and RG01 on EVD-RG01 confirmed again, GATE-4 and the AF01 record unchanged) passed again, B-17 still Accepted, the OD-11 re-acceptance and the separate owner decision on relying on AF01 before S27 still valid. At most one start per assignment and no overlapping work on the same work package. Local development in an isolated clone only; pushing or activating a workflow, a setting change, a network session, a VM or a live readback needs its own listed authorization; no operational use; no successor released. Otherwise S26 after S25 applies and only that route is recorded"
+    },
+    {
+      "id": "S46",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Authorize implementation of AF03 early",
+      "kind": "authorization",
+      "work_packages": [
+        "AF03"
+      ],
+      "requires": [
+        "S04",
+        "S45"
+      ],
+      "gate": "G05",
+      "condition": "Only while GATE-5 is Accepted and unchanged, and only for AF03. Checked at admission: exactly one current owner assignment for AF03; Definition of Ready of AF03 met; S04 and S45 completed; AF02 accepted on EVD-AF02 and EA05 accepted on EVD-G02-A1, both still valid for their exact versions. Missing, expired or version-mismatched evidence, or zero or two or more current assignments, refuse admission. A G05 or acceptance of AF02 never gives this G05. No other gate is needed or given. Otherwise S26 after S25 applies"
+    },
+    {
+      "id": "S47",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Implement AF03 after its own G05 under S46",
+      "kind": "implementation",
+      "work_packages": [
+        "AF03"
+      ],
+      "requires": [
+        "S46"
+      ],
+      "authorization": "G05 for AF03 under GATE-5 through S46, same assignment",
+      "condition": "Only with the separate valid G05 of S46 for the same assignment and work package. At the start every check of S46 is repeated: GATE-5 still Accepted and unchanged, exactly one current owner assignment for the work package and it is the same one, Definition of Ready met, S04 and S45 completed, EVD-AF02 and EVD-G02-A1 still valid. At most one start per assignment and no overlapping work on the same work package. Local development in an isolated clone only; pushing or activating a workflow, a setting change, a network session, a VM or a live readback needs its own listed authorization; no operational use; no successor released. Otherwise S26 after S25 applies and only that route is recorded"
+    },
+    {
+      "id": "S48",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Authorize implementation of CR05 early",
+      "kind": "authorization",
+      "work_packages": [
+        "CR05"
+      ],
+      "requires": [
+        "S39"
+      ],
+      "gate": "G05",
+      "condition": "Only while GATE-5 is Accepted and unchanged, and only for CR05. Checked at admission: exactly one current owner assignment for CR05; Definition of Ready of CR05 met; S39 completed and CR01 accepted on EVD-CR01, still valid; its own owner decision B-07 for CR05 decided and accepted, so that CR05 is never admitted before B-07 is decided and Accepted; its VM environment named under OD-01. Missing, expired or version-mismatched evidence, or zero or two or more current assignments, refuse admission. An open B-07 refuses admission. A G05 or acceptance of CR01 or CR03 never gives this G05. No other gate is needed or given. Otherwise S26 after S25 applies"
+    },
+    {
+      "id": "S49",
+      "assignment": "03 (early, GATE-5)",
+      "activity": "Implement CR05 after its own G05 under S48",
+      "kind": "implementation",
+      "work_packages": [
+        "CR05"
+      ],
+      "requires": [
+        "S48"
+      ],
+      "authorization": "G05 for CR05 under GATE-5 through S48, same assignment",
+      "condition": "Only with the separate valid G05 of S48 for the same assignment and work package. At the start every check of S48 is repeated: GATE-5 still Accepted and unchanged, exactly one current owner assignment for the work package and it is the same one, Definition of Ready met, S39 completed, EVD-CR01 still valid, B-07 decided and accepted. At most one start per assignment and no overlapping work on the same work package. Local development in an isolated clone only; pushing or activating a workflow, a setting change, a network session, a VM or a live readback needs its own listed authorization; no operational use; no successor released. Otherwise S26 after S25 applies and only that route is recorded"
     }
   ]
 }
